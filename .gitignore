@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+
+# Secrets - NEVER commit these
+.env
+*.pem
+*.key
+.PRIVATE/
+.local/
+credentials*
+CLAUDE.md
+
+# Editor
+*.swp
+*.swo
+.vscode/
