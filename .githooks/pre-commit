@@ -1,0 +1,21 @@
+#\!/bin/bash
+echo "Running security scan..."
+FILES=$(git diff --cached --diff-filter=ACM --name-only | grep -v ".githooks/pre-commit")
+if [ -z "$FILES" ]; then
+    echo "No files to scan."
+    exit 0
+fi
+FOUND=""
+for f in $FILES; do
+    MATCH=$(git show ":$f" 2>/dev/null | grep -nE "gsk_[A-Za-z0-9]|ghp_[A-Za-z0-9]|sk-[A-Za-z0-9]{20}|100[.]119[.]15|100[.]71[.]190|100[.]99[.]170|100[.]72[.]110|100[.]127[.]34|phoenixforgeplanners" | head -3)
+    if [ -n "$MATCH" ]; then
+        FOUND="$FOUND\n$f:\n$MATCH"
+    fi
+done
+if [ -n "$FOUND" ]; then
+    echo "BLOCKED: Potential secrets detected\!"
+    echo -e "$FOUND"
+    exit 1
+fi
+echo "Security scan passed."
+exit 0

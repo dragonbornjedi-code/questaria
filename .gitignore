@@ -1,22 +1,44 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+export_presets.cfg
 
 # OS
 .DS_Store
 Thumbs.db
 *~
 
-# Secrets - NEVER commit these
+# === SECURITY - NEVER COMMIT THESE ===
 .env
+.env.*
 *.pem
 *.key
+*.secret
 .PRIVATE/
 .local/
 credentials*
+secrets*
 CLAUDE.md
+*.token
+api_keys*
+config.local.*
 
-# Editor
+# API keys, tokens, AI config
+ai-config.json
+ai-keys.json
+*.api_key
+ollama-config.json
+
+# Editor / IDE
 *.swp
 *.swo
 .vscode/
+.idea/
+*.sublime-*
+
+# Build artifacts
+/build/
+/export/
+*.exe
+*.apk
+*.aab
