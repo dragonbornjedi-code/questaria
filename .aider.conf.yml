@@ -1,0 +1,19 @@
+## Aider configuration for Questaria
+## Model routing:
+##   Single-file GDScript  → groq/llama-3.3-70b-versatile (fast, near-free)
+##   Multi-file review     → gemini/gemini-2.5-flash (1M context)
+##   JSON/quest data gen   → mistral/mistral-large-latest (structured output)
+##   Local boilerplate     → ollama/qwen2.5-coder:7b (free)
+##   Architecture          → Claude sessions (this file)
+
+model: groq/llama-3.3-70b-versatile
+auto-commits: false
+gitignore: true
+
+## Read these files at session start for context
+read:
+  - docs/engineering_standards.md
+  - data/quest_schema.json
+
+## Never commit secrets
+## Pre-commit hook in .git/hooks/pre-commit handles this

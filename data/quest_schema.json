@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Questaria Quest Schema",
+  "description": "Gold standard quest format — every quest must satisfy this schema. Legacy Ezra's Quest skeletons are NEVER imported.",
+  "type": "object",
+  "required": ["id", "realm", "title", "story", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Unique quest identifier, e.g. SAGE-2026-02-001"
+    },
+    "realm": {
+      "type": "string",
+      "enum": [
+        "thinking_tower",
+        "adventure_grounds",
+        "creation_studio",
+        "heart_garden",
+        "sensory_sanctuary",
+        "life_lodge"
+      ]
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "story": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Narrative hook — the quest wrapper Ezra sees. Must be engaging and free of failure framing."
+    },
+    "category_display": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "xp": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "duration_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "materials": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deep_objectives": {
+      "type": "object",
+      "properties": {
+        "executive_function": { "type": "string" },
+        "social_emotional": { "type": "string" },
+        "sensory": { "type": "string" },
+        "academic": { "type": "string" }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["instruction", "sensory_load", "ef_demand"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "instruction": {
+            "type": "string",
+            "minLength": 5
+          },
+          "timer": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "Timer in seconds. null means no time limit."
+          },
+          "timer_sec": {
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
+          "sensory_load": {
+            "oneOf": [
+              { "type": "string", "enum": ["low", "medium", "high"] },
+              { "type": "integer", "minimum": 1, "maximum": 5 }
+            ],
+            "description": "Sensory demand of this step. low=1-2, medium=3, high=4-5"
+          },
+          "ef_demand": {
+            "oneOf": [
+              { "type": "string", "enum": ["low", "medium", "high"] },
+              { "type": "integer", "minimum": 1, "maximum": 5 }
+            ],
+            "description": "Executive function demand. low=1-2, medium=3, high=4-5"
+          },
+          "success_check": { "type": "string" },
+          "is_movement_break": { "type": "boolean" }
+        }
+      }
+    },
+    "scaffolding": {
+      "type": "string",
+      "description": "How to support the child when they struggle. Never framed as failure."
+    },
+    "extension": {
+      "type": "string",
+      "description": "How to extend the quest for a child who masters it easily."
+    },
+    "celebration": {
+      "type": "string",
+      "description": "Quest completion message. Specific to the accomplishment, effort-focused."
+    },
+    "parent_notes": {
+      "type": "string",
+      "description": "What Joshua should observe and why. Connects behavior to developmental goals."
+    },
+    "real_world_connection": {
+      "type": "string",
+      "description": "How this skill appears in everyday life."
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin tag, e.g. 'gold-standard', 'starter', 'generated'"
+    }
+  }
+}

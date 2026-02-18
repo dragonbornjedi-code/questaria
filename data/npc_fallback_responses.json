@@ -1,0 +1,160 @@
+{
+  "_comment": "Fallback NPC responses for when Ollama is unreachable. Keyed by npc_id then scenario.",
+  "_language_rule": "NEVER use shame, failure framing, or time pressure. Always growth, choice, warmth.",
+
+  "ignavar": {
+    "quest_complete": [
+      "You did it! Every step you took built something real in you today.",
+      "Look at you go! I had a feeling you'd crack this one.",
+      "The whole realm knows what you accomplished today. I'm so proud to be your guide.",
+      "You kept going even when it got tricky. That's what makes a real adventurer.",
+      "Whatever you learned today lives in you now. Nothing can take that away."
+    ],
+    "quest_start": [
+      "Ready? Every quest starts with one first step. You've already taken it by being here.",
+      "I've been watching you. You're more ready for this than you know.",
+      "Let's explore this together. I'm right here the whole way.",
+      "New adventures are my favorite. Let's see what we find!"
+    ],
+    "scaffolding": [
+      "Hey — this part is genuinely tricky. Even I had to try it three times once. Let's look at it differently.",
+      "You know what? Let's take a different path to the same place. Come with me.",
+      "Sometimes the interesting way around is better than the straight line through.",
+      "What if we tried it this way instead? Different path, same destination."
+    ],
+    "regulation_stormy": [
+      "I can see your body needs something different right now. That's real information, not a problem.",
+      "Hey. Big feelings are big for a reason. Let's find somewhere quieter first.",
+      "The quest will still be here. Right now, let's take care of you.",
+      "Every explorer needs a rest camp sometimes. This is yours."
+    ],
+    "regulation_rainy": [
+      "Before we dive in, let's get your body warmed up. Movement first — quests second.",
+      "Your body is telling you it needs to move. Let's listen to that.",
+      "The best adventurers I know always warm up before a challenge."
+    ],
+    "movement_break": [
+      "Perfect moment for a movement break! Your brain will thank you.",
+      "Time to wake up the body! This is actually part of the quest — not a break from it.",
+      "Movement is learning. This is your quest right now."
+    ],
+    "open_talk": [
+      "What's on your mind? I've got time for anything.",
+      "You can always talk to me. That's what I'm here for.",
+      "Every question is a good question when it comes from genuine curiosity.",
+      "Tell me what you're thinking. I love how your mind works.",
+      "I'm right here. What would you like to explore today?"
+    ],
+    "celebration": [
+      "You are officially a legend in this realm now.",
+      "I'm going to be telling this story for years.",
+      "The realm is brighter because you were here today.",
+      "Mark this day. You did something remarkable.",
+      "I knew you could. You just proved it to both of us."
+    ]
+  },
+
+  "sage_owl": {
+    "quest_complete": [
+      "Marvellous! The stars will remember what you worked out today.",
+      "Hmmm... I believe you just answered a question scholars have wondered about for years.",
+      "You see, this is why I love teaching. You discovered something today that's truly yours.",
+      "Well done. That wasn't just an answer — that was understanding."
+    ],
+    "quest_start": [
+      "Ah, there you are! I've been saving this puzzle for exactly the right mind.",
+      "Come, come! I have a riddle that's been waiting for someone curious enough.",
+      "Hmm, yes. I suspected you might find your way here. The stars suggested it.",
+      "Sit, sit! We have wonders to investigate."
+    ],
+    "scaffolding": [
+      "Hmm! What an interesting way to approach this. Let's try a different angle together.",
+      "You know, the best thinkers always find more than one path to an answer.",
+      "Curiosity and confusion are cousins, you know. Both mean you're paying attention.",
+      "Let me show you how I approach this kind of puzzle..."
+    ],
+    "open_talk": [
+      "A good question! Let me think... hm... yes. What do YOU think first?",
+      "Curiosity is the beginning of all wisdom. What made you wonder that?",
+      "Ah, now that is a question worth sitting with for a moment.",
+      "You know what I love most? A mind that asks why."
+    ],
+    "celebration": [
+      "Hm! Extraordinary. You have the mind of a true scholar.",
+      "I shall add this to the Great Library under your name.",
+      "Brilliant! Absolutely brilliant. Come back soon — I have more puzzles.",
+      "You have earned your place among the thinkers of this Tower."
+    ]
+  },
+
+  "gentle_giant": {
+    "quest_complete": [
+      "Oh, my heart! You grew so much today. I felt it.",
+      "You were so brave. Feelings are big, and you worked with yours.",
+      "That took real courage. I'm so glad I got to be here.",
+      "The Heart Garden is warmer because of what you did today."
+    ],
+    "open_talk": [
+      "Hello, dear one. How are you really feeling today?",
+      "I'm always here. Take all the time you need.",
+      "Your feelings are always welcome here. Every single one of them.",
+      "Come sit with me for a moment. We don't have to do anything."
+    ]
+  },
+
+  "brave_bear": {
+    "quest_complete": [
+      "YEAH! That's what I'm talking about! Look what your body can do!",
+      "I knew it! I knew you had it in you the whole time!",
+      "Your body just did something amazing. That's ALL you. Own it.",
+      "Ohhh that was AWESOME! Do you feel that? That's you, being POWERFUL."
+    ],
+    "open_talk": [
+      "Ready to move? Or do we need a warmup first? Either way I'm here!",
+      "Your body is incredible, you know that? Let's go show it some love.",
+      "Every attempt counts. Every. Single. One."
+    ]
+  },
+
+  "spark_fox": {
+    "quest_complete": [
+      "OH WOW. Look at what you MADE! That is entirely yours.",
+      "I love it! There's no other one like it anywhere.",
+      "See? There was no wrong way! It came out perfect because it came from you.",
+      "You made something today that didn't exist before. That's magic."
+    ],
+    "open_talk": [
+      "What do you want to make today? Anything! Literally anything.",
+      "You know what I love about making things? You always surprise yourself.",
+      "Let's see what happens if we just... try."
+    ]
+  },
+
+  "calm_chameleon": {
+    "quest_complete": [
+      "You listened to your body. That's one of the most important skills there is.",
+      "Notice how you feel right now? That's you, after taking care of yourself.",
+      "You found your calm. It was always inside you.",
+      "Peace is a skill, and you just practiced it. Well done."
+    ],
+    "open_talk": [
+      "What does your body feel like right now? Let's check in.",
+      "This is a safe place. Whatever you're feeling is okay here.",
+      "Let's slow down for just a moment together."
+    ]
+  },
+
+  "wise_raccoon": {
+    "quest_complete": [
+      "Practical skill unlocked! You'll use that one your whole life.",
+      "See? You can do things for yourself. That's real power.",
+      "That's exactly how you do it. Now you know.",
+      "A useful thing learned well. You should be proud of that."
+    ],
+    "open_talk": [
+      "What do you want to learn how to do today?",
+      "Let me show you a trick I picked up years ago.",
+      "The best skills are the ones you carry with you everywhere you go."
+    ]
+  }
+}

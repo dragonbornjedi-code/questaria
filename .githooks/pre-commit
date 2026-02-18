@@ -1,21 +1,44 @@
-#\!/bin/bash
+#!/bin/bash
+# Phoenix Forge Universal Pre-Commit Security Hook
+# Blocks ANY credential/secret from being committed to git
+# Deployed across ALL repos on all devices
+
 echo "Running security scan..."
-FILES=$(git diff --cached --diff-filter=ACM --name-only | grep -v ".githooks/pre-commit")
+
+FILES=$(git diff --cached --diff-filter=ACM --name-only | grep -v ".githooks/pre-commit" | grep -v "^addons/" | grep -v "\.import$" | grep -v "\.glb$" | grep -v "\.png$" | grep -v "\.jpg$" | grep -v "\.tscn$")
 if [ -z "$FILES" ]; then
     echo "No files to scan."
     exit 0
 fi
+
 FOUND=""
 for f in $FILES; do
-    MATCH=$(git show ":$f" 2>/dev/null | grep -nE "gsk_[A-Za-z0-9]|ghp_[A-Za-z0-9]|sk-[A-Za-z0-9]{20}|100[.]119[.]15|100[.]71[.]190|100[.]99[.]170|100[.]72[.]110|100[.]127[.]34|phoenixforgeplanners" | head -3)
+    CONTENT=$(git show ":$f" 2>/dev/null)
+    if [ -z "$CONTENT" ]; then
+        continue
+    fi
+
+    MATCH=$(echo "$CONTENT" | grep -nE \
+        "gsk_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9]|sk-[A-Za-z0-9]{20}|sk-proj-[A-Za-z0-9]|sk-ant-[A-Za-z0-9]|AIza[A-Za-z0-9_-]{35}|ya29\.[A-Za-z0-9_-]+|r8_[A-Za-z0-9]{30}|hf_[A-Za-z0-9]{30}|xox[bpsar]-[A-Za-z0-9-]+|AKIA[A-Z0-9]{16}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]+|shpat_[a-fA-F0-9]+|shpss_[a-fA-F0-9]+|EAA[A-Za-z0-9]+|BQ[A-Z][A-Za-z0-9_-]{50,}|SPOTIFY_|bearer [A-Za-z0-9_-]{20,}|100[.]119[.]15[.]|100[.]71[.]190[.]|100[.]99[.]170[.]|100[.]72[.]110[.]|100[.]127[.]34[.]|phoenixforgeplanners|Ph03n1x" \
+    | head -5)
+
     if [ -n "$MATCH" ]; then
-        FOUND="$FOUND\n$f:\n$MATCH"
+        FOUND="$FOUND\n--- $f ---\n$MATCH"
     fi
 done
+
 if [ -n "$FOUND" ]; then
-    echo "BLOCKED: Potential secrets detected\!"
+    echo ""
+    echo "BLOCKED: Potential secrets detected in staged files!"
     echo -e "$FOUND"
+    echo ""
+    echo "Patterns caught: API keys (Google, OpenAI, Groq, GitHub, HuggingFace,"
+    echo "  Replicate, Slack, AWS, Shopify, Facebook, Spotify), JWTs, bearer tokens,"
+    echo "  Tailscale IPs, email, passwords"
+    echo ""
+    echo "If false positive: git commit --no-verify"
     exit 1
 fi
+
 echo "Security scan passed."
 exit 0

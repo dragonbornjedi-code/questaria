@@ -1,0 +1,130 @@
+[
+  {
+    "id": "SAGE-2026-02-001",
+    "title": "The Emotion Explorer",
+    "story": "A magic mirror has appeared in the kingdom! It shows how people FEEL, not how they look. Can you figure out what each face in the mirror is feeling?",
+    "category": "emotional",
+    "difficulty": 1,
+    "xp": 40,
+    "duration_minutes": 15,
+    "deep_objectives": {
+      "executive_function": "sustained attention (3-minute intervals), working memory (holding 2 feelings in mind)",
+      "social_emotional": "identifying and naming 4+ emotions from facial expressions and body language",
+      "sensory": "visual processing — reading facial details without overwhelm",
+      "academic": "vocabulary expansion — emotion words"
+    },
+    "steps": [
+      {"instruction": "Draw 4 big circles on paper. These are magic mirrors.", "timer": 60, "sensory_load": 1, "ef_demand": 1},
+      {"instruction": "In each mirror, draw a face showing: HAPPY, SAD, SCARED, ANGRY. Use your own face in a real mirror to help!", "timer": 300, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "Point to each mirror and say what the feeling is. Then show me with YOUR face what each one looks like.", "timer": 120, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "BONUS: Can you think of a time YOU felt each of these feelings? Tell me or draw it.", "timer": 180, "sensory_load": 1, "ef_demand": 3}
+    ],
+    "scaffolding": "If drawing faces is hard, use emoji stickers or print emotion cards. If naming is hard, offer choices: 'Is this face happy or sad?' If recalling personal feelings is too abstract, use a story character instead.",
+    "extension": "Add 2 more mirrors for SURPRISED and FRUSTRATED. Or sort picture book characters by how they feel.",
+    "celebration": "You unlocked the Emotion Explorer badge! You can read the magic mirror better than anyone in the kingdom!",
+    "parent_notes": "Watch which emotions Ezra identifies easily vs. struggles with — this maps his emotional vocabulary. Note if he connects emotions to personal experiences or stays abstract. If he masks or stims during the face-making step, that's data about his comfort with emotional expression, not a problem to fix."
+  },
+  {
+    "id": "SAGE-2026-02-002",
+    "title": "The Pattern Hunter",
+    "story": "The forest path has been scrambled by a trickster! You need to find and fix the patterns to make the path safe again.",
+    "category": "academic",
+    "difficulty": 1,
+    "xp": 50,
+    "duration_minutes": 20,
+    "deep_objectives": {
+      "executive_function": "pattern recognition, cognitive flexibility (switching between pattern types), working memory",
+      "social_emotional": "frustration tolerance when a pattern is tricky, celebrating incremental success",
+      "sensory": "tactile input if using physical objects, proprioceptive if building patterns with body",
+      "academic": "math foundations — AB, ABB, ABC patterns, early algebra thinking"
+    },
+    "steps": [
+      {"instruction": "Gather colorful objects: blocks, crayons, snacks, LEGO, anything with colors or shapes.", "timer": 120, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "I'll make a pattern (red-blue-red-blue). Can you continue it? Make it 4 more long!", "timer": 180, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "MOVEMENT BREAK: Jump in a pattern! Jump-clap-jump-clap. Or stomp-spin-stomp-spin!", "timer": 120, "sensory_load": 3, "ef_demand": 2},
+      {"instruction": "Now YOU make a pattern and I have to guess what comes next. Trick me if you can!", "timer": 240, "sensory_load": 1, "ef_demand": 3},
+      {"instruction": "BOSS LEVEL: Can you find a pattern that's already hiding in the room? (Tiles, fence, fabric, bookshelf)", "timer": 180, "sensory_load": 2, "ef_demand": 3}
+    ],
+    "scaffolding": "Start with only 2 colors (AB pattern). If continuing a pattern is hard, place the first extension piece and ask 'what comes next?' with only 2 choices visible. If the room-search is overwhelming, narrow to one specific area.",
+    "extension": "Try 3-element patterns (ABC). Make sound patterns (clap-snap-tap). Create a pattern using Ezra's special interest items.",
+    "celebration": "The forest path is fixed! You found and created 3 patterns. The Pattern Hunter title is yours!",
+    "parent_notes": "Pattern recognition is a foundational math skill AND a common autistic strength — lean into this. If Ezra creates unexpectedly complex patterns, that's a data point about his cognitive strengths. The movement break in step 3 is mandatory, not optional. Note whether Ezra prefers creating patterns or finding them — this tells you about his learning style."
+  },
+  {
+    "id": "SAGE-2026-02-003",
+    "title": "The Body Detective",
+    "story": "Your body sends you secret messages all day long. Today you're going to learn to decode them like a detective!",
+    "category": "life-skills",
+    "difficulty": 2,
+    "xp": 60,
+    "duration_minutes": 20,
+    "deep_objectives": {
+      "executive_function": "interoceptive awareness, attention to internal states, verbal labeling",
+      "social_emotional": "connecting body sensations to emotions (tight stomach = nervous, hot face = angry), self-advocacy (I need a break)",
+      "sensory": "interoception training — the most undertrained sense in neurodivergent children",
+      "academic": "science — the human body, cause and effect"
+    },
+    "steps": [
+      {"instruction": "Draw a big outline of a body (or lie down on paper and trace!). This is YOUR body map.", "timer": 180, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "Close your eyes. Put your hands on your tummy. Is it quiet or noisy? Tight or loose? Color that part of the map.", "timer": 120, "sensory_load": 1, "ef_demand": 3},
+      {"instruction": "MOVEMENT BREAK: Do 10 jumping jacks or run in place for 30 seconds. NOW check your body again — what changed? Heart faster? Breathing harder? Warm?", "timer": 120, "sensory_load": 3, "ef_demand": 2},
+      {"instruction": "On your body map, use colors to show: RED for parts that feel hot or fast, BLUE for calm or cool, YELLOW for tingly or buzzy.", "timer": 240, "sensory_load": 1, "ef_demand": 3},
+      {"instruction": "Name 3 things your body is telling you right now. Are you hungry? Tired? Energetic? Thirsty?", "timer": 120, "sensory_load": 1, "ef_demand": 3}
+    ],
+    "scaffolding": "If interoception is very low, start with obvious external signals: 'Are your hands cold or warm?' before moving to internal. Offer word cards for body feelings: hungry, tired, thirsty, hot, cold, fast, calm. If the full body trace is overwhelming, use a pre-printed body outline.",
+    "extension": "Do body check-ins at 3 different times of day and compare maps. Create a 'body signal dictionary' poster for Ezra's room.",
+    "celebration": "Detective badge unlocked! You decoded 3 body messages today. The more you practice, the louder your body signals will get!",
+    "parent_notes": "CRITICAL QUEST. Interoception (sensing internal body states) is often reduced in neurodivergent children, leading to meltdowns 'out of nowhere' because they didn't detect the early warning signs (hunger, fatigue, overstimulation). This quest builds that awareness. Do this regularly — not as a one-time activity. Watch which body signals Ezra notices easily vs. misses. If he can't feel his heartbeat after jumping jacks, that's significant interoceptive data for his profile."
+  },
+  {
+    "id": "SAGE-2026-02-004",
+    "title": "The Listening Ninja",
+    "story": "Ninjas have super hearing! Today you train your ears to catch sounds that normal people miss.",
+    "category": "sensory-awareness",
+    "difficulty": 1,
+    "xp": 35,
+    "duration_minutes": 15,
+    "deep_objectives": {
+      "executive_function": "sustained attention (quiet listening for 30-60 seconds), inhibitory control (staying still and quiet)",
+      "social_emotional": "self-regulation through focused attention, calm body practice",
+      "sensory": "auditory discrimination — distinguishing between sounds, mapping auditory sensitivity",
+      "academic": "science — sound, listening comprehension"
+    },
+    "steps": [
+      {"instruction": "Sit or lie down somewhere comfortable. Close your eyes. Be completely still and quiet for 30 seconds. Hold up a finger for each different sound you hear.", "timer": 45, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "Open your eyes! How many sounds did you catch? Let's name them all.", "timer": 60, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "SOUND HUNT: Walk around the house. Make 5 different objects make sounds. Knock, tap, shake, blow, drop. Which is loudest? Quietest?", "timer": 180, "sensory_load": 3, "ef_demand": 2},
+      {"instruction": "Close your eyes again. I'll make 3 sounds from the hunt. Can you guess which object it is without looking?", "timer": 120, "sensory_load": 2, "ef_demand": 3}
+    ],
+    "scaffolding": "If 30 seconds of quiet is too long, start with 10 seconds and build up. If closing eyes is uncomfortable, that's OK — look at one spot on the floor instead. If the sound hunt is too stimulating, do it in one quiet room only.",
+    "extension": "Record sounds on a phone and make a 'sound matching game.' Or go outside and compare indoor vs outdoor sounds.",
+    "celebration": "Ninja hearing: ACTIVATED! You detected sounds that would make a real ninja jealous!",
+    "parent_notes": "This quest doubles as an auditory sensitivity assessment. Note: Which sounds make Ezra uncomfortable? Which does he gravitate toward? Does he cover his ears at any point? Does he have trouble distinguishing similar sounds? This data feeds directly into his sensory profile. If he loves this activity, auditory processing may be a strength. If he resists the quiet part, that tells you about his need for stimulation."
+  },
+  {
+    "id": "SAGE-2026-02-005",
+    "title": "The Friendship Bridge Builder",
+    "story": "The bridges between the villages are broken! To fix them, you need to practice the 3 magic words every bridge needs: LOOK, LISTEN, RESPOND.",
+    "category": "social",
+    "difficulty": 2,
+    "xp": 55,
+    "duration_minutes": 20,
+    "deep_objectives": {
+      "executive_function": "inhibitory control (waiting for turn), working memory (holding conversation thread), cognitive flexibility (responding to unexpected answers)",
+      "social_emotional": "joint attention, conversational turn-taking, showing interest in another person's words",
+      "sensory": "managing social sensory load (eye contact, voice tone, body positioning)",
+      "academic": "language — asking questions, expanding sentences"
+    },
+    "steps": [
+      {"instruction": "LOOK practice: Sit across from Dad. Look at his face for 5 seconds. What color are his eyes? What does his face look like right now?", "timer": 30, "sensory_load": 3, "ef_demand": 2},
+      {"instruction": "LISTEN practice: Dad tells you about his favorite food. Your job is ONLY to listen — no talking yet! When he's done, tell him ONE thing he said.", "timer": 120, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "MOVEMENT BREAK: High fives! Regular, slow motion, and silly (behind the back, with feet, with elbows).", "timer": 60, "sensory_load": 3, "ef_demand": 1},
+      {"instruction": "RESPOND practice: Now have a 2-minute conversation. Take turns: one person talks, the other listens, then responds with 'I liked when you said...' or 'That's cool because...'", "timer": 180, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "BRIDGE BUILT! You used all 3 magic words. Draw the bridge you built between the two villages.", "timer": 120, "sensory_load": 1, "ef_demand": 2}
+    ],
+    "scaffolding": "If direct eye contact is uncomfortable, look at the bridge of the nose or forehead — or skip this entirely and focus on listening. If waiting to talk is too hard, use a 'talking stick' — only the holder talks. If the conversation is too abstract, use a topic card: 'Tell me about your favorite animal.' Reduce to 30 seconds instead of 2 minutes if needed.",
+    "extension": "Practice with a peer or sibling. Or role-play with stuffed animals first. Video record and watch back together (if comfortable).",
+    "celebration": "Bridge Master! You connected two villages with the power of LOOK, LISTEN, RESPOND. Every time you practice, the bridge gets stronger!",
+    "parent_notes": "This quest practices joint attention and conversational reciprocity — core social communication skills. DO NOT force eye contact if it's uncomfortable. Side-by-side positioning is equally valid for autistic communicators. The 'I liked when you said...' response frame gives Ezra a script for a common social demand. Note: How long can he sustain the conversation? Does he connect his response to what you said, or pivot to his own topic? Both are data points, not problems."
+  }
+]

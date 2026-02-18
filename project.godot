@@ -15,6 +15,24 @@ run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DosingTracker="*res://scripts/autoloads/dosing_tracker.gd"
+FeedbackTracker="*res://scripts/autoloads/feedback_tracker.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+DialogueQuest="*res://addons/dialogue_quest/scripts/dialogue_quest_interface.gd"
+Panku="*res://addons/panku_console/console.tscn"
+PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+
+[dialogue_quest]
+
+data_directory=&"res://dialogue_quest/"
+say_by_name=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/HTTPManager/plugin.cfg", "res://addons/copilot-advanced/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/dialogue_quest/plugin.cfg", "res://addons/gdscript_formatter/plugin.cfg", "res://addons/gloot/plugin.cfg", "res://addons/godot_llm_framework/plugin.cfg", "res://addons/godot_mcp/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/panku_console/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
+
 [input]
 
 move_forward={

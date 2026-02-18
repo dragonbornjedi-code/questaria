@@ -1,0 +1,244 @@
+[
+  {
+    "id": "SAGE-2026-02-018",
+    "realm": "thinking-tower",
+    "subcategory": "science-chemistry",
+    "title": "The Potion of Density",
+    "story": "Owl Sage hoots with fascination, peering into a glass beaker. 'Young Alchemist! I have discovered a riddle. Not all liquids get along! Some are heavy and stubborn, while others are light and floaty. I need you to create a Layered Potion to prove that liquids can stack without mixing. This requires a steady hand and a scientist's eye. Are you ready to master the magic of Density?'",
+    "category_display": "The Thinking Tower",
+    "difficulty": 2,
+    "xp": 60,
+    "duration_minutes": 30,
+    "materials": ["A tall clear glass or jar", "Water", "Vegetable Oil", "Dish Soap (blue or green looks best)", "Honey or Corn Syrup", "Food coloring (optional)", "A spoon", "Paper towels"],
+    "deep_objectives": {
+      "executive_function": "Inhibitory control (pouring slowly), sequencing (liquids must go in specific order), working memory (remembering which layer comes next)",
+      "social_emotional": "Patience, dealing with failure (if layers mix, we try again), awe/wonder at natural phenomena",
+      "sensory": "Visual discrimination (seeing the separation lines), proprioceptive control (tipping the spoon just right), olfactory (smelling the different liquids)",
+      "academic": "Physics (Density), viscosity, scientific observation, prediction"
+    },
+    "steps": [
+      {"instruction": "GATHER: Line up your liquids. Which one looks the thickest and heaviest? That one goes first. Pour the Honey (or syrup) into the bottom of the glass. Make it about two fingers deep. Ensure it doesn't touch the sides!", "timer": 120, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "LAYER 2: The Soap. This is tricky! Tilt the glass slightly. Pour the dish soap VERY slowly down the side of the glass so it slides on top of the honey. Do not let them splash together!", "timer": 120, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "LAYER 3: The Water. Mix a little food coloring into your water first. Now, use your spoon. Hold the spoon tip against the inside of the glass just above the soap. Pour the water GENTLY over the spoon. Slow... slow...", "timer": 120, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "LAYER 4: The Oil. Pour the vegetable oil slowly on top of the water. Watch it bubble and settle. It wants to float!", "timer": 90, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "OBSERVE: Look at your tower! How many stripes do you see? Why is the honey at the bottom and the oil at the top?", "timer": 60, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "THE DROP TEST: Drop a small grape or raisin into the glass. Where does it stop? Now drop a coin. Where does it stop? You are testing density!", "timer": 90, "sensory_load": 1, "ef_demand": 3}
+    ],
+    "scaffolding": "If pouring down the side is too hard motor-wise, use a turkey baster or pipette to place the liquids gently. If the layers mix, turn it into a 'Mixing Magic' lesson instead—it's still science! Use distinct colors for high contrast.",
+    "extension": "Try to find objects that float in each specific layer (a ping pong ball, a bolt, a cherry). Draw a diagram of the density tower in a lab notebook.",
+    "celebration": "Master Alchemist Ezra! You have stacked the unstackable! Owl Sage is recording your findings in the Great Book of Physics. You proved that density is a real magic force!",
+    "parent_notes": "This is a classic experiment that doubles as a heavy fine-motor regulation task. The requirement to pour *slowly* is a massive inhibitory control workout. Watch Ezra's frustration tolerance—if layers mix, validate the frustration ('It's annoying when it mixes!') but reframe it ('Now we know honey and soap mix easily if we pour fast').",
+    "real_world_connection": "Density explains why oil floats on ocean water after a spill, why helium balloons float in air, and why salad dressing separates until you shake it."
+  },
+  {
+    "id": "SAGE-2026-02-019",
+    "realm": "adventure-grounds",
+    "subcategory": "gross-motor-coordination",
+    "title": "The Dragon Egg Delivery",
+    "story": "Brave Bear looks nervous. He is holding a spoon with a round rock on it. 'Adventurer! We have a crisis! The Mama Dragon needs her eggs moved to the warm nest, but they are too hot to touch with our paws! We must carry them using the Ancient Spoons of Balance. If the egg touches the ground, it turns into... a regular rock. Can you help me carry the eggs across the Lava Field (the rug)?'",
+    "category_display": "The Adventure Grounds",
+    "difficulty": 2,
+    "xp": 55,
+    "duration_minutes": 20,
+    "materials": ["A soup spoon or serving spoon", "Plastic eggs, ping pong balls, or round lemons (The Dragon Eggs)", "Two bowls or baskets (Start and Finish)", "Pillows or tape to mark the 'path'"],
+    "deep_objectives": {
+      "executive_function": "Focus/Sustained attention, motor planning (adjusting speed to keep balance), impulse control (moving slower than you want to)",
+      "social_emotional": "Frustration tolerance (dropping the egg), resilience, imaginary play immersion",
+      "sensory": "Vestibular (balance), proprioceptive (adjusting arm muscles to keep spoon level), visual-motor integration",
+      "academic": "Physics (gravity/balance points), counting (eggs saved)"
+    },
+    "steps": [
+      {"instruction": "SETUP: Place the 'Nest' (empty bowl) on one side of the room. Place the 'Egg Clutch' (bowl with eggs) on the other. The floor between them is HOT LAVA!", "timer": 60, "sensory_load": 1, "ef_demand": 1},
+      {"instruction": "LEVEL 1: The Straight Path. Put an egg on your spoon. Walk normally to the nest. Drop it gently in. Save 3 eggs.", "timer": 120, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "LEVEL 2: The Wobbly Walk. The ground is shaking! Walk heel-to-toe (like on a tightrope) while carrying the egg.", "timer": 120, "sensory_load": 3, "ef_demand": 3},
+      {"instruction": "MOVEMENT BREAK: Shake out your arms! Wiggle your whole body like jelly to loosen up those balancing muscles.", "timer": 30, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "LEVEL 3: The Obstacle. Put a pillow on the floor. You must step OVER the pillow without dropping the egg from the spoon. Save 2 eggs this way.", "timer": 180, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "LEVEL 4: The Switch. Carry the egg halfway with your right hand, stop, switch the spoon to your left hand, and finish the walk.", "timer": 180, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "Count your saved eggs! How many baby dragons will hatch?", "timer": 60, "sensory_load": 1, "ef_demand": 2}
+    ],
+    "scaffolding": "If the egg falls too often, use a deeper ladle instead of a spoon, or use a beanbag/ball of socks that won't roll as easily. If the 'lava' makes him anxious, change the story to 'crossing a river.'",
+    "extension": "Try walking backward. Try doing it with eyes closed while Dad guides with voice instructions (trust exercise).",
+    "celebration": "Egg Guardian Ezra! You have saved the future dragons! Brave Bear is amazed at your steady hands. Even with the lava and the obstacles, you didn't give up!",
+    "parent_notes": "This builds 'crossing the midline' (Level 4) which is vital for reading and writing coordination. Watch his focus: does he stare at the egg (visual dominance) or look ahead (proprioceptive mastery)?",
+    "real_world_connection": "Carrying a full cup of water without spilling, carrying a plate to the table, and holding a pencil steady all rely on this same hand-eye coordination."
+  },
+  {
+    "id": "SAGE-2026-02-020",
+    "realm": "creation-studio",
+    "subcategory": "music-sound-construction",
+    "title": "The Nature Orchestra",
+    "story": "Spark Fox is tapping on a hollow log. 'Music isn't just in instruments, Ezra! Music is hiding in the trees, the kitchen, and the recycling bin! The Royal Orchestra lost their instruments, and the concert is tonight! We need to BUILD new instruments out of... whatever we can find! Can you build a shaker, a drum, and a strummer to save the concert?'",
+    "category_display": "The Creation Studio",
+    "difficulty": 2,
+    "xp": 65,
+    "duration_minutes": 30,
+    "materials": ["Empty water bottle or container", "Rice, beans, or beads (fillers)", "Rubber bands", "Empty tissue box or small container", "Paper tubes (toilet paper rolls)", "Tape", "Markers/Stickers"],
+    "deep_objectives": {
+      "executive_function": "Planning (gathering parts), flexibility (adjusting when materials don't work), sequencing (building steps)",
+      "social_emotional": "Creativity, resourcefulness, pride in making something functional",
+      "sensory": "Auditory discrimination (how do rice vs beans sound?), tactile (stretching rubber bands), fine motor (taping/sealing)",
+      "academic": "Acoustics (vibration = sound), engineering/design process"
+    },
+    "steps": [
+      {"instruction": "BUILD THE SHAKER: Take an empty bottle. Pour in a handful of rice or beans. Screw the lid on TIGHT (ask Dad to tape it shut). Decorate it. Give it a shake—what does it sound like?", "timer": 300, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "BUILD THE GUITAR: Take the tissue box. Stretch 3 rubber bands around the whole box so they go over the opening. Pluck them. Do thick bands sound lower or higher than thin ones?", "timer": 300, "sensory_load": 3, "ef_demand": 3},
+      {"instruction": "BUILD THE HORN: Take a paper tube. Hum into it. Now, tape a piece of wax paper over one end and poke a tiny hole in it. Hum again—does it buzz like a kazoo?", "timer": 300, "sensory_load": 3, "ef_demand": 2},
+      {"instruction": "THE CONCERT: Put on your favorite song. Play your Shaker for the fast parts. Play your Guitar for the slow parts. Play your Horn for the loud parts!", "timer": 180, "sensory_load": 4, "ef_demand": 3}
+    ],
+    "scaffolding": "If stretching rubber bands is frustrating (snapping risk), Dad can place them while Ezra directs 'where they go.' If the sound is overstimulating, use cotton balls in the shaker for a whisper-sound.",
+    "extension": "Try filling shakers with different amounts—does more air make a different sound? Create a 'score' using colored dots for when to play each instrument.",
+    "celebration": "Maestro Ezra! You built an entire orchestra from scratch! Spark Fox is dancing to your beat. You proved that music is everywhere if you know how to build it.",
+    "parent_notes": "This combines engineering with music. Pay attention to how he explores the sound—does he notice the pitch change with rubber band tension? That's physics!",
+    "real_world_connection": "Understanding vibration and pitch connects to how our vocal cords work, how speakers work, and why big dogs have deeper barks than small dogs."
+  },
+  {
+    "id": "SAGE-2026-02-021",
+    "realm": "life-lodge",
+    "subcategory": "history-connection",
+    "title": "The Time Traveler's Box",
+    "story": "Wise Raccoon holds an old, dusty key. 'This key opens the future, little one. But the box is empty! We must fill it with things from TODAY so that people in the future (maybe even Future Ezra!) will know what life was like right now. This is called a Time Capsule. We are going to freeze time inside a box. What is important enough to save?'",
+    "category_display": "The Life Lodge",
+    "difficulty": 1,
+    "xp": 50,
+    "duration_minutes": 25,
+    "materials": ["A shoe box or sturdy container", "Paper and pencil", "A toy or trinket (optional)", "A photo (or drawing of the family)", "Tape/String to seal it"],
+    "deep_objectives": {
+      "executive_function": "Abstract thinking (imagining the future), decision making (what to include), prioritizing importance",
+      "social_emotional": "Self-identity ('Who am I right now?'), connection to family, narrative building",
+      "sensory": "Writing/drawing, tactile handling of meaningful objects",
+      "academic": "History/Time concepts (Past/Present/Future), writing/dictation"
+    },
+    "steps": [
+      {"instruction": "INTERVIEW: Dad will ask you 3 questions. Write (or dictate) the answers. 1. What is your favorite food? 2. Who is your best friend? 3. What do you want to be when you grow up?", "timer": 300, "sensory_load": 1, "ef_demand": 3},
+      {"instruction": "THE ARTIFACT: Find ONE small toy or object that tells the future about what you love to play. Put it in the box.", "timer": 120, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "THE ART: Draw a picture of your family or your house as it looks TODAY. Put it in the box.", "timer": 300, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "THE HANDPRINT: Trace your hand on a piece of paper. Label it 'Ezra's Hand - Age 5'. Future Ezra's hand will be much bigger!", "timer": 180, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "SEAL THE VAULT: Close the box. Help Dad tape it shut. Write 'DO NOT OPEN UNTIL [Date]' on it.", "timer": 60, "sensory_load": 1, "ef_demand": 1}
+    ],
+    "scaffolding": "If abstract questions are hard, offer choices. 'Do you like pizza or nuggets best right now?' If he doesn't want to give up a toy, take a photo of the toy and put the photo in the box.",
+    "extension": "Hide the box and draw a map to find it. Record a video message to Future Ezra.",
+    "celebration": "Time Keeper Ezra! You have captured a piece of history! Wise Raccoon will guard this box. When you open it one day, you will remember this exact moment.",
+    "parent_notes": "This builds the concept of chronological time and 'autobiographical self'—the understanding that 'I' exist across time. This is often a delayed developmental milestone for neurodivergent kids.",
+    "real_world_connection": "Museums are just giant Time Capsules! Historians learn about the past by looking at the 'trash' and treasures people left behind."
+  },
+  {
+    "id": "SAGE-2026-02-022",
+    "realm": "heart-garden",
+    "subcategory": "social-empathy",
+    "title": "The Mask of Many Faces",
+    "story": "Gentle Giant looks at his reflection in the pond. 'Sometimes, my face says one thing, but my heart feels another. And sometimes, other people's faces are like puzzles! To be a true friend, we must learn to read the puzzle of the face. We are going to make Emotion Masks to help us understand what others are feeling without them saying a word.'",
+    "category_display": "The Heart Garden",
+    "difficulty": 2,
+    "xp": 50,
+    "duration_minutes": 20,
+    "materials": ["Paper plates (or cardstock cut into circles)", "Popsicle sticks (for handles)", "Markers/Crayons", "Mirror"],
+    "deep_objectives": {
+      "executive_function": "Focus on detail (eyebrows, mouth shape), inhibition (matching the face to the emotion requested)",
+      "social_emotional": "Affect recognition (reading faces), empathy, emotional vocabulary",
+      "sensory": "Visual processing of facial features, fine motor (drawing)",
+      "academic": "Art, Social Studies"
+    },
+    "steps": [
+      {"instruction": "MASK 1: HAPPY. Look in the mirror. Smile BIG. Look at your eyes—do they crinkle? Draw a Happy Face on the first plate. Make the mouth wide!", "timer": 180, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "MASK 2: ANGRY. Frown. Squeeze your eyebrows down. Draw an Angry Face. Use colors that feel angry (Red? Black?).", "timer": 180, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "MASK 3: SURPRISED. Open your mouth like an 'O'! Raise your eyebrows high! Draw a Surprised Face.", "timer": 180, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "THE GUESSING GAME: Dad will hold up a mask over his face. You have to guess the feeling. Then switch!", "timer": 120, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "ACT IT OUT: Hold up the Angry mask. Stomp your feet. Hold up the Happy mask. Dance! Match your body to the face.", "timer": 120, "sensory_load": 3, "ef_demand": 3}
+    ],
+    "scaffolding": "If drawing faces is hard, use pre-cut eyes/mouths that Ezra can glue on. Focus on just eyebrows and mouth—the key indicators.",
+    "extension": "Make a 'confused' or 'scared' mask. Try to have a conversation where you can only reply by holding up a mask.",
+    "celebration": "Face Reader Ezra! You cracked the code! Gentle Giant says you can now see into hearts by looking at faces.",
+    "parent_notes": "Explicitly teaching facial cues (eyebrows down = angry) is helpful for autistic children who may not intuit these signals. The mask acts as a buffer, making eye contact easier.",
+    "real_world_connection": "Reading faces helps us know when to approach someone or when to give them space."
+  },
+  {
+    "id": "SAGE-2026-02-023",
+    "realm": "sensory-sanctuary",
+    "subcategory": "sensory-tactile",
+    "title": "The Texture Detective",
+    "story": "Calm Chameleon has turned a bumpy, rough brown color. 'I am matching the tree bark!' she whispers. 'To be a Sensory Master, you must know the difference between rough and smooth, soft and scratchy, squishy and hard. I have hidden textures all over the house. Can you find them with your fingers?'",
+    "category_display": "The Sensory Sanctuary",
+    "difficulty": 1,
+    "xp": 45,
+    "duration_minutes": 20,
+    "materials": ["A bag or pillowcase (The Mystery Bag)", "Various household items: Cotton ball, sandpaper/nail file, smooth stone, LEGO brick, squishy toy, spoon"],
+    "deep_objectives": {
+      "executive_function": "Working memory (remembering the target texture), inhibition (touching without looking)",
+      "social_emotional": "Trust, vocabulary building (adjectives)",
+      "sensory": "Tactile discrimination (stereognosis - identifying objects by touch), sensory modulation",
+      "academic": "Descriptive language, categorization"
+    },
+    "steps": [
+      {"instruction": "HUNT: Find something SOFT. Bring it to the table.", "timer": 60, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "HUNT: Find something HARD and COLD. Bring it.", "timer": 60, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "HUNT: Find something ROUGH or SCRATCHY.", "timer": 60, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "THE MYSTERY BAG: Dad puts an item in the bag. Close your eyes. Put your hand in. Describe it! Is it smooth? Bumpy? Round? Guess what it is!", "timer": 120, "sensory_load": 3, "ef_demand": 3},
+      {"instruction": "RUBBING ART: Put a piece of paper over a bumpy surface (like a coin or LEGO baseplate). Rub a crayon over it. See the texture appear on paper!", "timer": 180, "sensory_load": 2, "ef_demand": 2}
+    ],
+    "scaffolding": "If the Mystery Bag is scary (tactile defensiveness), let him look while touching first. Avoid textures you know trigger aversions (like slime) unless he initiates.",
+    "extension": "Make a 'Texture Board' by gluing items to cardboard. Sort items by 'Feels Good' vs 'Feels Yucky'.",
+    "celebration": "Detective Ezra! Your fingers have eyes! Calm Chameleon is turning smooth blue because you did such a great job.",
+    "parent_notes": "This builds 'stereognosis'—the ability to identify things by touch alone. This is crucial for finding things in a pocket or backpack without looking.",
+    "real_world_connection": "We use this skill when digging for keys in a pocket or finding a light switch in the dark."
+  },
+  {
+    "id": "SAGE-2026-02-024",
+    "realm": "thinking-tower",
+    "subcategory": "math-sorting",
+    "title": "The Great Library Sort",
+    "story": "Owl Sage is flapping his wings in distress! 'The wind blew through the Thinking Tower and mixed up all the supplies! The socks are with the spoons! The blocks are with the cars! Chaos! We cannot think in this mess. I need a Master Sorter to categorize these items. Can you help me restore order?'",
+    "category_display": "The Thinking Tower",
+    "difficulty": 1,
+    "xp": 50,
+    "duration_minutes": 15,
+    "materials": ["A pile of mixed items (socks, silverware, toys, books)", "3 boxes or designated piles"],
+    "deep_objectives": {
+      "executive_function": "Categorization, cognitive shifting (sorting by color, then by shape), working memory",
+      "social_emotional": "Helping, restoring order, organizing environment",
+      "sensory": "Visual scanning, proprioceptive (moving items)",
+      "academic": "Math (sets and subsets), logic, attributes"
+    },
+    "steps": [
+      {"instruction": "THE PILE: Dump the mixed items on the floor. Look at the mess! Oh no!", "timer": 30, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "SORT BY TYPE: Put all the SOCKS in Box 1. Put all the TOYS in Box 2. Put all the SPOONS in Box 3.", "timer": 180, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "MIX IT UP! Put them back in the pile. Now, we change the rules!", "timer": 30, "sensory_load": 2, "ef_demand": 1},
+      {"instruction": "SORT BY COLOR: Put everything RED in Box 1. Put everything BLUE in Box 2. Everything else in Box 3.", "timer": 180, "sensory_load": 2, "ef_demand": 3},
+      {"instruction": "SORT BY FEEL: Put soft things in one pile. Hard things in another.", "timer": 120, "sensory_load": 2, "ef_demand": 3}
+    ],
+    "scaffolding": "Start with only two very different categories (Socks vs Blocks). Label the boxes with pictures so he remembers which is which.",
+    "extension": "Sort by function (Things you wear vs Things you play with). Count the items in each set—which has more?",
+    "celebration": "Order restored! Owl Sage can think clearly again. You are a Master of Logic!",
+    "parent_notes": "Sorting is the precursor to algebra and data analysis. Changing the sorting rule (from type to color) tests 'cognitive flexibility'—a key executive function.",
+    "real_world_connection": "We sort laundry, groceries, and files every day. Coding is basically just sorting data!"
+  },
+  {
+    "id": "SAGE-2026-02-025",
+    "realm": "life-lodge",
+    "subcategory": "fine-motor-knot",
+    "title": "The Sailor's Knot",
+    "story": "Wise Raccoon is sitting on a dock. 'I need to tie my boat so it doesn't float away! But my paws are slippery. To be a true adventurer, you must know how to tie things together. Today we learn the Loop and Swoop. It connects two ropes into one. Can you help me tie the boat?'",
+    "category_display": "The Life Lodge",
+    "difficulty": 3,
+    "xp": 70,
+    "duration_minutes": 20,
+    "materials": ["Two ropes of different colors (or shoelaces, thick yarn)", "A shoe (optional for bow tying)"],
+    "deep_objectives": {
+      "executive_function": "Sequencing, frustration tolerance, visual-spatial processing",
+      "social_emotional": "Persistence, dealing with mistakes, asking for help",
+      "sensory": "Tactile, fine motor manipulation, bilateral coordination (using two hands together)",
+      "academic": "Geometry (topology/knots), spatial reasoning"
+    },
+    "steps": [
+      {"instruction": "THE SNAKE: Lay your rope straight on the table. It's a snake.", "timer": 30, "sensory_load": 1, "ef_demand": 1},
+      {"instruction": "THE CROSS: Make an X with the two ropes. 'Over and Under.'", "timer": 60, "sensory_load": 1, "ef_demand": 2},
+      {"instruction": "THE TIGHTEN: Pull the ends tight. You made a simple knot!", "timer": 60, "sensory_load": 2, "ef_demand": 2},
+      {"instruction": "THE BUNNY EARS (Shoe tying intro): Make a loop (bunny ear) with one rope. Make a loop with the other. Cross the ears. Tuck one ear under. Pull!", "timer": 300, "sensory_load": 3, "ef_demand": 4},
+      {"instruction": "PRACTICE: Try to tie 3 knots in a row. Don't worry if they fall apart—that's how we learn!", "timer": 300, "sensory_load": 2, "ef_demand": 3}
+    ],
+    "scaffolding": "Use two different colored ropes (Red and Blue) so he can see which one goes where. 'Red goes over Blue.' Tying shoes is physically very hard for 5yo—focus on just the first knot (the X and pull) if the bow is too hard.",
+    "extension": "Learn a Square Knot. Tie a knot around a toy to 'rescue' it.",
+    "celebration": "Knot Master Ezra! The boat is safe! Your fingers are getting smarter every day.",
+    "parent_notes": "Knot tying forces both sides of the brain to talk to each other (bilateral integration). It is often very frustrating—keep it light and low-pressure.",
+    "real_world_connection": "Shoes, packages, trash bags, and camping all need knots!"
+  }
+]
