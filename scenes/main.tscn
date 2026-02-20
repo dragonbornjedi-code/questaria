@@ -1,42 +1,6 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=17 format=3 uid="uid://b7d6iffyonm1r"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ground"]
-size = Vector3(50, 0.5, 50)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
-size = Vector3(50, 0.5, 50)
-
-[sub_resource type="StandardMaterial3D" id="Mat_ground"]
-albedo_color = Color(0.25, 0.55, 0.3, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_plat1"]
-size = Vector3(4, 0.5, 4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_plat1"]
-size = Vector3(4, 0.5, 4)
-
-[sub_resource type="StandardMaterial3D" id="Mat_plat1"]
-albedo_color = Color(0.65, 0.45, 0.25, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_plat2"]
-size = Vector3(3, 0.5, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_plat2"]
-size = Vector3(3, 0.5, 3)
-
-[sub_resource type="StandardMaterial3D" id="Mat_plat2"]
-albedo_color = Color(0.45, 0.35, 0.6, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_plat3"]
-size = Vector3(3, 0.5, 5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_plat3"]
-size = Vector3(3, 0.5, 5)
-
-[sub_resource type="StandardMaterial3D" id="Mat_plat3"]
-albedo_color = Color(0.7, 0.3, 0.3, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_001"]
 sky_top_color = Color(0.3, 0.5, 0.85, 1)
@@ -52,6 +16,42 @@ ambient_light_source = 2
 ambient_light_color = Color(0.6, 0.6, 0.65, 1)
 ambient_light_energy = 0.5
 
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.25, 0.55, 0.3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plat1"]
+size = Vector3(4, 0.5, 4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plat1"]
+albedo_color = Color(0.65, 0.45, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plat1"]
+size = Vector3(4, 0.5, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plat2"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plat2"]
+albedo_color = Color(0.45, 0.35, 0.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plat2"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plat3"]
+size = Vector3(3, 0.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plat3"]
+albedo_color = Color(0.7, 0.3, 0.3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plat3"]
+size = Vector3(3, 0.5, 5)
+
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -59,8 +59,8 @@ environment = SubResource("Env_001")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 10, 0)
-shadow_enabled = true
 light_energy = 1.2
+shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="."]
 

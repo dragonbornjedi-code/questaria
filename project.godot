@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 DosingTracker="*res://scripts/autoloads/dosing_tracker.gd"
 FeedbackTracker="*res://scripts/autoloads/feedback_tracker.gd"
+TtsClient="*res://scripts/audio/tts_client.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 DialogueQuest="*res://addons/dialogue_quest/scripts/dialogue_quest_interface.gd"
 Panku="*res://addons/panku_console/console.tscn"

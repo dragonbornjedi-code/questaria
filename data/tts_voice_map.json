@@ -1,0 +1,42 @@
+{
+  "ignavar": {
+    "voice": "en-US-GuyNeural",
+    "style": "narration-professional",
+    "description": "IGNAVAR the dragon — deep, gravelly, wise guardian"
+  },
+  "sage": {
+    "voice": "en-US-AriaNeural",
+    "style": "hopeful",
+    "description": "SAGE the Owl — warm, scholarly, encouraging"
+  },
+  "brave_bear": {
+    "voice": "en-US-JasonNeural",
+    "style": "cheerful",
+    "description": "Brave Bear — energetic, silly, motivating"
+  },
+  "spark_fox": {
+    "voice": "en-US-SaraNeural",
+    "style": "excited",
+    "description": "Spark Fox — mischievous, colorful, creative"
+  },
+  "gentle_giant": {
+    "voice": "en-US-TonyNeural",
+    "style": "gentle",
+    "description": "Gentle Giant — big, soft, nurturing"
+  },
+  "calm_chameleon": {
+    "voice": "en-US-JennyNeural",
+    "style": "calm",
+    "description": "Calm Chameleon — soothing, meditative, peaceful"
+  },
+  "wise_raccoon": {
+    "voice": "en-US-NancyNeural",
+    "style": "friendly",
+    "description": "Wise Raccoon — practical, resourceful, helpful"
+  },
+  "narrator": {
+    "voice": "en-US-JennyNeural",
+    "style": "narration-relaxed",
+    "description": "Game narrator — neutral, clear, guiding"
+  }
+}
