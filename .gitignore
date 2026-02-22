@@ -42,3 +42,9 @@ ollama-config.json
 *.exe
 *.apk
 *.aab
+
+# Personal smart home bridge (contains Tailscale IPs, HA config)
+scripts/autoloads/phoenix_bridge.gd
+config/ha_config.cfg
+
+*.uid
