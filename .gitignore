@@ -48,3 +48,4 @@ scripts/autoloads/phoenix_bridge.gd
 config/ha_config.cfg
 
 *.uid
+.aider*

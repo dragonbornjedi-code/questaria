@@ -25,6 +25,7 @@ DialogueQuest="*res://addons/dialogue_quest/scripts/dialogue_quest_interface.gd"
 Panku="*res://addons/panku_console/console.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 PhoenixBridge="*res://scripts/autoloads/phoenix_bridge.gd"
+NpcAiClient="*res://scripts/npcs/npc_ai_client.gd"
 
 [dialogue_quest]
 

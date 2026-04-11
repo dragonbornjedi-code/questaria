@@ -34,6 +34,13 @@ Quest list:     GET  http://127.0.0.1:3001/api/questaria/quests
 Work log:       POST http://127.0.0.1:3001/api/ai-work/log
 Fallback: res://data/npc_fallback_responses.json (always available)
 
+## Smart Home Bridges (HA Green)
+- Piper TTS:      Port 5002 (Voice Pipeline)
+- Whisper STT:    Port 10300 (Voice Pipeline)
+- MQTT Broker:    Port 1883 (Event Bridge)
+- Sigil Sky Grid: LED Effects only (Visual Bridge - Quest events → Govee/LEDs)
+- Node-RED:       Port 1880 (Automation Orchestration)
+
 ## Writable Paths
 /var/lib/phoenix-ai/workspace/questaria
 /var/log/phoenix-ai

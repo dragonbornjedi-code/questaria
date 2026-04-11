@@ -1,9 +1,9 @@
 class_name NpcAiClient
 extends Node
-## NpcAiClient — HTTP wrapper for IGNAVAR/SAGE AI responses via Life-of-Josh proxy
+## NpcAiClient — HTTP wrapper for IGNAVAR/SAGE AI responses via Victoria API
 ##
 ## Architecture:
-##   Game State → POST /api/questaria/npc-response → LoJ proxy → Ollama → response
+##   Game State → POST /api/questaria/npc-response → victoria-api → AI Model → response
 ##   Total latency: ~1.5–3 seconds on home LAN
 ##
 ## Timeout rule (HARD — from engineering_standards.md):
@@ -19,8 +19,8 @@ extends Node
 signal response_ready(npc_id: String, text: String, from_ai: bool)
 signal request_timed_out(npc_id: String)
 
-const LOJ_BASE_URL := "http://localhost:3030"
-const NPC_ENDPOINT := "/api/questaria/npc-response"
+const VICTORIA_API_URL := "http://127.0.0.1:3001"
+const RESPONSE_ENDPOINT := "/api/questaria/npc-response"
 const TIMEOUT_SECONDS := 4.0
 const FALLBACK_PATH := "res://data/npc_fallback_responses.json"
 const PROMPT_POOLS_PATH := "res://data/npc_prompt_pools.json"
@@ -111,7 +111,7 @@ func request_response(npc_id: String, game_state: Dictionary, on_complete: Calla
 	)
 
 	var err := http.request(
-		LOJ_BASE_URL + NPC_ENDPOINT,
+		VICTORIA_API_URL + RESPONSE_ENDPOINT,
 		headers,
 		HTTPClient.METHOD_POST,
 		body
@@ -200,7 +200,7 @@ func _load_prompt_pools() -> void:
 
 
 func _log_timeout(npc_id: String, game_state: Dictionary) -> void:
-	# Log to Life-of-Josh AI Work Tracker (fire and forget)
+	# Log to Victoria AI Work Tracker (fire and forget)
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.timeout = 3.0
@@ -211,6 +211,6 @@ func _log_timeout(npc_id: String, game_state: Dictionary) -> void:
 		"description": "NPC AI timeout: " + npc_id + " in " + game_state.get("realm", "unknown"),
 		"tags": ["questaria", "npc", "timeout"]
 	})
-	http.request(LOJ_BASE_URL + "/api/ai-work/log",
+	http.request(VICTORIA_API_URL + "/api/ai-work/log",
 		["Content-Type: application/json"],
 		HTTPClient.METHOD_POST, body)

@@ -1,9 +1,9 @@
 extends Node
-## TtsClient — Azure TTS via Life-of-Josh proxy
+## TtsClient — TTS via Victoria API (Local Piper/Whisper)
 ##
 ## Architecture:
-##   NPC dialogue text → POST /api/questaria/tts → LoJ → Azure Speech → MP3 audio
-##   API key stays on Crucible, never in the game client.
+##   NPC dialogue text → POST /api/questaria/tts → victoria-api → Local TTS (Piper) → MP3 audio
+##   Local hosting on HA Green (Crucible) ensures privacy and offline capability.
 ##
 ## Usage:
 ##   TtsClient.speak("ignavar", "Welcome, young adventurer!")
@@ -16,7 +16,7 @@ signal speech_started(npc_id: String)
 signal speech_finished(npc_id: String)
 signal speech_failed(npc_id: String, error: String)
 
-const LOJ_BASE_URL := "http://localhost:3030"
+const VICTORIA_API_URL := "http://127.0.0.1:3001"
 const TTS_ENDPOINT := "/api/questaria/tts"
 const TIMEOUT_SECONDS := 4.0
 
@@ -90,7 +90,7 @@ func speak(npc_id: String, text: String, on_complete: Callable = Callable()) -> 
 	})
 
 	var err := http.request(
-		LOJ_BASE_URL + TTS_ENDPOINT,
+		VICTORIA_API_URL + TTS_ENDPOINT,
 		["Content-Type: application/json"],
 		HTTPClient.METHOD_POST,
 		body

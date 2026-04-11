@@ -91,7 +91,7 @@ func load_from_api(profile_id: String, on_complete: Callable) -> void:
 				validated.append(q)
 		on_complete.call(validated)
 	)
-	var base_url := "http://localhost:3030"
+	var base_url := "http://127.0.0.1:3001"
 	var url := base_url + "/api/questaria/quests"
 	if not profile_id.is_empty():
 		url += "?profile_id=" + profile_id
