@@ -65,14 +65,21 @@ func start(regulation_state: String = "sunny") -> void:
 	_regulation_state = regulation_state
 	_started_at = Time.get_ticks_msec()
 
-	quest_started.emit(_quest_data.get("id", ""))
+	var quest_id: String = _quest_data.get("id", "")
+	var realm: String = _quest_data.get("realm", "")
+	quest_started.emit(quest_id)
 	FeedbackTracker.record_positive("quest_started")
+	
+	if PhoenixBridge:
+		PhoenixBridge.publish_quest_start(quest_id, realm)
 
 	# "partly_cloudy" → insert movement break at step 0 before any instruction
 	if regulation_state == "partly_cloudy" and not _movement_break_inserted:
 		_movement_break_inserted = true
 		var suggestion := DosingTracker.get_movement_suggestion()
 		movement_break_needed.emit(suggestion)
+		if PhoenixBridge:
+			PhoenixBridge.publish_movement_break(suggestion)
 		# After break, caller calls resume_after_break()
 		return
 
@@ -137,6 +144,8 @@ func _show_current_step() -> void:
 		DosingTracker.mark_movement_done()
 		var suggestion := DosingTracker.get_movement_suggestion()
 		movement_break_needed.emit(suggestion)
+		if PhoenixBridge:
+			PhoenixBridge.publish_movement_break(suggestion)
 		# After break, caller calls resume_after_break()
 		return
 
@@ -161,12 +170,14 @@ func _finish_quest() -> void:
 		_profile.realm_progress[realm] = current_progress + 1
 
 	quest_completed.emit(quest_id, xp, _profile)
+	if PhoenixBridge:
+		PhoenixBridge.publish_quest_complete(quest_id, xp, realm)
 
-	# Log to Life-of-Josh (fire and forget via HTTP — non-blocking)
-	_log_completion_to_loj(quest_id, xp, realm)
+	# Log to Victoria AI Work Tracker (fire and forget via HTTP — non-blocking)
+	_log_completion_to_victoria(quest_id, xp, realm)
 
 
-func _log_completion_to_loj(quest_id: String, xp: int, realm: String) -> void:
+func _log_completion_to_victoria(quest_id: String, xp: int, realm: String) -> void:
 	var http := HTTPRequest.new()
 	if get_tree() and get_tree().root:
 		get_tree().root.add_child(http)
@@ -180,7 +191,7 @@ func _log_completion_to_loj(quest_id: String, xp: int, realm: String) -> void:
 			"filesModified": []
 		})
 		http.request(
-			"http://localhost:3030/api/ai-work/log",
+			"http://127.0.0.1:3001/api/ai-work/log",
 			["Content-Type: application/json"],
 			HTTPClient.METHOD_POST, body
 		)

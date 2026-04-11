@@ -1,152 +1,66 @@
-class_name RegulationCheckIn
-extends CanvasLayer
-## RegulationCheckIn — Body Weather Station gate before every quest
+extends Control
+## RegulationCheckIn — Daily check-in scene following SAGE/NMT principles.
 ##
-## Research basis: NMT (Dr. Bruce Perry) — Regulate → Relate → Reason.
-## Academic learning (cortex) is inaccessible during high arousal.
-## This gate ensures we route the player appropriately before any cognitive work.
-##
-## Body weather states and routing:
-##   ☀️  sunny       → quest loads normally
-##   🌤  partly_cloudy → extra movement break inserted at step 1
-##   ⛅  cloudy       → player chooses: quest OR Sensory Sanctuary
-##   🌧  rainy        → gentle redirect to Adventure Grounds movement quest
-##   ⛈  stormy       → dedicated sensory break scene, no academic quest
-##
-## Signals:
-##   regulation_selected(state: String)  — player chose their state
-##   quest_approved(state: String)       — state allows the quest
-##   redirect_requested(realm: String)   — needs a different realm first
-##   break_requested()                   — stormy: sensory break instead
-##
-## Usage:
-##   var checkin = RegulationCheckIn.instantiate_and_show(get_tree(), player_profile)
-##   checkin.quest_approved.connect(_on_quest_approved)
-##   checkin.redirect_requested.connect(_on_redirect)
+## Ignivar asks Ezra how they feel today using weather metaphors.
+## BANNED: bad, sad, wrong, failed.
+## REQUIRED: growth framing, effort praise, choice.
 
-signal regulation_selected(state: String)
-signal quest_approved(state: String)
-signal redirect_requested(realm: String)
-signal break_requested()
+signal checkin_completed(state: String)
 
-const STATES: Array[String] = ["sunny", "partly_cloudy", "cloudy", "rainy", "stormy"]
+@onready var prompt_label: Label = $VBoxContainer/PromptLabel
+@onready var options_container: HBoxContainer = $VBoxContainer/OptionsContainer
 
-const STATE_DISPLAY := {
-	"sunny": {"emoji": "☀️", "label": "Sunny", "description": "I feel great and ready!"},
-	"partly_cloudy": {"emoji": "🌤", "label": "Partly Cloudy", "description": "Pretty good, a bit wiggly"},
-	"cloudy": {"emoji": "⛅", "label": "Cloudy", "description": "I feel okay but unsure"},
-	"rainy": {"emoji": "🌧", "label": "Rainy", "description": "I need to move first"},
-	"stormy": {"emoji": "⛈", "label": "Stormy", "description": "I need a break right now"}
+const WEATHER_OPTIONS = {
+	"sunny": {"label": "Energetic", "emoji": "☀️", "color": Color.YELLOW},
+	"partly_cloudy": {"label": "Good", "emoji": "🌤️", "color": Color.LIGHT_BLUE},
+	"cloudy": {"label": "Needs Movement", "emoji": "☁️", "color": Color.GRAY},
+	"rainy": {"label": "Quiet Time", "emoji": "🌧️", "color": Color.CORNFLOWER_BLUE},
+	"stormy": {"label": "Needs Calm First", "emoji": "⛈️", "color": Color.MEDIUM_PURPLE}
 }
-
-# Routing rules per state
-const ROUTING := {
-	"sunny": "approve",
-	"partly_cloudy": "approve_with_movement_break",
-	"cloudy": "offer_choice",
-	"rainy": "redirect_movement",
-	"stormy": "sensory_break"
-}
-
-var _profile: PlayerProfile
-var _selected_state: String = ""
-var _pending_quest_id: String = ""
-
-# UI node references (set in scene, see regulation_checkin.tscn)
-@onready var _state_buttons: Array = []
-@onready var _choice_panel: Control = null
-@onready var _description_label: Label = null
 
 
 func _ready() -> void:
-	# UI is created dynamically since we have no scene file yet
-	_build_ui()
+	prompt_label.text = "Hi Ezra! How is your inner weather today?"
+	_setup_options()
+	
+	# Initial NPC greeting
+	if TtsClient:
+		TtsClient.speak("ignavar", "Hi Ezra! I'm so glad to see you. How is your inner weather feeling today? You can pick the one that matches your energy!")
 
 
-## Show the check-in screen for a specific quest.
-func show_for_quest(quest_id: String, profile: PlayerProfile) -> void:
-	_pending_quest_id = quest_id
-	_profile = profile
-	show()
-	FeedbackTracker.record_positive("regulation_checkin_started")
-
-
-## Called when player taps a weather state button.
-func _on_state_selected(state: String) -> void:
-	if state not in STATES:
-		push_error("RegulationCheckIn: unknown state " + state)
-		return
-
-	_selected_state = state
-	regulation_selected.emit(state)
-
-	# Record to profile
-	if _profile:
-		_profile.record_regulation(state, "checkin")
-
-	# Record positive feedback for completing check-in
-	FeedbackTracker.record_positive("regulation_checkin_done")
-
-	# Route based on state
-	_route_by_state(state)
-
-
-func _route_by_state(state: String) -> void:
-	var route: String = ROUTING.get(state, "approve")
-
-	match route:
-		"approve":
-			quest_approved.emit(state)
-			hide()
-
-		"approve_with_movement_break":
-			# Quest will fire, but quest_runner inserts movement break at step 1
-			quest_approved.emit(state)
-			hide()
-
-		"offer_choice":
-			_show_choice_panel()
-
-		"redirect_movement":
-			# Redirect to Adventure Grounds for a movement quest first
-			redirect_requested.emit("adventure_grounds")
-			hide()
-
-		"stormy":
-			break_requested.emit()
-			hide()
-
-
-func _show_choice_panel() -> void:
-	# Show: "Continue to quest" vs "Visit Sensory Sanctuary"
-	# For now, emit approval — full UI implementation in regulation_checkin.tscn
-	quest_approved.emit(_selected_state)
-	hide()
-
-
-## Build minimal UI (replaced by proper .tscn scene in Phase 2)
-func _build_ui() -> void:
-	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_CENTER)
-	add_child(vbox)
-
-	var title := Label.new()
-	title.text = "How is your body feeling right now?"
-	vbox.add_child(title)
-
-	for state in STATES:
-		var info: Dictionary = STATE_DISPLAY[state]
+func _setup_options() -> void:
+	for key in WEATHER_OPTIONS:
+		var data = WEATHER_OPTIONS[key]
 		var btn := Button.new()
-		btn.text = info["emoji"] + "  " + info["label"] + " — " + info["description"]
-		btn.pressed.connect(_on_state_selected.bind(state))
-		vbox.add_child(btn)
+		btn.text = data.emoji + "\n" + data.label
+		btn.custom_minimum_size = Vector2(120, 100)
+		btn.add_theme_color_override("font_color", data.color)
+		btn.pressed.connect(_on_option_selected.bind(key))
+		options_container.add_child(btn)
 
 
-## Factory method — instantiate, add to scene, and return.
-## Use this instead of direct instantiation.
-static func instantiate_and_show(tree: SceneTree, profile: PlayerProfile) -> RegulationCheckIn:
-	var checkin := RegulationCheckIn.new()
-	tree.root.add_child(checkin)
-	checkin._profile = profile
-	checkin._build_ui()
-	return checkin
+func _on_option_selected(state: String) -> void:
+	var response := ""
+	match state:
+		"sunny":
+			response = "Warp speed! You've got so much energy for adventure today!"
+		"partly_cloudy":
+			response = "A wonderful day for exploring. What should we build first?"
+		"cloudy":
+			response = "I feel that too sometimes. Maybe a little movement will help us find our rhythm!"
+		"rainy":
+			response = "A cozy day for thinking and creating. I'm glad you're here with me."
+		"stormy":
+			response = "It's okay to feel like a big storm. Let's take a slow breath together before we start."
+
+	if TtsClient:
+		TtsClient.speak("ignavar", response)
+	
+	if PhoenixBridge:
+		PhoenixBridge.publish_regulation_change(state)
+	checkin_completed.emit(state)
+	
+	# Fade out or close
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 1.0)
+	tween.finished.connect(queue_free)
