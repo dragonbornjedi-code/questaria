@@ -1,0 +1,546 @@
+[
+  {
+    "id": "SAGE-2026-04-001",
+    "realm": "thinking_tower",
+    "title": "The Redstone Circuit Master",
+    "story": "The lights in the Thinking Tower have flickered out! To fix them, you need to use your Redstone logic. You are the engineer who can get the energy flowing again to save the day!",
+    "difficulty": 1,
+    "xp": 50,
+    "duration_minutes": 10,
+    "materials": ["5-10 small toys or blocks", "A flat surface"],
+    "deep_objectives": {
+      "executive_function": "Categorization and sorting skills",
+      "social_emotional": "Building confidence through problem-solving",
+      "sensory": "Visual discrimination of size and color",
+      "academic": "Early math concepts: Seriation (ordering by size)"
+    },
+    "steps": [
+      {
+        "instruction": "Gather 5 of your favorite blocks or toys. These are your Redstone power cells!",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "5 items gathered",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Line them up from the smallest to the biggest. You tried a different way to look at them! Scientists do that to solve puzzles.",
+        "timer": 180,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Items ordered by size",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice time: Do you want to sort them by color now, or push through and try to find two items that are exactly the same size?",
+        "timer": 120,
+        "sensory_load": "low",
+        "ef_demand": "high",
+        "success_check": "Choice made and sorting completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "MOVEMENT BREAK: Do a 'Creeper Hiss' stretch! Reach your arms as high as a tower, then hiss like a Creeper and drop low to the ground into a soft 'relax-cloud'.",
+        "timer": 60,
+        "sensory_load": "medium",
+        "ef_demand": "low",
+        "success_check": "Stretch completed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If sorting is tricky, hold two items up and ask 'Which one is bigger?'. If he feels stuck, offer a 'power-up' by doing one step together.",
+    "extension": "Can you find a Redstone block (something red) in the room to finish the circuit?",
+    "celebration": "The lights are back on! You kept trying even when it was tricky to find the right order. You are a Master Engineer!",
+    "parent_notes": "Observe if Ezra prefers size or color sorting. If he gets frustrated by the 'same size' challenge, celebrate the effort of looking closely rather than finding a match.",
+    "real_world_connection": "Sorting and ordering are the foundation of organization and logical thinking in daily tasks.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-002",
+    "realm": "thinking_tower",
+    "title": "Star Map Navigator",
+    "story": "A group of friendly aliens is lost near the Thinking Tower! They need a Star Map Navigator to show them the way home by grouping the stars correctly.",
+    "difficulty": 2,
+    "xp": 60,
+    "duration_minutes": 12,
+    "materials": ["Paper", "Crayons or Markers", "Stickers (optional)"],
+    "deep_objectives": {
+      "executive_function": "Set-shifting and cognitive flexibility",
+      "social_emotional": "Empathy for the 'lost aliens'",
+      "sensory": "Fine motor control through drawing stars",
+      "academic": "Science: Astronomy and classification"
+    },
+    "steps": [
+      {
+        "instruction": "Draw 6 stars on your paper. Some can be big, some can be small, and some can have different colors.",
+        "timer": 180,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "6 stars drawn",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Group the stars that belong together. You might group them by color or size! You're thinking like a real astronaut.",
+        "timer": 120,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Stars grouped",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Should we add a 'Black Hole' circle to the map to avoid, or a 'Warp Gate' for a shortcut?",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Choice made and added to map",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "SENSORY BREAK: Close your eyes and imagine you are floating in the quiet, dark space for 3 deep breaths.",
+        "timer": 45,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "3 breaths completed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If drawing stars is difficult, use stickers or draw simple circles and call them 'planets'. Provide a starting example of a group.",
+    "extension": "Can you name the groups you made? For example, 'The Blue Galaxy' or 'The Tiny Suns'.",
+    "celebration": "The aliens found their way home! You used your navigator brain to organize the sky. Great job exploring!",
+    "parent_notes": "Note if Ezra creates his own categories or follows suggestions. Praise the strategy of grouping rather than the drawing itself.",
+    "real_world_connection": "Classification helps children make sense of a complex world by finding similarities.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-003",
+    "realm": "adventure_grounds",
+    "title": "The Moon Jump Training",
+    "story": "The gravity on the Moon is much lower than Earth! To prepare for your mission, you need to practice your Astronaut jumps and landings.",
+    "difficulty": 1,
+    "xp": 45,
+    "duration_minutes": 8,
+    "materials": ["Open space", "Soft rug or pillows"],
+    "deep_objectives": {
+      "executive_function": "Inhibitory control (stopping on command)",
+      "social_emotional": "Risk assessment in a safe environment",
+      "sensory": "Proprioceptive and vestibular input",
+      "academic": "Physical education: Balance and motor planning"
+    },
+    "steps": [
+      {
+        "instruction": "Practice 5 slow-motion jumps like you're on the Moon. See how softly you can land!",
+        "timer": 60,
+        "sensory_load": "high",
+        "ef_demand": "medium",
+        "success_check": "5 jumps completed",
+        "is_movement_break": true
+      },
+      {
+        "instruction": "Choice: Do you want to try jumping over a 'Moon Crater' (a pillow) or try to balance on one 'Space Boot' (one leg) for 5 seconds?",
+        "timer": 60,
+        "sensory_load": "high",
+        "ef_demand": "medium",
+        "success_check": "Choice completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Freeze! When I say 'Red Moon', stay perfectly still. When I say 'Green Moon', do your slow jumps. You're controlling your astronaut suit perfectly!",
+        "timer": 120,
+        "sensory_load": "medium",
+        "ef_demand": "high",
+        "success_check": "Inhibitory control demonstrated",
+        "is_movement_break": false
+      }
+    ],
+    "scaffolding": "If balancing is hard, allow him to hold onto a chair. For 'Freeze', use a visual signal like a colored paper if auditory processing is slow.",
+    "extension": "Try to 'Moon Walk' backward to your starting point.",
+    "celebration": "Mission Ready! You kept trying even when the Moon jumps made you wobbly. You have excellent space balance!",
+    "parent_notes": "Watch for motor planning — does he pause before jumping? This is a sign of 'thinking with the body'. Encourage the slow landings for proprioceptive feedback.",
+    "real_world_connection": "Body awareness and balance are essential for physical safety and navigating the environment.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-004",
+    "realm": "adventure_grounds",
+    "title": "Creeper Stealth Mission",
+    "story": "Shhh! You need to get across the Adventure Grounds without waking up the sleeping Creepers. This mission requires a very quiet body and super stealth!",
+    "difficulty": 2,
+    "xp": 55,
+    "duration_minutes": 10,
+    "materials": ["A hallway or large room", "Small items to 'collect'"],
+    "deep_objectives": {
+      "executive_function": "Planning and execution of a sequence",
+      "social_emotional": "Self-regulation and impulse control",
+      "sensory": "Tactile awareness (avoiding stepping on noisy things)",
+      "academic": "Physical education: Coordination"
+    },
+    "steps": [
+      {
+        "instruction": "Crawl across the room on your hands and knees, moving like a spider. Stay low to avoid being seen!",
+        "timer": 90,
+        "sensory_load": "high",
+        "ef_demand": "medium",
+        "success_check": "Crossed the room",
+        "is_movement_break": true
+      },
+      {
+        "instruction": "Choice: Do you want to tip-toe past the 'Sleeping Creeper' (a chair) or crawl under the 'Stone Arch' (a table)?",
+        "timer": 60,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Choice completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Pick up 3 'Diamond Ores' (toys) along the way without making a single sound. You're being so careful with your movement!",
+        "timer": 120,
+        "sensory_load": "medium",
+        "ef_demand": "high",
+        "success_check": "Items collected quietly",
+        "is_movement_break": false
+      }
+    ],
+    "scaffolding": "If tip-toeing is hard, suggest 'giant quiet steps' instead. If the environment is too loud, use a 'stealth cloak' (a blanket) to help him feel contained and calm.",
+    "extension": "Can you do the mission while carrying a 'potion bottle' (a cup of water) without spilling a drop?",
+    "celebration": "The Creepers never heard you! You used your stealth strategy to finish the mission. You're a master of quiet movement!",
+    "parent_notes": "Observe how Ezra adjusts his body to be 'stealthy'. Does he use his whole body or just his feet? This shows his level of gross motor integration.",
+    "real_world_connection": "Quiet movement and body control are important for respect of space and self-regulation.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-005",
+    "realm": "creation_studio",
+    "title": "Blueprint Builder: Mars Base",
+    "story": "The Astronauts need a new home on Mars! You are the Lead Architect in the Creation Studio. Can you design a base that can stand up to the red dust storms?",
+    "difficulty": 2,
+    "xp": 65,
+    "duration_minutes": 15,
+    "materials": ["Cardboard boxes or LEGO", "Paper and pencil for 'blueprints'"],
+    "deep_objectives": {
+      "executive_function": "Planning and visual-spatial reasoning",
+      "social_emotional": "Pride in creation",
+      "sensory": "Fine motor construction",
+      "academic": "Engineering: Structural stability"
+    },
+    "steps": [
+      {
+        "instruction": "Draw a circle for the living room and a square for the rocket dock on your paper. This is your mission blueprint!",
+        "timer": 180,
+        "sensory_load": "low",
+        "ef_demand": "high",
+        "success_check": "Blueprint drawn",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Build your base using big blocks for strength or small blocks for detail. Which path do you want to take?",
+        "timer": 300,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Building started",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Wait! A dust storm is coming! MOVEMENT BREAK: Spin around like a dust storm for 10 seconds, then 'land' back in your builder chair.",
+        "timer": 60,
+        "sensory_load": "high",
+        "ef_demand": "low",
+        "success_check": "Spin completed",
+        "is_movement_break": true
+      },
+      {
+        "instruction": "Finish building your base. You kept building even when the 'storm' tried to distract you!",
+        "timer": 300,
+        "sensory_load": "medium",
+        "ef_demand": "high",
+        "success_check": "Base finished",
+        "is_movement_break": false
+      }
+    ],
+    "scaffolding": "If 3D building is overwhelming, stick to the 2D blueprint and use stickers for 'furniture'. Offer help to connect tricky blocks.",
+    "extension": "Add a 'space garden' to your base where the astronauts can grow their food.",
+    "celebration": "The Mars Base is complete! It looks strong and ready for the astronauts. Your blueprint strategy worked perfectly!",
+    "parent_notes": "Does Ezra follow his blueprint, or does his plan change as he builds? Both are great! Changing a plan shows cognitive flexibility.",
+    "real_world_connection": "Planning before doing is a key executive function skill used in everything from cooking to schoolwork.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-006",
+    "realm": "creation_studio",
+    "title": "Pixel Art Crafting",
+    "story": "In Minecraft, everything is made of blocks! Today in the Creation Studio, you'll make 'Pixel Art' just like in the game. What blocky masterpiece will you create?",
+    "difficulty": 1,
+    "xp": 40,
+    "duration_minutes": 12,
+    "materials": ["Graph paper or paper with a grid", "Markers or colored pencils"],
+    "deep_objectives": {
+      "executive_function": "Working memory (following a grid)",
+      "social_emotional": "Self-expression",
+      "sensory": "Visual tracking",
+      "academic": "Art: Pixel/Digital art concepts"
+    },
+    "steps": [
+      {
+        "instruction": "Pick 3 colors: one for 'Grass', one for 'Dirt', and one for 'Sky'.",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "Colors chosen",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Color in one square at a time on your paper to make a 'Grass Block'. You're staying inside the lines so well!",
+        "timer": 180,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Grass block completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Do you want to add a 'Pixel Flower' to your art, or try to draw a 'Pixel Sun' in the corner?",
+        "timer": 120,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Art detail added",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "SENSORY BREAK: Shake your hands out like you're shaking off 'pixel dust' for 20 seconds.",
+        "timer": 30,
+        "sensory_load": "medium",
+        "ef_demand": "low",
+        "success_check": "Hands shaken",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If graph paper squares are too small, draw a large 3x3 grid for him. Use 'dot markers' to make filling squares easier.",
+    "extension": "Can you make a pattern with your pixels? Like Grass-Dirt-Grass-Dirt.",
+    "celebration": "Your Pixel Art is amazing! You used your 'builder brain' to fill in the grid. It looks just like a screenshot from the game!",
+    "parent_notes": "Pixel art requires careful visual tracking. If he misses a square, celebrate the effort of 'filling the world' rather than the accuracy of the grid.",
+    "real_world_connection": "Understanding how small parts (pixels) make a whole (image) is a foundational concept in technology and art.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-007",
+    "realm": "heart_garden",
+    "title": "Villager Trading Post",
+    "story": "The Villagers in the Heart Garden want to trade! To get what you need, you have to listen to what THEY need. Being a good trader means being a good friend.",
+    "difficulty": 2,
+    "xp": 50,
+    "duration_minutes": 10,
+    "materials": ["Stuffed animals or toys to be 'Villagers'", "Play money or 'Emerald' blocks"],
+    "deep_objectives": {
+      "executive_function": "Working memory (remembering the trade)",
+      "social_emotional": "Perspective taking and empathy",
+      "sensory": "Auditory processing",
+      "academic": "Social Studies: Economics and community"
+    },
+    "steps": [
+      {
+        "instruction": "Set up 2 'Villagers' (stuffed animals). I will be the voice of the Villagers. Listen: 'I'm hungry, I want to trade an emerald for an apple!'",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Villagers set up and listening",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Find an item that can be an 'apple' and bring it to the Villager. You listened so carefully to what they wanted!",
+        "timer": 120,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Trade completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: The second Villager is sad. Do you want to give them a 'High Five' or tell them a 'Space Joke' to make them feel better?",
+        "timer": 60,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Social interaction completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "MOVEMENT BREAK: Do a 'Villager Nod'! Cross your arms and nod your head while saying 'Hrmmm' 3 times.",
+        "timer": 30,
+        "sensory_load": "medium",
+        "ef_demand": "low",
+        "success_check": "Nod completed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If he forgets the request, repeat it simply: 'Apple for Emerald'. Use pictures of the items to help his working memory.",
+    "extension": "Ask Ezra what HE would like to trade for. 'What do YOU want today, Trader Ezra?'",
+    "celebration": "The Trading Post is a success! You made the Villagers very happy by listening to their needs. You're a kind trader!",
+    "parent_notes": "This quest practices 'social thinking'. Note if Ezra recognizes the Villager's 'needs' as different from his own.",
+    "real_world_connection": "Sharing and understanding others' needs are the building blocks of friendship.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-008",
+    "realm": "heart_garden",
+    "title": "The Galactic Peace Mission",
+    "story": "Two alien planets are having a disagreement about who gets the most stardust. They need a Peace Ambassador from the Heart Garden to help them share!",
+    "difficulty": 2,
+    "xp": 60,
+    "duration_minutes": 15,
+    "materials": ["A handful of small items (blocks, beads, or snacks)", "Two bowls or plates"],
+    "deep_objectives": {
+      "executive_function": "Impulse control and division skills",
+      "social_emotional": "Sharing and fairness",
+      "sensory": "Tactile manipulation",
+      "academic": "Math: Equal sharing/Division"
+    },
+    "steps": [
+      {
+        "instruction": "Put all the 'stardust' (items) in a big pile. There are two planets (the bowls) that need some.",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "Items piled",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Do you want to give the items 'One for you, one for me' style, or count out a big group for each?",
+        "timer": 120,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Sharing method chosen and started",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Wait! One alien says 'I want the blue ones!'. How can we make it fair? You're being a great problem solver by thinking of both sides.",
+        "timer": 120,
+        "sensory_load": "low",
+        "ef_demand": "high",
+        "success_check": "Conflict resolved",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "MOVEMENT BREAK: Give a 'Galaxy Hug'. Wrap your arms around yourself and squeeze tight, then stretch them wide to the stars!",
+        "timer": 45,
+        "sensory_load": "high",
+        "ef_demand": "low",
+        "success_check": "Hug completed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If equal sharing is too hard, use only 4 items. Model the 'one for you, one for you' language clearly.",
+    "extension": "What if a third planet arrives? How do we share now?",
+    "celebration": "Peace is restored to the galaxy! You showed everyone how to share and be fair. You're a hero of the Heart Garden!",
+    "parent_notes": "Watch for Ezra's reaction to 'unfair' piles. Does he notice on his own? Praise his strategy for making things equal.",
+    "real_world_connection": "Fairness and sharing are essential for sibling harmony and group play.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-009",
+    "realm": "sensory_sanctuary",
+    "title": "The Enderman's Quiet Zone",
+    "story": "Endermen love quiet and calm places. Today you're going to build an 'Enderman's Sanctuary' where you can go to feel calm and cozy.",
+    "difficulty": 1,
+    "xp": 40,
+    "duration_minutes": 10,
+    "materials": ["Blankets", "Pillows", "A quiet corner"],
+    "deep_objectives": {
+      "executive_function": "Organizing and environment setup",
+      "social_emotional": "Self-regulation and identifying needs",
+      "sensory": "Sensory regulation (lowering input)",
+      "academic": "Self-care: Stress management"
+    },
+    "steps": [
+      {
+        "instruction": "Find a quiet spot. This will be your 'Enderman Zone'.",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "Spot found",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Do you want 'Heavy Pillows' to feel grounded, or a 'Soft Blanket' to feel light? You're choosing what your body needs!",
+        "timer": 120,
+        "sensory_load": "high",
+        "ef_demand": "medium",
+        "success_check": "Items selected",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Sit in your zone. Close your eyes and listen to your breathing for 5 breaths. It's okay if you feel wiggly—just notice it!",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "high",
+        "success_check": "5 breaths completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "SENSORY BREAK: If you feel like you need to move, do a 'Slow-Motion Stretch' inside your cozy zone.",
+        "timer": 60,
+        "sensory_load": "medium",
+        "ef_demand": "low",
+        "success_check": "Stretch completed if needed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If sitting still is too hard, use a 'calm down jar' or a slow-moving toy to watch. Provide a 'menu' of sensory items he can choose from.",
+    "extension": "Can you name your sanctuary? Maybe 'The Purple Palace' or 'The Quiet Cube'.",
+    "celebration": "You found your calm! You listened to your body and gave it exactly what it needed. You're an expert at the Sensory Sanctuary!",
+    "parent_notes": "The goal is awareness of needs, not 'perfect stillness'. If he needs to move his hands or feet, that's fine. Note what items he chooses to feel calm.",
+    "real_world_connection": "Knowing how to create a calm space is a vital skill for managing overstimulation.",
+    "source": "generated"
+  },
+  {
+    "id": "SAGE-2026-04-010",
+    "realm": "sensory_sanctuary",
+    "title": "The Astronaut's Weightless Float",
+    "story": "After a long space mission, astronauts need to relax their muscles. Imagine you are floating in your spaceship, drifting through the peaceful stars.",
+    "difficulty": 1,
+    "xp": 35,
+    "duration_minutes": 8,
+    "materials": ["A yoga mat or soft rug", "Calm music (optional)"],
+    "deep_objectives": {
+      "executive_function": "Attention to internal states",
+      "social_emotional": "Relaxation techniques",
+      "sensory": "Interoception and body awareness",
+      "academic": "Health: Rest and recovery"
+    },
+    "steps": [
+      {
+        "instruction": "Lie down on your back. Pretend you are weightless! Let your arms and legs feel heavy and relaxed on the floor.",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "medium",
+        "success_check": "Lying down",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Choice: Do you want to imagine you're floating near a 'Glowing Nebula' or drifting past a 'Quiet Moon'?",
+        "timer": 60,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "Choice made",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Squeeze your toes tight like you're gripping a moon rock, then let them go. Now squeeze your hands, then let them go. You're teaching your body how to relax!",
+        "timer": 120,
+        "sensory_load": "medium",
+        "ef_demand": "medium",
+        "success_check": "Progressive relaxation completed",
+        "is_movement_break": false
+      },
+      {
+        "instruction": "Take one more big 'Space Breath'—fill your lungs with star-air and let it out with a quiet 'Whoosh'.",
+        "timer": 30,
+        "sensory_load": "low",
+        "ef_demand": "low",
+        "success_check": "Final breath completed",
+        "is_movement_break": true
+      }
+    ],
+    "scaffolding": "If lying still is uncomfortable, let him sit in a beanbag. Use a 'heavy blanket' to provide extra sensory input that helps with relaxation.",
+    "extension": "Try to 'float' different parts of your body one at a time. Float one arm, then let it land.",
+    "celebration": "You are so relaxed! You used your astronaut training to give your body a peaceful break. Great job resting!",
+    "parent_notes": "Progressive muscle relaxation (squeeze and release) is a great tool for anxiety. Watch if Ezra can follow the 'let it go' part—that's the skill we're building.",
+    "real_world_connection": "Relaxation skills are essential for winding down before bed or after a busy day.",
+    "source": "generated"
+  }
+]
