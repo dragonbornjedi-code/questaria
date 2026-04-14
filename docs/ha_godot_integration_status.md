@@ -37,6 +37,105 @@
 - Regulation UI source: `scripts/ui/regulation_checkin.gd`
 - HA automations: `home-assistant/automations/questaria_*.yaml`
 
+## VALIDATION EVIDENCE (2026-04-14)
+
+### Event flow verification (Godot -> PhoenixBridge)
+- `scripts/quest/quest_runner.gd`
+  - `start()` publishes quest start: `bridge.publish_quest_start(quest_id, realm)` (line 78)
+  - `start()` publishes stormy regulation when state is stormy: `bridge.publish_regulation_change("stormy")` (line 83)
+  - `start()` publishes movement break for `partly_cloudy`: `bridge.publish_movement_break(suggestion)` (line 94)
+  - `_show_current_step()` publishes movement break when dosing requires it: `bridge.publish_movement_break(suggestion)` (line 172)
+  - `_finish_quest()` publishes quest complete: `bridge.publish_quest_complete(quest_id, xp, realm)` (line 203)
+- `scripts/ui/regulation_checkin.gd`
+  - `_on_option_selected(state)` publishes regulation change for all selected states: `bridge.publish_regulation_change(state)` (line 64)
+- `scripts/autoloads/phoenix_bridge.gd`
+  - Topic constants remain unchanged:
+    - `questaria/events/quest_complete`
+    - `questaria/events/quest_start`
+    - `questaria/events/regulation_stormy`
+    - `questaria/events/movement_break_needed`
+  - `publish_regulation_change(state)` maps `state == "stormy"` to `questaria/events/regulation_stormy` and non-stormy states to `questaria/events/regulation_change`.
+
+### Parse checks executed (exact commands + output evidence)
+```bash
+cd /var/lib/phoenix-ai/workspace/questaria && which godot
+/usr/local/bin/godot
+
+cd /var/lib/phoenix-ai/workspace/questaria && godot --version
+4.5.stable.official.876b29033
+
+cd /var/lib/phoenix-ai/workspace/questaria && godot --headless --path . --script res://scripts/quest/quest_runner.gd --check-only
+SCRIPT ERROR: Compile Error: Identifier not found: FeedbackTracker
+          at: GDScript::reload (res://scripts/quest/quest_runner.gd:71)
+ERROR: Failed to load script "res://scripts/quest/quest_runner.gd" with error "Compilation failed".
+
+cd /var/lib/phoenix-ai/workspace/questaria && godot --headless --path . --script res://scripts/ui/regulation_checkin.gd --check-only
+SCRIPT ERROR: Compile Error: Identifier not found: TtsClient
+          at: GDScript::reload (res://scripts/ui/regulation_checkin.gd:27)
+ERROR: Failed to load script "res://scripts/ui/regulation_checkin.gd" with error "Compilation failed".
+
+cd /var/lib/phoenix-ai/workspace/questaria && godot --headless --path . --check-only
+SCRIPT ERROR: Parse Error: Class "NpcAiClient" hides an autoload singleton.
+          at: GDScript::reload (res://scripts/npcs/npc_ai_client.gd:1)
+ERROR: Failed to load script "res://scripts/npcs/npc_ai_client.gd" with error "Parse error".
+ERROR: Failed to instantiate an autoload, script 'res://scripts/npcs/npc_ai_client.gd' does not inherit from 'Node'.
+```
+
+### Parse checks after autoload-safe script update (exact commands + output evidence)
+```bash
+cd /var/lib/phoenix-ai/workspace/questaria && godot --headless --path . --script res://scripts/quest/quest_runner.gd --check-only && godot --headless --path . --script res://scripts/ui/regulation_checkin.gd --check-only
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+# exit code: 0
+```
+
+## E2E REAL TEST (Godot -> Backend -> MQTT -> HA)
+
+### 1. Backend Health Check
+Verify the backend is alive and reachable:
+```bash
+curl -s http://127.0.0.1:3001/health
+# Expected: {"status": "ok"} or similar 200 OK
+```
+
+### 2. Manual Trigger Tests (Publish to MQTT via Backend)
+Run these commands to simulate Godot events reaching the backend:
+
+**Test A: Quest Complete**
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"topic": "questaria/events/quest_complete", "payload": {"quest_id": "e2e_runbook_test", "xp": 100, "realm": "citadel"}}' http://127.0.0.1:3001/api/mqtt/publish
+```
+
+**Test B: Regulation Stormy**
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"topic": "questaria/events/regulation_stormy", "payload": {"state": "stormy"}}' http://127.0.0.1:3001/api/mqtt/publish
+```
+
+**Test C: Movement Break**
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"topic": "questaria/events/movement_break_needed", "payload": {"suggestion": "Stand up and stretch for 30 seconds!"}}' http://127.0.0.1:3001/api/mqtt/publish
+```
+
+### 3. Expected Behavior
+
+| Stage | Expected Outcome |
+| :--- | :--- |
+| **Backend** | Returns `{"status": "published"}` for each curl command. |
+| **MQTT Broker** | Receives message on `questaria/events/...` (Verify with `mosquitto_sub`). |
+| **Node-RED** | Catch-all MQTT node triggers; Debug nodes show the payload routing to HA. |
+| **HA (Lights)** | **Quest:** Flash Green. **Stormy:** Dim Blue (30%). **Break:** Toggle lights 4x. |
+| **HA (TTS)** | Piper TTS announces the event context (e.g., "Quest complete", "Time to breathe", or the break suggestion). |
+
+### 4. Failure Triage
+
+- **Backend Connection Refused:** Check if service is running: `systemctl status phoenix-forge-questaria-backend`.
+- **MQTT Timeout in Backend Logs:** Check `journalctl -u phoenix-forge-questaria-backend -n 50`. Verify `MQTT_HOST` is reachable.
+- **No Light/TTS Response:** 
+  1. Open Node-RED (Port 1880) and check the "Questaria Events" flow.
+  2. Verify MQTT node is "Connected".
+  3. Check HA Logbook for `light.questaria_all_lights` changes.
+- **TTS Silent:** Verify `tts.piper` is functional in HA Developer Tools -> Services.
+
 ## RUNBOOK COMMANDS
 
 ### Verify Backend Health
