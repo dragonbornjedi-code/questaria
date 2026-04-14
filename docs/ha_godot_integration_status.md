@@ -8,16 +8,15 @@
 - Quest/game event wiring to bridge is verified:
   - `scripts/quest/quest_runner.gd` publishes `quest_start`, `quest_complete`, `regulation_stormy`, and `movement_break`.
   - `scripts/ui/regulation_checkin.gd` publishes `regulation_change` via `PhoenixBridge`.
-- HA automation files have been normalized with canonical entity IDs:
+- [DONE] HA automation files have been normalized with canonical entity IDs:
   - `light.questaria_all_lights`
   - `tts.piper`
-  - `media_player.TODO_ECHO_ENTITY_ID` (placeholder)
-- Secrets workflow is operational in shell using `secret-tool`.
 - [DONE] Fix backend watchdog timeout loop (applied systemd drop-in with `WatchdogSec=0`).
+- Secrets workflow is operational in shell using `secret-tool`.
 
 ## IN PROGRESS / NEXT
 - [TODO] Resolve Backend MQTT connection timeout (Local MQTT `192.168.1.124` is reachable from shell, but backend times out).
-- [TODO] Confirm and replace `media_player.TODO_ECHO_ENTITY_ID` with actual Alexa/Echo entity ID in HA.
+- [TODO] Confirm and replace `media_player.TODO_ECHO_ENTITY_ID` with actual Alexa/Echo entity ID in HA. Current production target identified as `media_player.echo_gen2` but not yet verified as existing in HA config.
 - [PARTIAL] Persist backend runtime MQTT env in systemd unit/drop-in.
   - Drop-in created at `/etc/systemd/system/phoenix-forge-questaria-backend.service.d/mqtt-secrets.conf`.
   - Currently uses `secret-tool` with session bus environment + mDNS fallback.

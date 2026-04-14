@@ -11,7 +11,6 @@ action:
       sequence:
         - service: light.turn_on
           target:
-            # TODO: Replace with actual light entity or group (e.g., light.questaria_all_lights)
             entity_id: light.questaria_all_lights
           data:
             rgb_color: [0, 255, 0]
@@ -19,12 +18,10 @@ action:
         - delay: "00:00:00.5"
         - service: light.turn_off
           target:
-            # TODO: Replace with actual light entity or group (e.g., light.questaria_all_lights)
             entity_id: light.questaria_all_lights
         - delay: "00:00:00.5"
   - service: tts.speak
     target:
-      # TODO: Replace with actual TTS entity (e.g., tts.piper)
       entity_id: tts.piper
     data:
       # TODO: Replace with actual media player (e.g., media_player.living_room_echo)

@@ -11,12 +11,10 @@ action:
       sequence:
         - service: light.toggle
           target:
-            # TODO: Replace with actual light entity or group (e.g., light.questaria_all_lights)
             entity_id: light.questaria_all_lights
         - delay: "00:00:00.4"
   - service: tts.speak
     target:
-      # TODO: Replace with actual TTS entity (e.g., tts.piper, tts.google_en_com)
       entity_id: tts.piper
     data:
       # TODO: Replace with actual media player (e.g., media_player.living_room_echo)
