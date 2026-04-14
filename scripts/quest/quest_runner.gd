@@ -73,6 +73,11 @@ func start(regulation_state: String = "sunny") -> void:
 	if PhoenixBridge:
 		PhoenixBridge.publish_quest_start(quest_id, realm)
 
+	# Check and publish regulation state if it's 'stormy'
+	if _regulation_state == "stormy":
+		if PhoenixBridge:
+			PhoenixBridge.publish_regulation_change("stormy")
+
 	# "partly_cloudy" → insert movement break at step 0 before any instruction
 	if regulation_state == "partly_cloudy" and not _movement_break_inserted:
 		_movement_break_inserted = true
@@ -84,7 +89,6 @@ func start(regulation_state: String = "sunny") -> void:
 		return
 
 	_show_current_step()
-
 
 ## Call after a movement break completes to continue quest.
 func resume_after_break() -> void:
