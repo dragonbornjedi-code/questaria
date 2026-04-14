@@ -37,6 +37,7 @@ var _step_attempts: Dictionary = {}  # step_idx → attempt count
 var _regulation_state: String = "sunny"
 var _started_at: int = 0
 var _movement_break_inserted: bool = false
+var _missing_autoload_warnings: Dictionary = {}
 
 
 ## Load quest data and player profile. Does not start yet.
@@ -67,24 +68,30 @@ func start(regulation_state: String = "sunny") -> void:
 
 	var quest_id: String = _quest_data.get("id", "")
 	var realm: String = _quest_data.get("realm", "")
+	var feedback := _feedback_tracker()
+	var bridge := _phoenix_bridge()
 	quest_started.emit(quest_id)
-	FeedbackTracker.record_positive("quest_started")
+	if feedback and feedback.has_method("record_positive"):
+		feedback.record_positive("quest_started")
 	
-	if PhoenixBridge:
-		PhoenixBridge.publish_quest_start(quest_id, realm)
+	if bridge and bridge.has_method("publish_quest_start"):
+		bridge.publish_quest_start(quest_id, realm)
 
 	# Check and publish regulation state if it's 'stormy'
 	if _regulation_state == "stormy":
-		if PhoenixBridge:
-			PhoenixBridge.publish_regulation_change("stormy")
+		if bridge and bridge.has_method("publish_regulation_change"):
+			bridge.publish_regulation_change("stormy")
 
 	# "partly_cloudy" → insert movement break at step 0 before any instruction
 	if regulation_state == "partly_cloudy" and not _movement_break_inserted:
 		_movement_break_inserted = true
-		var suggestion := DosingTracker.get_movement_suggestion()
+		var suggestion := ""
+		var dosing := _dosing_tracker()
+		if dosing and dosing.has_method("get_movement_suggestion"):
+			suggestion = str(dosing.get_movement_suggestion())
 		movement_break_needed.emit(suggestion)
-		if PhoenixBridge:
-			PhoenixBridge.publish_movement_break(suggestion)
+		if bridge and bridge.has_method("publish_movement_break"):
+			bridge.publish_movement_break(suggestion)
 		# After break, caller calls resume_after_break()
 		return
 
@@ -97,9 +104,11 @@ func resume_after_break() -> void:
 
 ## Call when the player completes the current step.
 func step_complete() -> void:
+	var feedback := _feedback_tracker()
 	_step_attempts.erase(_current_step)
 	step_completed.emit(_current_step)
-	FeedbackTracker.record_positive("step_completed")
+	if feedback and feedback.has_method("record_positive"):
+		feedback.record_positive("step_completed")
 
 	_current_step += 1
 
@@ -112,10 +121,12 @@ func step_complete() -> void:
 ## Call when the player skips or struggles with current step.
 ## After MAX_ATTEMPTS, scaffolding fires.
 func step_struggled() -> void:
+	var feedback := _feedback_tracker()
 	var attempts: int = _step_attempts.get(_current_step, 0) + 1
 	_step_attempts[_current_step] = attempts
 
-	FeedbackTracker.record_corrective("scaffolding_shown")
+	if feedback and feedback.has_method("record_corrective"):
+		feedback.record_corrective("scaffolding_shown")
 
 	if attempts >= MAX_ATTEMPTS:
 		var scaffolding: String = _quest_data.get("scaffolding", "")
@@ -123,7 +134,8 @@ func step_struggled() -> void:
 			scaffolding_triggered.emit(scaffolding, _current_step)
 		else:
 			# No scaffolding text — just advance with encouragement
-			FeedbackTracker.record_positive("encouragement")
+			if feedback and feedback.has_method("record_positive"):
+				feedback.record_positive("encouragement")
 			step_complete()
 	# else: just re-show the step (caller will re-display)
 
@@ -142,14 +154,22 @@ func _show_current_step() -> void:
 		return
 
 	var step: Dictionary = steps[_current_step]
+	var dosing := _dosing_tracker()
+	var bridge := _phoenix_bridge()
 
 	# Check if DosingTracker wants a movement break mid-quest
-	if DosingTracker.movement_needed and not _is_movement_step(step):
-		DosingTracker.mark_movement_done()
-		var suggestion := DosingTracker.get_movement_suggestion()
+	var movement_needed := false
+	if dosing:
+		movement_needed = bool(dosing.get("movement_needed"))
+	if movement_needed and not _is_movement_step(step):
+		if dosing.has_method("mark_movement_done"):
+			dosing.mark_movement_done()
+		var suggestion := ""
+		if dosing.has_method("get_movement_suggestion"):
+			suggestion = str(dosing.get_movement_suggestion())
 		movement_break_needed.emit(suggestion)
-		if PhoenixBridge:
-			PhoenixBridge.publish_movement_break(suggestion)
+		if bridge and bridge.has_method("publish_movement_break"):
+			bridge.publish_movement_break(suggestion)
 		# After break, caller calls resume_after_break()
 		return
 
@@ -160,12 +180,17 @@ func _finish_quest() -> void:
 	var quest_id: String = str(_quest_data.get("id", ""))
 	var xp: int = int(_quest_data.get("xp", 30))
 	var realm: String = str(_quest_data.get("realm", ""))
+	var dosing := _dosing_tracker()
+	var feedback := _feedback_tracker()
+	var bridge := _phoenix_bridge()
 
 	# DosingTracker: record cognitive demand
-	DosingTracker.record_quest_complete(realm)
+	if dosing and dosing.has_method("record_quest_complete"):
+		dosing.record_quest_complete(realm)
 
 	# FeedbackTracker: positive for completion
-	FeedbackTracker.record_positive("quest_complete")
+	if feedback and feedback.has_method("record_positive"):
+		feedback.record_positive("quest_complete")
 
 	# Update profile
 	if _profile:
@@ -174,8 +199,8 @@ func _finish_quest() -> void:
 		_profile.realm_progress[realm] = current_progress + 1
 
 	quest_completed.emit(quest_id, xp, _profile)
-	if PhoenixBridge:
-		PhoenixBridge.publish_quest_complete(quest_id, xp, realm)
+	if bridge and bridge.has_method("publish_quest_complete"):
+		bridge.publish_quest_complete(quest_id, xp, realm)
 
 	# Log to Victoria AI Work Tracker (fire and forget via HTTP — non-blocking)
 	_log_completion_to_victoria(quest_id, xp, realm)
@@ -232,3 +257,29 @@ func get_progress() -> Dictionary:
 		"total": steps.size(),
 		"percent": (float(_current_step) / float(max(steps.size(), 1))) * 100.0
 	}
+
+
+func _get_autoload(name: String) -> Node:
+	var tree := get_tree()
+	if tree == null or tree.root == null:
+		if not _missing_autoload_warnings.get(name, false):
+			_missing_autoload_warnings[name] = true
+			push_warning("QuestRunner: Tree/root unavailable while resolving autoload '%s'" % name)
+		return null
+	var autoload := tree.root.get_node_or_null(name)
+	if autoload == null and not _missing_autoload_warnings.get(name, false):
+		_missing_autoload_warnings[name] = true
+		push_warning("QuestRunner: Missing autoload '%s'" % name)
+	return autoload
+
+
+func _feedback_tracker() -> Node:
+	return _get_autoload("FeedbackTracker")
+
+
+func _dosing_tracker() -> Node:
+	return _get_autoload("DosingTracker")
+
+
+func _phoenix_bridge() -> Node:
+	return _get_autoload("PhoenixBridge")

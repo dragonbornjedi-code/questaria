@@ -9,6 +9,7 @@ signal checkin_completed(state: String)
 
 @onready var prompt_label: Label = $VBoxContainer/PromptLabel
 @onready var options_container: HBoxContainer = $VBoxContainer/OptionsContainer
+var _missing_autoload_warnings: Dictionary = {}
 
 const WEATHER_OPTIONS = {
 	"sunny": {"label": "Energetic", "emoji": "☀️", "color": Color.YELLOW},
@@ -24,8 +25,9 @@ func _ready() -> void:
 	_setup_options()
 	
 	# Initial NPC greeting
-	if TtsClient:
-		TtsClient.speak("ignavar", "Hi Ezra! I'm so glad to see you. How is your inner weather feeling today? You can pick the one that matches your energy!")
+	var tts := _tts_client()
+	if tts and tts.has_method("speak"):
+		tts.speak("ignavar", "Hi Ezra! I'm so glad to see you. How is your inner weather feeling today? You can pick the one that matches your energy!")
 
 
 func _setup_options() -> void:
@@ -53,14 +55,38 @@ func _on_option_selected(state: String) -> void:
 		"stormy":
 			response = "It's okay to feel like a big storm. Let's take a slow breath together before we start."
 
-	if TtsClient:
-		TtsClient.speak("ignavar", response)
+	var tts := _tts_client()
+	var bridge := _phoenix_bridge()
+	if tts and tts.has_method("speak"):
+		tts.speak("ignavar", response)
 	
-	if PhoenixBridge:
-		PhoenixBridge.publish_regulation_change(state)
+	if bridge and bridge.has_method("publish_regulation_change"):
+		bridge.publish_regulation_change(state)
 	checkin_completed.emit(state)
 	
 	# Fade out or close
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 1.0)
 	tween.finished.connect(queue_free)
+
+
+func _get_autoload(name: String) -> Node:
+	var tree := get_tree()
+	if tree == null or tree.root == null:
+		if not _missing_autoload_warnings.get(name, false):
+			_missing_autoload_warnings[name] = true
+			push_warning("RegulationCheckIn: Tree/root unavailable while resolving autoload '%s'" % name)
+		return null
+	var autoload := tree.root.get_node_or_null(name)
+	if autoload == null and not _missing_autoload_warnings.get(name, false):
+		_missing_autoload_warnings[name] = true
+		push_warning("RegulationCheckIn: Missing autoload '%s'" % name)
+	return autoload
+
+
+func _tts_client() -> Node:
+	return _get_autoload("TtsClient")
+
+
+func _phoenix_bridge() -> Node:
+	return _get_autoload("PhoenixBridge")
