@@ -1,0 +1,32 @@
+alias: Questaria Quest Complete
+description: Flash all lights green for 3 seconds and announce quest completion.
+mode: single
+trigger:
+  - platform: mqtt
+    topic: questaria/events/quest_complete
+condition: []
+action:
+  - repeat:
+      count: 3
+      sequence:
+        - service: light.turn_on
+          target:
+            # TODO: Replace with actual light entity or group (e.g., light.questaria_all_lights)
+            entity_id: light.all_lights
+          data:
+            rgb_color: [0, 255, 0]
+            brightness_pct: 100
+        - delay: "00:00:00.5"
+        - service: light.turn_off
+          target:
+            # TODO: Replace with actual light entity or group (e.g., light.questaria_all_lights)
+            entity_id: light.all_lights
+        - delay: "00:00:00.5"
+  - service: tts.speak
+    target:
+      # TODO: Replace with actual TTS entity (e.g., tts.piper)
+      entity_id: tts.piper
+    data:
+      # TODO: Replace with actual media player (e.g., media_player.living_room_echo)
+      media_player_entity_id: media_player.home_speakers
+      message: "Quest complete!"
