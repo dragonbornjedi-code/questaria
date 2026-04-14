@@ -8,20 +8,16 @@
 - Quest/game event wiring to bridge is verified:
   - `scripts/quest/quest_runner.gd` publishes `quest_start`, `quest_complete`, `regulation_stormy`, and `movement_break`.
   - `scripts/ui/regulation_checkin.gd` publishes `regulation_change` via `PhoenixBridge`.
-- HA automation files exist and have been normalized with TODO markers for entities:
-  - `home-assistant/automations/questaria_quest_complete.yaml`
-  - `home-assistant/automations/questaria_regulation_stormy.yaml`
-  - `home-assistant/automations/questaria_movement_break.yaml`
+- HA automation files have been normalized with canonical entity IDs:
+  - `light.questaria_all_lights`
+  - `tts.piper`
+  - `media_player.TODO_ECHO_ENTITY_ID` (placeholder)
 - Secrets workflow is operational in shell using `secret-tool`.
 - [DONE] Fix backend watchdog timeout loop (applied systemd drop-in with `WatchdogSec=0`).
 
 ## IN PROGRESS / NEXT
 - [TODO] Resolve Backend MQTT connection timeout (Local MQTT `192.168.1.124` is reachable from shell, but backend times out).
-- [TODO] Replace placeholder HA entities in automations:
-  - `light.all_lights`
-  - `media_player.home_speakers`
-  - `tts.piper`
-- [TODO] Confirm Alexa/Echo entity IDs and light group entity IDs in HA.
+- [TODO] Confirm and replace `media_player.TODO_ECHO_ENTITY_ID` with actual Alexa/Echo entity ID in HA.
 - [PARTIAL] Persist backend runtime MQTT env in systemd unit/drop-in.
   - Drop-in created at `/etc/systemd/system/phoenix-forge-questaria-backend.service.d/mqtt-secrets.conf`.
   - Currently uses `secret-tool` with session bus environment + mDNS fallback.
@@ -59,6 +55,14 @@ curl -X POST -H "Content-Type: application/json" -d '{"topic": "questaria/events
 # Movement Break
 curl -X POST -H "Content-Type: application/json" -d '{"topic": "questaria/events/movement_break_needed", "payload": {"suggestion": "Jump 10 times!", "activity": "Jump 10 times!"}}' http://127.0.0.1:3001/api/mqtt/publish
 ```
+
+### Expected Automation Effects
+
+| Event Topic | Expected Physical Effect |
+| :--- | :--- |
+| `questaria/events/quest_complete` | Lights flash **GREEN** 3 times; TTS announces "Quest complete!" |
+| `questaria/events/regulation_stormy` | Lights set to **DIM BLUE** (30%); TTS announces "Let's take a moment to breathe together" |
+| `questaria/events/movement_break_needed` | Lights **TOGGLE** 4 times; TTS announces the suggestion (e.g., "Jump 10 times!") |
 
 ### Apply Systemd MQTT Secrets Drop-in (SUDO REQUIRED)
 Run this one-liner to fix the watchdog loop and load secrets from secret-tool at runtime:
