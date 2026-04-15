@@ -1,0 +1,179 @@
+{
+  "turn on the lights": {
+    "action": {
+      "type": "device_control",
+      "device_id": "light_living_room",
+      "state": {
+        "on": true,
+        "brightness": 255
+      }
+    },
+    "response": "Turning on the lights"
+  },
+  "turn off the lights": {
+    "action": {
+      "type": "device_control",
+      "device_id": "light_living_room",
+      "state": {
+        "on": false
+      }
+    },
+    "response": "Turning off the lights"
+  },
+  "lock the door": {
+    "action": {
+      "type": "device_control",
+      "device_id": "lock_front_door",
+      "state": {
+        "locked": true
+      }
+    },
+    "response": "Locking the front door"
+  },
+  "unlock the door": {
+    "action": {
+      "type": "device_control",
+      "device_id": "lock_front_door",
+      "state": {
+        "locked": false
+      }
+    },
+    "response": "Unlocking the front door"
+  },
+  "set temperature to": {
+    "action": {
+      "type": "device_control",
+      "device_id": "thermostat_main",
+      "state": {
+        "target_temperature": "extract_from_command"
+      }
+    },
+    "response": "Setting temperature"
+  },
+  "activate movie mode": {
+    "action": {
+      "type": "scene",
+      "scene": "movie_time"
+    },
+    "response": "Activating movie mode"
+  },
+  "activate party mode": {
+    "action": {
+      "type": "scene",
+      "scene": "party_mode"
+    },
+    "response": "Activating party mode"
+  },
+  "activate study mode": {
+    "action": {
+      "type": "scene",
+      "scene": "study_session"
+    },
+    "response": "Activating study mode"
+  },
+  "what's the temperature": {
+    "action": {
+      "type": "voice_announcement",
+      "text": "The current temperature is 68 degrees"
+    },
+    "response": "Checking temperature"
+  },
+  "start music": {
+    "action": {
+      "type": "device_control",
+      "device_id": "speaker_living_room",
+      "state": {
+        "on": true,
+        "playing": true
+      }
+    },
+    "response": "Starting music"
+  },
+  "stop music": {
+    "action": {
+      "type": "device_control",
+      "device_id": "speaker_living_room",
+      "state": {
+        "on": false,
+        "playing": false
+      }
+    },
+    "response": "Stopping music"
+  },
+  "volume up": {
+    "action": {
+      "type": "device_control",
+      "device_id": "speaker_living_room",
+      "state": {
+        "volume": "increase_by_0.1"
+      }
+    },
+    "response": "Increasing volume"
+  },
+  "volume down": {
+    "action": {
+      "type": "device_control",
+      "device_id": "speaker_living_room",
+      "state": {
+        "volume": "decrease_by_0.1"
+      }
+    },
+    "response": "Decreasing volume"
+  },
+  "good morning": {
+    "action": {
+      "type": "scene",
+      "scene": "wake_up"
+    },
+    "response": "Good morning! Starting your wake up routine"
+  },
+  "good night": {
+    "action": {
+      "type": "automation",
+      "automation_id": "goodnight"
+    },
+    "response": "Good night! Starting your bedtime routine"
+  },
+  "security mode": {
+    "action": {
+      "type": "automation",
+      "automation_id": "away_mode"
+    },
+    "response": "Activating security mode"
+  },
+  "welcome home": {
+    "action": {
+      "type": "automation",
+      "automation_id": "welcome_home"
+    },
+    "response": "Welcome home! Setting up the house"
+  },
+  "energy saving": {
+    "action": {
+      "type": "scene",
+      "scene": "energy_saver"
+    },
+    "response": "Activating energy saving mode"
+  },
+  "work mode": {
+    "action": {
+      "type": "scene",
+      "scene": "work_from_home"
+    },
+    "response": "Activating work from home mode"
+  },
+  "relax mode": {
+    "action": {
+      "type": "scene",
+      "scene": "relax_evening"
+    },
+    "response": "Activating relax mode"
+  },
+  "game mode": {
+    "action": {
+      "type": "scene",
+      "scene": "game_night"
+    },
+    "response": "Activating game mode"
+  }
+}

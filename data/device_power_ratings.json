@@ -1,0 +1,73 @@
+{
+  "light": {
+    "incandescent": 60.0,
+    "led": 9.0,
+    "cfl": 14.0,
+    "halogen": 43.0
+  },
+  "climate": {
+    "central_ac": 3500.0,
+    "window_ac": 1500.0,
+    "heat_pump": 2500.0,
+    "electric_heater": 1500.0,
+    "gas_furnace": 500.0
+  },
+  "media_player": {
+    "tv_led": 80.0,
+    "tv_oled": 120.0,
+    "tv_lcd": 150.0,
+    "sound_bar": 75.0,
+    "receiver": 200.0,
+    "streaming_device": 5.0
+  },
+  "switch": {
+    "smart_switch": 5.0,
+    "dimmer_switch": 7.0,
+    "relay": 10.0
+  },
+  "lock": {
+    "smart_lock": 10.0,
+    "deadbolt": 15.0
+  },
+  "camera": {
+    "indoor_camera": 5.0,
+    "outdoor_camera": 20.0,
+    "doorbell_camera": 8.0,
+    "security_camera": 25.0
+  },
+  "sensor": {
+    "motion_sensor": 2.0,
+    "door_sensor": 3.0,
+    "temperature_sensor": 2.0,
+    "humidity_sensor": 2.0,
+    "light_sensor": 1.0,
+    "smoke_detector": 5.0
+  },
+  "appliance": {
+    "refrigerator": 150.0,
+    "dishwasher": 1800.0,
+    "washing_machine": 500.0,
+    "dryer": 3000.0,
+    "microwave": 1000.0,
+    "oven": 2500.0,
+    "coffee_maker": 800.0
+  },
+  "computer": {
+    "desktop": 200.0,
+    "laptop": 65.0,
+    "monitor": 30.0,
+    "printer": 100.0,
+    "router": 15.0,
+    "modem": 10.0
+  },
+  "fan": {
+    "ceiling_fan": 75.0,
+    "table_fan": 50.0,
+    "exhaust_fan": 40.0
+  },
+  "pump": {
+    "water_pump": 500.0,
+    "sump_pump": 800.0,
+    "pool_pump": 1500.0
+  }
+}

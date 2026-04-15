@@ -1,0 +1,26 @@
+{
+  "daily_limit": {
+    "target": 50000.0,
+    "period": "daily",
+    "description": "Daily energy consumption limit in watt-hours",
+    "created": 1713129600
+  },
+  "monthly_budget": {
+    "target": 1500000.0,
+    "period": "monthly",
+    "description": "Monthly energy budget in watt-hours",
+    "created": 1713129600
+  },
+  "night_time_reduction": {
+    "target": 10000.0,
+    "period": "nightly",
+    "description": "Energy consumption goal for night hours (10 PM - 6 AM)",
+    "created": 1713129600
+  },
+  "entertainment_limit": {
+    "target": 15000.0,
+    "period": "daily",
+    "description": "Daily limit for entertainment devices (TV, speakers, gaming)",
+    "created": 1713129600
+  }
+}

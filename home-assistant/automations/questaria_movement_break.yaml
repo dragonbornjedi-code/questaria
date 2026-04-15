@@ -17,6 +17,6 @@ action:
     target:
       entity_id: tts.piper
     data:
-      # TODO: Replace with actual media player (e.g., media_player.living_room_echo)
-      media_player_entity_id: media_player.TODO_ECHO_ENTITY_ID
+      
+      media_player_entity_id: media_player.echo
       message: "{{ trigger.payload_json.suggestion | default(trigger.payload_json.activity | default('Time for a quick movement break!')) }}"

@@ -1,0 +1,81 @@
+{
+  "light_living_room": {
+    "name": "Living Room Light",
+    "type": "light",
+    "state": {
+      "on": false,
+      "brightness": 255,
+      "color": "#FFFFFF"
+    },
+    "capabilities": ["on_off", "brightness", "color"]
+  },
+  "light_bedroom": {
+    "name": "Bedroom Light",
+    "type": "light",
+    "state": {
+      "on": false,
+      "brightness": 200,
+      "color": "#FFFFFF"
+    },
+    "capabilities": ["on_off", "brightness", "color"]
+  },
+  "thermostat_main": {
+    "name": "Main Thermostat",
+    "type": "climate",
+    "state": {
+      "temperature": 72,
+      "target_temperature": 70,
+      "mode": "heat",
+      "fan_mode": "auto"
+    },
+    "capabilities": ["temperature", "target_temperature", "mode", "fan_mode"]
+  },
+  "lock_front_door": {
+    "name": "Front Door Lock",
+    "type": "lock",
+    "state": {
+      "locked": true,
+      "battery": 85
+    },
+    "capabilities": ["lock", "battery"]
+  },
+  "camera_front_door": {
+    "name": "Front Door Camera",
+    "type": "camera",
+    "state": {
+      "recording": true,
+      "motion_detected": false,
+      "night_vision": true
+    },
+    "capabilities": ["recording", "motion_detection", "night_vision"]
+  },
+  "speaker_living_room": {
+    "name": "Living Room Speaker",
+    "type": "media_player",
+    "state": {
+      "on": false,
+      "volume": 0.5,
+      "source": "Questaria",
+      "playing": false
+    },
+    "capabilities": ["on_off", "volume", "source", "playback"]
+  },
+  "sensor_temperature": {
+    "name": "Temperature Sensor",
+    "type": "sensor",
+    "state": {
+      "temperature": 68.5,
+      "humidity": 45.2,
+      "battery": 92
+    },
+    "capabilities": ["temperature", "humidity", "battery"]
+  },
+  "switch_garage_door": {
+    "name": "Garage Door Switch",
+    "type": "switch",
+    "state": {
+      "on": false
+    },
+    "capabilities": ["on_off"]
+  }
+}

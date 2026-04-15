@@ -1,0 +1,25 @@
+{
+  "ha_url": "LOAD_FROM_ENV",
+  "ha_token": "LOAD_FROM_ENV",
+  "phoenix_router": {
+    "backend_url": "LOAD_FROM_ENV",
+    "mqtt_endpoint": "LOAD_FROM_ENV",
+    "timeout_seconds": "LOAD_FROM_ENV"
+  },
+  "services": {
+    "amber_rag": "LOAD_FROM_ENV",
+    "victoria_ollama": "LOAD_FROM_ENV",
+    "mqtt_broker": "LOAD_FROM_ENV",
+    "mqtt_port": "LOAD_FROM_ENV"
+  },
+  "entities": {
+    "tts_entity": "LOAD_FROM_ENV",
+    "lights_entity": "LOAD_FROM_ENV",
+    "echo_entity": "LOAD_FROM_ENV"
+  },
+  "routing": {
+    "quest_events": "LOAD_FROM_ENV",
+    "regulation_events": "LOAD_FROM_ENV",
+    "voice_commands": "LOAD_FROM_ENV"
+  }
+}

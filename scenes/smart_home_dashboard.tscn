@@ -1,0 +1,289 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvxq8n7r3k4xy"]
+
+[ext_resource type="Script" path="res://scenes/smart_home_dashboard.gd" id="1_0x8y2"]
+[ext_resource type="Theme" uid="uid://dq8y9n2r4k5xy" path="res://themes/smart_home_theme.tres" id="2_abc3d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.2, 0.2, 0.3, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.3, 0.3, 0.4, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.5, 0.7, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.15, 0.15, 0.25, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.3, 0.5, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SmartHomeDashboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0x8y2")
+theme = ExtResource("2_abc3d")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+
+[node name="HeaderContainer" type="HBoxContainer" parent="MainContainer/LeftPanel/Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/Header/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Questaria Smart Home"
+vertical_alignment = 1
+
+[node name="StatusIndicator" type="ColorRect" parent="MainContainer/LeftPanel/Header/HeaderContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(20, 20)
+size_flags_horizontal = 0
+
+[node name="StatusLabel" type="Label" parent="MainContainer/LeftPanel/Header/HeaderContainer"]
+layout_mode = 2
+text = "Connected"
+vertical_alignment = 1
+
+[node name="DeviceGrid" type="GridContainer" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="LightCard" type="Panel" parent="MainContainer/LeftPanel/DeviceGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 150)
+
+[node name="LightContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/DeviceGrid/LightCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+
+[node name="DeviceName" type="Label" parent="MainContainer/LeftPanel/DeviceGrid/LightCard/LightContainer"]
+layout_mode = 2
+text = "Living Room Light"
+horizontal_alignment = 1
+
+[node name="DeviceType" type="Label" parent="MainContainer/LeftPanel/DeviceGrid/LightCard/LightContainer"]
+layout_mode = 2
+modulate = Color(0.7, 0.7, 0.8, 1)
+text = "Light"
+horizontal_alignment = 1
+
+[node name="PowerToggle" type="CheckBox" parent="MainContainer/LeftPanel/DeviceGrid/LightCard/LightContainer"]
+layout_mode = 2
+text = "Power"
+toggle_mode = true
+
+[node name="BrightnessSlider" type="HSlider" parent="MainContainer/LeftPanel/DeviceGrid/LightCard/LightContainer"]
+layout_mode = 2
+max_value = 255.0
+value = 200.0
+
+[node name="ClimateCard" type="Panel" parent="MainContainer/LeftPanel/DeviceGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 150)
+
+[node name="ClimateContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/DeviceGrid/ClimateCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+
+[node name="DeviceName" type="Label" parent="MainContainer/LeftPanel/DeviceGrid/ClimateCard/ClimateContainer"]
+layout_mode = 2
+text = "Thermostat"
+horizontal_alignment = 1
+
+[node name="DeviceType" type="Label" parent="MainContainer/LeftPanel/DeviceGrid/ClimateCard/ClimateContainer"]
+layout_mode = 2
+modulate = Color(0.7, 0.7, 0.8, 1)
+text = "Climate"
+horizontal_alignment = 1
+
+[node name="TemperatureLabel" type="Label" parent="MainContainer/LeftPanel/DeviceGrid/ClimateCard/ClimateContainer"]
+layout_mode = 2
+text = "72°F"
+horizontal_alignment = 1
+
+[node name="TemperatureSlider" type="HSlider" parent="MainContainer/LeftPanel/DeviceGrid/ClimateCard/ClimateContainer"]
+layout_mode = 2
+min_value = 60.0
+max_value = 85.0
+value = 72.0
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 0)
+
+[node name="ScenesPanel" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScenesContainer" type="VBoxContainer" parent="MainContainer/RightPanel/ScenesPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+
+[node name="ScenesTitle" type="Label" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer"]
+layout_mode = 2
+text = "Scenes"
+horizontal_alignment = 1
+
+[node name="ScenesList" type="VBoxContainer" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MovieTimeButton" type="Button" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer/ScenesList"]
+layout_mode = 2
+text = "Movie Time"
+
+[node name="PartyModeButton" type="Button" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer/ScenesList"]
+layout_mode = 2
+text = "Party Mode"
+
+[node name="StudySessionButton" type="Button" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer/ScenesList"]
+layout_mode = 2
+text = "Study Session"
+
+[node name="RelaxEveningButton" type="Button" parent="MainContainer/RightPanel/ScenesPanel/ScenesContainer/ScenesList"]
+layout_mode = 2
+text = "Relax Evening"
+
+[node name="VoicePanel" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VoiceContainer" type="VBoxContainer" parent="MainContainer/RightPanel/VoicePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+
+[node name="VoiceTitle" type="Label" parent="MainContainer/RightPanel/VoicePanel/VoiceContainer"]
+layout_mode = 2
+text = "Voice Control"
+horizontal_alignment = 1
+
+[node name="VoiceStatus" type="Label" parent="MainContainer/RightPanel/VoicePanel/VoiceContainer"]
+layout_mode = 2
+text = "Ready"
+horizontal_alignment = 1
+modulate = Color(0.5, 1.0, 0.5, 1)
+
+[node name="VoiceButton" type="Button" parent="MainContainer/RightPanel/VoicePanel/VoiceContainer"]
+layout_mode = 2
+text = "Start Listening"
+
+[node name="VoiceText" type="Label" parent="MainContainer/RightPanel/VoicePanel/VoiceContainer"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+offset_top = -100.0
+
+[node name="BottomContainer" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+
+[node name="AutomationsButton" type="Button" parent="BottomPanel/BottomContainer"]
+layout_mode = 2
+text = "Automations"
+
+[node name="SettingsButton" type="Button" parent="BottomPanel/BottomContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="EnergyButton" type="Button" parent="BottomPanel/BottomContainer"]
+layout_mode = 2
+text = "Energy Monitor"
+
+[node name="StatusLabel" type="Label" parent="BottomPanel/BottomContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "8 devices online | 6 automations active"
+horizontal_alignment = 2
+vertical_alignment = 1

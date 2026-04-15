@@ -1,4 +1,3 @@
-class_name NpcAiClient
 extends Node
 ## NpcAiClient — HTTP wrapper for IGNAVAR/SAGE AI responses via Victoria API
 ##

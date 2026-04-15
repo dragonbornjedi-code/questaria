@@ -1,0 +1,268 @@
+{
+  "relax_evening": {
+    "name": "Relax Evening",
+    "enabled": true,
+    "description": "Create a relaxing atmosphere for the evening",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 100,
+          "color": "#FFA500"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.3,
+          "source": "Relaxing Music"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 71
+        }
+      }
+    ]
+  },
+  "party_mode": {
+    "name": "Party Mode",
+    "enabled": true,
+    "description": "Set up the house for a party",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 255,
+          "color": "#FF00FF"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.8,
+          "source": "Party Playlist"
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Party mode activated! Let's have some fun!"
+      }
+    ]
+  },
+  "study_session": {
+    "name": "Study Session",
+    "enabled": true,
+    "description": "Optimize environment for studying",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 255,
+          "color": "#FFFFFF"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 69
+        }
+      }
+    ]
+  },
+  "romantic_dinner": {
+    "name": "Romantic Dinner",
+    "enabled": true,
+    "description": "Create a romantic dining atmosphere",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 80,
+          "color": "#FF6B6B"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.4,
+          "source": "Romantic Music"
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Romantic dinner atmosphere created. Enjoy your evening!"
+      }
+    ]
+  },
+  "work_from_home": {
+    "name": "Work From Home",
+    "enabled": true,
+    "description": "Set up home office environment",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 255,
+          "color": "#FFFFFF"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 70
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.2,
+          "source": "Focus Music"
+        }
+      }
+    ]
+  },
+  "game_night": {
+    "name": "Game Night",
+    "enabled": true,
+    "description": "Perfect setup for gaming sessions",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 150,
+          "color": "#00FF00"
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.6,
+          "source": "Game Audio"
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Game night setup complete! Ready to play!"
+      }
+    ]
+  },
+  "energy_saver": {
+    "name": "Energy Saver",
+    "enabled": true,
+    "description": "Minimize energy consumption",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 65
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": false
+        }
+      }
+    ]
+  },
+  "wake_up": {
+    "name": "Wake Up",
+    "enabled": true,
+    "description": "Gentle wake up routine",
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "on": true,
+          "brightness": 50
+        }
+      },
+      {
+        "type": "delay",
+        "seconds": 30
+      },
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "brightness": 100
+        }
+      },
+      {
+        "type": "delay",
+        "seconds": 30
+      },
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "brightness": 200
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.3,
+          "source": "Morning Music"
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Good morning! Time to start your day."
+      }
+    ]
+  }
+}

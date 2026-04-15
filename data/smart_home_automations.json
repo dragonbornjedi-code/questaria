@@ -1,0 +1,254 @@
+{
+  "welcome_home": {
+    "name": "Welcome Home",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "device_state",
+        "device_id": "lock_front_door",
+        "conditions": [
+          {
+            "property": "locked",
+            "operator": "equals",
+            "value": false
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 200
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Welcome home! The house is ready for you."
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "mode": "heat",
+          "target_temperature": 72
+        }
+      }
+    ]
+  },
+  "goodnight": {
+    "name": "Goodnight Routine",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "voice_command",
+        "patterns": ["goodnight", "time for bed", "going to sleep"]
+      }
+    ],
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "on": true,
+          "brightness": 50
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "lock_front_door",
+        "state": {
+          "locked": true
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 68
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Goodnight! The house is secured for the night."
+      }
+    ]
+  },
+  "movie_time": {
+    "name": "Movie Time",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "voice_command",
+        "patterns": ["movie time", "watch movie", "start movie"]
+      }
+    ],
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": true,
+          "brightness": 30
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.7,
+          "source": "TV"
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Movie mode activated! Enjoy your show."
+      }
+    ]
+  },
+  "away_mode": {
+    "name": "Away Mode",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "device_state",
+        "device_id": "lock_front_door",
+        "conditions": [
+          {
+            "property": "locked",
+            "operator": "equals",
+            "value": true
+          }
+        ]
+      },
+      {
+        "type": "time",
+        "conditions": [
+          {
+            "property": "hour",
+            "operator": "greater_than",
+            "value": 9
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_living_room",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 65
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "camera_front_door",
+        "state": {
+          "recording": true,
+          "motion_detected": true
+        }
+      }
+    ]
+  },
+  "morning_routine": {
+    "name": "Morning Routine",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "time",
+        "conditions": [
+          {
+            "property": "hour",
+            "operator": "equals",
+            "value": 7
+          },
+          {
+            "property": "minute",
+            "operator": "equals",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "device_control",
+        "device_id": "light_bedroom",
+        "state": {
+          "on": true,
+          "brightness": 150
+        }
+      },
+      {
+        "type": "device_control",
+        "device_id": "thermostat_main",
+        "state": {
+          "target_temperature": 70
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Good morning! Time to start your day."
+      }
+    ]
+  },
+  "security_alert": {
+    "name": "Security Alert",
+    "enabled": true,
+    "triggers": [
+      {
+        "type": "device_state",
+        "device_id": "camera_front_door",
+        "conditions": [
+          {
+            "property": "motion_detected",
+            "operator": "equals",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "notification",
+        "message": "Motion detected at front door"
+      },
+      {
+        "type": "device_control",
+        "device_id": "speaker_living_room",
+        "state": {
+          "on": true,
+          "volume": 0.8
+        }
+      },
+      {
+        "type": "voice_announcement",
+        "text": "Security alert: Motion detected at the front door."
+      }
+    ]
+  }
+}
