@@ -1,0 +1,404 @@
+# ============================================
+# EZRA'S QUEST - HOME ASSISTANT AUTOMATION
+# Converted from Tasker XML profiles
+# ============================================
+
+# ========== INPUT HELPERS ==========
+input_number:
+  ezra_xp:
+    name: "Ezra's XP"
+    min: 0
+    max: 999999
+    step: 1
+    icon: mdi:star
+
+  ezra_level:
+    name: "Ezra's Level"
+    min: 1
+    max: 100
+    step: 1
+    icon: mdi:shield-sword
+
+  ezra_dragon_coins:
+    name: "Dragon Coins"
+    min: 0
+    max: 99999
+    step: 1
+    icon: mdi:gold
+
+  ezra_streak:
+    name: "Quest Streak"
+    min: 0
+    max: 365
+    step: 1
+    icon: mdi:fire
+
+  daily_quest_count:
+    name: "Daily Quest Count"
+    min: 0
+    max: 50
+    step: 1
+    icon: mdi:checkbox-marked-circle
+
+input_select:
+  current_quest_type:
+    name: "Current Quest Type"
+    options:
+      - None
+      - Math Lesson
+      - Reading
+      - Science Project
+      - Creative Work
+      - Physical Activity
+      - Chores
+    icon: mdi:sword-cross
+
+  ezra_emotion:
+    name: "Ezra's Current Emotion"
+    options:
+      - happy
+      - excited
+      - calm
+      - focused
+      - tired
+      - stressed
+      - sad
+      - angry
+    icon: mdi:emoticon
+
+input_text:
+  ignavarr_last_message:
+    name: "Ignavarr's Last Message"
+    max: 500
+    icon: mdi:dragon
+
+  today_quest:
+    name: "Today's Quest"
+    max: 500
+    icon: mdi:script-text
+
+input_boolean:
+  focus_mode:
+    name: "Focus Mode Active"
+    icon: mdi:brain
+
+# ========== TEMPLATE SENSORS ==========
+template:
+  - sensor:
+      - name: "XP to Next Level"
+        state: "{{ ((states('input_number.ezra_level') | int) * 500) - (states('input_number.ezra_xp') | int) }}"
+        unit_of_measurement: "XP"
+        icon: mdi:arrow-up-bold
+
+      - name: "Quest XP Value"
+        state: >
+          {% set quest = states('input_select.current_quest_type') %}
+          {% if quest == 'Science Project' %}150
+          {% elif quest == 'Creative Work' %}125
+          {% elif quest == 'Math Lesson' %}100
+          {% elif quest == 'Reading' %}75
+          {% elif quest == 'Physical Activity' %}75
+          {% elif quest == 'Chores' %}50
+          {% else %}0
+          {% endif %}
+        unit_of_measurement: "XP"
+        icon: mdi:star-plus
+
+# ========== SCRIPTS ==========
+script:
+  complete_quest:
+    alias: "Complete Quest & Award XP"
+    sequence:
+      - variables:
+          xp_earned: "{{ states('sensor.quest_xp_value') | int }}"
+          current_xp: "{{ states('input_number.ezra_xp') | int }}"
+          new_xp: "{{ current_xp + xp_earned }}"
+          current_level: "{{ states('input_number.ezra_level') | int }}"
+          new_level: "{{ (new_xp // 500) + 1 }}"
+
+      # Update XP
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezra_xp
+        data:
+          value: "{{ new_xp }}"
+
+      # Increment quest count
+      - service: input_number.increment
+        target:
+          entity_id: input_number.daily_quest_count
+
+      # Check for level up
+      - if:
+          - condition: template
+            value_template: "{{ new_level > current_level }}"
+        then:
+          - service: script.level_up
+            data:
+              new_level: "{{ new_level }}"
+
+      # Notify
+      - service: notify.persistent_notification
+        data:
+          title: "⚔️ Quest Complete!"
+          message: "+{{ xp_earned }} XP! Total: {{ new_xp }} XP (Level {{ new_level }})"
+
+      # Update level
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezra_level
+        data:
+          value: "{{ new_level }}"
+
+  level_up:
+    alias: "Level Up Celebration"
+    sequence:
+      - variables:
+          coins_earned: "{{ new_level | int * 10 }}"
+          current_coins: "{{ states('input_number.ezra_dragon_coins') | int }}"
+
+      # Award coins
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezra_dragon_coins
+        data:
+          value: "{{ current_coins + coins_earned }}"
+
+      # Celebration notification
+      - service: notify.persistent_notification
+        data:
+          title: "🎉 LEVEL UP!"
+          message: "Level {{ new_level }} achieved! +{{ coins_earned }} Dragon Coins!"
+
+      # TTS celebration (if speaker available)
+      - service: tts.speak
+        target:
+          entity_id: tts.piper
+        data:
+          message: "Congratulations young adventurer! You have reached level {{ new_level }}! {{ coins_earned }} dragon coins have been added to your hoard!"
+
+  ignavarr_speak:
+    alias: "Ignavarr Dragon Teacher"
+    fields:
+      message:
+        description: "Message for Ignavarr to speak"
+    sequence:
+      - service: input_text.set_value
+        target:
+          entity_id: input_text.ignavarr_last_message
+        data:
+          value: "{{ message }}"
+
+      - service: tts.speak
+        target:
+          entity_id: tts.piper
+        data:
+          message: "{{ message }}"
+
+  trigger_focus_mode:
+    alias: "Start 25 Min Focus Mode"
+    sequence:
+      - service: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.focus_mode
+
+      - service: notify.persistent_notification
+        data:
+          title: "🧠 Focus Mode ON"
+          message: "25 minutes of deep work. Notifications silenced."
+
+      - delay:
+          minutes: 25
+
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.focus_mode
+
+      - service: notify.persistent_notification
+        data:
+          title: "✅ Focus Complete!"
+          message: "Great work! Take a 5 minute break."
+
+      - service: tts.speak
+        target:
+          entity_id: tts.piper
+        data:
+          message: "Focus session complete! Stand up, stretch, and hydrate!"
+
+# ========== AUTOMATIONS ==========
+automation:
+  # === MORNING QUEST (8 AM) ===
+  - id: morning_quest_ignavarr
+    alias: "Morning Quest from Ignavarr"
+    trigger:
+      - platform: time
+        at: "08:00:00"
+    condition:
+      - condition: time
+        weekday:
+          - mon
+          - tue
+          - wed
+          - thu
+          - fri
+          - sat
+          - sun
+    action:
+      - service: input_text.set_value
+        target:
+          entity_id: input_text.today_quest
+        data:
+          value: "Good morning, young adventurer! Today's quest awaits. Choose wisely and earn your XP!"
+
+      - service: notify.persistent_notification
+        data:
+          title: "🐉 Ignavarr's Morning Quest"
+          message: "{{ states('input_text.today_quest') }}"
+
+      - service: script.ignavarr_speak
+        data:
+          message: "Good morning, young scholar! A new day of adventure begins. What quest will you complete today?"
+
+  # === BEDTIME RITUAL (8 PM) ===
+  - id: bedtime_dragon_ritual
+    alias: "Bedtime Dragon Ritual"
+    trigger:
+      - platform: time
+        at: "20:00:00"
+    action:
+      - service: script.ignavarr_speak
+        data:
+          message: "The day's adventures draw to a close, young one. You completed {{ states('input_number.daily_quest_count') | int }} quests today. Rest well, for tomorrow holds new challenges. Goodnight, brave adventurer."
+
+      - service: notify.persistent_notification
+        data:
+          title: "🌙 Goodnight from Ignavarr"
+          message: "Quests today: {{ states('input_number.daily_quest_count') }}. Sleep well!"
+
+      # Dim lights if available
+      - service: light.turn_on
+        target:
+          entity_id: light.ezra_room
+        data:
+          brightness: 30
+          transition: 10
+        continue_on_error: true
+
+  # === RESET DAILY COUNTERS (MIDNIGHT) ===
+  - id: daily_reset
+    alias: "Reset Daily Counters"
+    trigger:
+      - platform: time
+        at: "00:00:00"
+    action:
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.daily_quest_count
+        data:
+          value: 0
+
+      # Increment streak if completed at least 1 quest yesterday
+      - if:
+          - condition: numeric_state
+            entity_id: input_number.daily_quest_count
+            above: 0
+        then:
+          - service: input_number.increment
+            target:
+              entity_id: input_number.ezra_streak
+
+  # === CONTENT CREATION REMINDERS ===
+  - id: content_reminder_9am
+    alias: "Content Reminder 9 AM"
+    trigger:
+      - platform: time
+        at: "09:00:00"
+    action:
+      - service: notify.persistent_notification
+        data:
+          title: "📝 Content Creation Time"
+          message: "Take 10 minutes to create something for the Digital Empire!"
+
+  - id: content_reminder_12pm
+    alias: "Content Reminder 12 PM"
+    trigger:
+      - platform: time
+        at: "12:00:00"
+    action:
+      - service: notify.persistent_notification
+        data:
+          title: "📝 Midday Content Check"
+          message: "How's content creation going? Keep the momentum!"
+
+  - id: content_reminder_3pm
+    alias: "Content Reminder 3 PM"
+    trigger:
+      - platform: time
+        at: "15:00:00"
+    action:
+      - service: notify.persistent_notification
+        data:
+          title: "📝 Afternoon Content Push"
+          message: "One more content piece before end of day!"
+
+  # === SUNDAY WEEKLY REVIEW ===
+  - id: sunday_weekly_review
+    alias: "Sunday Weekly Review"
+    trigger:
+      - platform: time
+        at: "18:00:00"
+    condition:
+      - condition: time
+        weekday:
+          - sun
+    action:
+      - service: notify.persistent_notification
+        data:
+          title: "📊 Weekly Review Time"
+          message: >
+            Week Stats:
+            - Current Level: {{ states('input_number.ezra_level') }}
+            - Total XP: {{ states('input_number.ezra_xp') }}
+            - Dragon Coins: {{ states('input_number.ezra_dragon_coins') }}
+            - Streak: {{ states('input_number.ezra_streak') }} days
+
+            Great work this week!
+
+  # === QUEST COMPLETE WEBHOOK ===
+  - id: quest_complete_webhook
+    alias: "Quest Complete via Webhook"
+    trigger:
+      - platform: webhook
+        webhook_id: phoenix_quest_complete
+        allowed_methods:
+          - POST
+    action:
+      - service: script.complete_quest
+
+  # === EMOTION CHANGE WEBHOOK ===
+  - id: emotion_change_webhook
+    alias: "Emotion Change via Webhook"
+    trigger:
+      - platform: webhook
+        webhook_id: phoenix_emotion_change
+        allowed_methods:
+          - POST
+    action:
+      - service: input_select.select_option
+        target:
+          entity_id: input_select.ezra_emotion
+        data:
+          option: "{{ trigger.json.emotion }}"
+
+  # === LOW BATTERY AUTO SAVE (for phone) ===
+  - id: low_battery_reminder
+    alias: "Low Battery Work Reminder"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.joshua_phone_battery_level
+        below: 20
+    action:
+      - service: notify.mobile_app_joshua_phone
+        data:
+          title: "🔋 Low Battery!"
+          message: "Save your work! Consider committing to GitHub."

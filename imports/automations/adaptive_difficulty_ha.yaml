@@ -1,0 +1,449 @@
+# ============================================
+# PHOENIX FORGE - ADAPTIVE DIFFICULTY ENGINE
+# Auto-adjusts based on 2-week performance
+# From MASTER VISION: If 2 weeks of redemptions > 50% → lower difficulty
+# ============================================
+
+# ========== INPUT HELPERS ==========
+input_number:
+  # Category difficulty levels (1-10)
+  difficulty_literacy:
+    name: "Literacy Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:book-open-variant
+
+  difficulty_math:
+    name: "Math Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:calculator
+
+  difficulty_physical:
+    name: "Physical Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:run
+
+  difficulty_chores:
+    name: "Chores Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:broom
+
+  difficulty_emotional:
+    name: "Emotional Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:heart
+
+  difficulty_creative:
+    name: "Creative Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:palette
+
+  difficulty_science:
+    name: "Science Difficulty"
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+    icon: mdi:flask
+
+  # Performance tracking (rolling 14 days)
+  passes_last_14_days:
+    name: "Passes Last 14 Days"
+    min: 0
+    max: 14
+    step: 1
+    icon: mdi:check-circle
+
+  top_tiers_last_14_days:
+    name: "Top Tiers Last 14 Days"
+    min: 0
+    max: 14
+    step: 1
+    icon: mdi:trophy
+
+  redemptions_last_14_days:
+    name: "Redemptions Last 14 Days"
+    min: 0
+    max: 14
+    step: 1
+    icon: mdi:heart-broken
+
+  # Category-specific 14-day performance
+  literacy_fails_14_days:
+    name: "Literacy Fails (14 Days)"
+    min: 0
+    max: 14
+    step: 1
+    initial: 0
+
+  math_fails_14_days:
+    name: "Math Fails (14 Days)"
+    min: 0
+    max: 14
+    step: 1
+    initial: 0
+
+  physical_fails_14_days:
+    name: "Physical Fails (14 Days)"
+    min: 0
+    max: 14
+    step: 1
+    initial: 0
+
+  chores_fails_14_days:
+    name: "Chores Fails (14 Days)"
+    min: 0
+    max: 14
+    step: 1
+    initial: 0
+
+input_boolean:
+  adaptive_difficulty_enabled:
+    name: "Adaptive Difficulty Enabled"
+    icon: mdi:auto-fix
+    initial: true
+
+  difficulty_changed_today:
+    name: "Difficulty Changed Today"
+    icon: mdi:swap-vertical
+    initial: false
+
+# ========== TEMPLATE SENSORS ==========
+template:
+  - sensor:
+      - name: "Overall 14-Day Performance"
+        state: >
+          {% set passes = states('input_number.passes_last_14_days') | int(0) %}
+          {% set top_tiers = states('input_number.top_tiers_last_14_days') | int(0) %}
+          {% set redemptions = states('input_number.redemptions_last_14_days') | int(0) %}
+          {% set total = passes + top_tiers + redemptions %}
+          {% if total > 0 %}
+            {{ ((passes + top_tiers) / total * 100) | round(1) }}
+          {% else %}
+            50
+          {% endif %}
+        unit_of_measurement: "%"
+        icon: mdi:chart-line
+
+      - name: "Difficulty Adjustment Needed"
+        state: >
+          {% set redemptions = states('input_number.redemptions_last_14_days') | int(0) %}
+          {% set total_days = states('input_number.passes_last_14_days') | int(0) +
+                              states('input_number.top_tiers_last_14_days') | int(0) +
+                              redemptions %}
+          {% if total_days >= 7 %}
+            {% set redemption_rate = redemptions / total_days %}
+            {% if redemption_rate > 0.5 %}
+              DECREASE
+            {% elif redemption_rate < 0.1 and states('input_number.top_tiers_last_14_days') | int(0) > 7 %}
+              INCREASE
+            {% else %}
+              MAINTAIN
+            {% endif %}
+          {% else %}
+            MAINTAIN
+          {% endif %}
+        icon: >
+          {% set state = this.state %}
+          {% if state == 'DECREASE' %}mdi:arrow-down-bold
+          {% elif state == 'INCREASE' %}mdi:arrow-up-bold
+          {% else %}mdi:minus-circle
+          {% endif %}
+
+      - name: "Weakest Category"
+        state: >
+          {% set categories = {
+            'Literacy': states('input_number.literacy_fails_14_days') | int(0),
+            'Math': states('input_number.math_fails_14_days') | int(0),
+            'Physical': states('input_number.physical_fails_14_days') | int(0),
+            'Chores': states('input_number.chores_fails_14_days') | int(0)
+          } %}
+          {% set max_fails = categories.values() | max %}
+          {% for cat, fails in categories.items() %}
+            {% if fails == max_fails %}{{ cat }}{% endif %}
+          {% endfor %}
+        icon: mdi:alert-circle
+
+# ========== SCRIPTS ==========
+script:
+  # Weekly difficulty adjustment
+  adjust_difficulty_weekly:
+    alias: "Weekly Difficulty Adjustment"
+    sequence:
+      - condition: state
+        entity_id: input_boolean.adaptive_difficulty_enabled
+        state: "on"
+
+      - variables:
+          adjustment_needed: "{{ states('sensor.difficulty_adjustment_needed') }}"
+          weakest: "{{ states('sensor.weakest_category') }}"
+          redemptions: "{{ states('input_number.redemptions_last_14_days') | int }}"
+
+      - choose:
+          # Need to decrease difficulty (>50% redemptions)
+          - conditions:
+              - condition: template
+                value_template: "{{ adjustment_needed == 'DECREASE' }}"
+            sequence:
+              # Decrease weakest category by 1
+              - service: input_number.decrement
+                target:
+                  entity_id: "input_number.difficulty_{{ weakest | lower }}"
+
+              - service: tts.speak
+                target:
+                  entity_id: tts.piper
+                data:
+                  message: >
+                    I've noticed you've been having some challenges with {{ weakest }}.
+                    I'm making it a bit easier so we can build your confidence back up!
+                    Remember, growing takes time. You're doing great!
+
+              - service: notify.mobile_app_joshua_phone
+                data:
+                  title: "📉 Difficulty Decreased"
+                  message: "{{ weakest }} difficulty lowered. {{ redemptions }} redemptions in 14 days (>50%)"
+
+              - service: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.difficulty_changed_today
+
+          # Can increase difficulty (crushing it!)
+          - conditions:
+              - condition: template
+                value_template: "{{ adjustment_needed == 'INCREASE' }}"
+            sequence:
+              # Increase overall difficulty slightly
+              - service: input_number.increment
+                target:
+                  entity_id:
+                    - input_number.difficulty_literacy
+                    - input_number.difficulty_math
+
+              - service: tts.speak
+                target:
+                  entity_id: tts.piper
+                data:
+                  message: >
+                    You've been absolutely crushing it, young adventurer!
+                    I'm raising the bar a bit to keep you challenged.
+                    Champions grow when challenged!
+
+              - service: notify.mobile_app_joshua_phone
+                data:
+                  title: "📈 Difficulty Increased"
+                  message: "Ezra's crushing it! Raising the challenge."
+
+              - service: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.difficulty_changed_today
+
+        # Maintain current difficulty
+        default:
+          - service: logbook.log
+            data:
+              name: "Adaptive Difficulty"
+              message: "Difficulty maintained - current balance is good"
+
+  # Log daily result for 14-day tracking
+  log_daily_result:
+    alias: "Log Daily Result for Tracking"
+    fields:
+      result:
+        description: "PASS, TOP_TIER, or REDEMPTION"
+    sequence:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ result == 'TOP_TIER' }}"
+            sequence:
+              - service: input_number.increment
+                target:
+                  entity_id: input_number.top_tiers_last_14_days
+
+          - conditions:
+              - condition: template
+                value_template: "{{ result == 'PASS' }}"
+            sequence:
+              - service: input_number.increment
+                target:
+                  entity_id: input_number.passes_last_14_days
+
+          - conditions:
+              - condition: template
+                value_template: "{{ result == 'REDEMPTION' }}"
+            sequence:
+              - service: input_number.increment
+                target:
+                  entity_id: input_number.redemptions_last_14_days
+
+  # Log category failure
+  log_category_fail:
+    alias: "Log Category Fail"
+    fields:
+      category:
+        description: "Category that failed (literacy, math, physical, chores)"
+    sequence:
+      - service: input_number.increment
+        target:
+          entity_id: "input_number.{{ category }}_fails_14_days"
+
+  # Manual difficulty reset
+  reset_difficulty_all:
+    alias: "Reset All Difficulties to Default"
+    sequence:
+      - service: input_number.set_value
+        target:
+          entity_id:
+            - input_number.difficulty_literacy
+            - input_number.difficulty_math
+            - input_number.difficulty_physical
+            - input_number.difficulty_chores
+            - input_number.difficulty_emotional
+            - input_number.difficulty_creative
+            - input_number.difficulty_science
+        data:
+          value: 5
+
+      - service: notify.mobile_app_joshua_phone
+        data:
+          title: "🔄 Difficulty Reset"
+          message: "All difficulties reset to level 5"
+
+# ========== AUTOMATIONS ==========
+automation:
+  # Weekly difficulty check (Sunday evening)
+  - id: adaptive_weekly_check
+    alias: "Adaptive: Weekly Difficulty Check"
+    trigger:
+      - platform: time
+        at: "19:00:00"
+    condition:
+      - condition: template
+        value_template: "{{ now().weekday() == 6 }}"  # Sunday
+      - condition: state
+        entity_id: input_boolean.adaptive_difficulty_enabled
+        state: "on"
+    action:
+      - service: script.adjust_difficulty_weekly
+
+  # Roll off oldest day from 14-day window (daily at midnight)
+  - id: adaptive_daily_rolloff
+    alias: "Adaptive: Daily 14-Day Rolloff"
+    trigger:
+      - platform: time
+        at: "00:00:00"
+    action:
+      # Decay counters by ~7% (1/14) to approximate rolling window
+      # This is a simplified approach; production would use actual date tracking
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.passes_last_14_days
+        data:
+          value: >
+            {{ max(0, (states('input_number.passes_last_14_days') | int * 13 / 14) | round) }}
+
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.top_tiers_last_14_days
+        data:
+          value: >
+            {{ max(0, (states('input_number.top_tiers_last_14_days') | int * 13 / 14) | round) }}
+
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.redemptions_last_14_days
+        data:
+          value: >
+            {{ max(0, (states('input_number.redemptions_last_14_days') | int * 13 / 14) | round) }}
+
+      # Reset daily flag
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.difficulty_changed_today
+
+  # Log result after evening review
+  - id: adaptive_log_evening_result
+    alias: "Adaptive: Log Evening Result"
+    trigger:
+      - platform: state
+        entity_id: input_boolean.evening_review_done
+        to: "on"
+    action:
+      - variables:
+          result: "{{ states('sensor.daily_result') }}"
+      - service: script.log_daily_result
+        data:
+          result: "{{ result }}"
+
+  # Log category failures when score is low
+  - id: adaptive_log_category_fails
+    alias: "Adaptive: Log Category Failures"
+    trigger:
+      - platform: state
+        entity_id: input_boolean.evening_review_done
+        to: "on"
+    action:
+      # Check each category and log if below 80%
+      - if:
+          - condition: template
+            value_template: "{{ states('input_number.daily_score_literacy') | float < 80 }}"
+        then:
+          - service: script.log_category_fail
+            data:
+              category: "literacy"
+
+      - if:
+          - condition: template
+            value_template: "{{ states('input_number.daily_score_math') | float < 80 }}"
+        then:
+          - service: script.log_category_fail
+            data:
+              category: "math"
+
+      - if:
+          - condition: template
+            value_template: "{{ states('input_number.daily_score_physical') | float < 80 }}"
+        then:
+          - service: script.log_category_fail
+            data:
+              category: "physical"
+
+      - if:
+          - condition: template
+            value_template: "{{ states('input_number.daily_score_chores') | float < 80 }}"
+        then:
+          - service: script.log_category_fail
+            data:
+              category: "chores"
+
+  # Alert when difficulty adjustment happens
+  - id: adaptive_difficulty_alert
+    alias: "Adaptive: Difficulty Change Alert"
+    trigger:
+      - platform: state
+        entity_id: input_boolean.difficulty_changed_today
+        to: "on"
+    action:
+      - service: logbook.log
+        data:
+          name: "Adaptive Difficulty"
+          message: "Difficulty was adjusted today based on 14-day performance"
+

@@ -1,0 +1,465 @@
+# ==================================================
+# PHOENIX 5.0 - EMOTION ENGINE
+# 20 Behavioral Rules for Adaptive Smart Home
+# ==================================================
+
+# Emotion Sensors (input from Baserow via REST)
+sensor:
+  - platform: rest
+    name: "Ezra Emotion Valence"
+    resource: "http://YOUR_BASEROW_URL/api/database/rows/table/EMOTION_TABLE/last/"
+    headers:
+      Authorization: "Token YOUR_BASEROW_TOKEN"
+    value_template: "{{ value_json.Valence }}"
+    unit_of_measurement: "score"
+    scan_interval: 300  # Update every 5 minutes
+
+  - platform: rest
+    name: "Ezra Emotion Arousal"
+    resource: "http://YOUR_BASEROW_URL/api/database/rows/table/EMOTION_TABLE/last/"
+    headers:
+      Authorization: "Token YOUR_BASEROW_TOKEN"
+    value_template: "{{ value_json.Arousal }}"
+    unit_of_measurement: "score"
+    scan_interval: 300
+
+  - platform: rest
+    name: "Ezra Emotion Confidence"
+    resource: "http://YOUR_BASEROW_URL/api/database/rows/table/EMOTION_TABLE/last/"
+    headers:
+      Authorization: "Token YOUR_BASEROW_TOKEN"
+    value_template: "{{ value_json.Confidence }}"
+    unit_of_measurement: "score"
+    scan_interval: 300
+
+# ==================================================
+# RULE 1-5: DISTRESS DETECTION & CALMING
+# ==================================================
+
+automation:
+  - alias: "Emotion Rule 1: Extreme Distress Detection"
+    description: "Valence < -0.8 AND Arousal > 0.6 = Meltdown imminent"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        below: -0.8
+    condition:
+      - condition: numeric_state
+        entity_id: sensor.ezra_emotion_arousal
+        above: 0.6
+    action:
+      # Bedroom → Deep blue calming
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_led_strip
+        data:
+          rgb_color: [0, 100, 200]
+          brightness: 180
+      
+      # Alexa → Soothing message
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "I notice you're feeling overwhelmed. Let's take three deep breaths together."
+          data:
+            type: "announce"
+            method: "speak"
+      
+      # Notify parent
+      - service: notify.mobile_app_parent_phone
+        data:
+          title: "⚠️  Ezra Emotion Alert"
+          message: "Distress detected. Check on Ezra."
+          data:
+            priority: high
+
+  - alias: "Emotion Rule 2: Moderate Distress Response"
+    description: "Valence < -0.4 = Soften environment"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        below: -0.4
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_led_strip
+        data:
+          rgb_color: [100, 150, 200]  # Light blue
+          brightness: 150
+      
+      - service: media_player.play_media
+        target:
+          entity_id: media_player.bedroom_soundcore
+        data:
+          media_content_id: "https://YOUR_CALMING_MUSIC_URL"
+          media_content_type: "music"
+
+  - alias: "Emotion Rule 3: Low Arousal Energy Boost"
+    description: "Arousal < -0.5 = Need stimulation"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_arousal
+        below: -0.5
+    action:
+      # Play area → Energizing yellow/orange
+      - service: light.turn_on
+        target:
+          entity_id: light.playroom_led_strip
+        data:
+          rgb_color: [255, 150, 0]
+          brightness: 255
+      
+      - service: notify.alexa_media_echo_playroom
+        data:
+          message: "Time for an adventure! Let's get moving with a physical quest."
+
+  - alias: "Emotion Rule 4: Confidence Drop Support"
+    description: "Confidence < -0.3 = Encouragement needed"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_confidence
+        below: -0.3
+    action:
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "You're doing great! Remember, every hero faces challenges. You've got this!"
+      
+      # Show recent wins on OLED
+      - service: rest_command.display_recent_achievements
+        data: {}
+
+  - alias: "Emotion Rule 5: Extended Distress Protocol"
+    description: "Valence < -0.5 for 10+ minutes = Escalate"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        below: -0.5
+        for:
+          minutes: 10
+    action:
+      - service: notify.mobile_app_parent_phone
+        data:
+          title: "🚨 Extended Distress"
+          message: "Ezra has been struggling for 10+ minutes. Intervention recommended."
+          data:
+            priority: high
+            actions:
+              - action: "PAUSE_QUESTS"
+                title: "Pause All Quests"
+              - action: "OFFER_BREAK"
+                title: "Suggest Break Time"
+
+# ==================================================
+# RULE 6-10: POSITIVE REINFORCEMENT & CELEBRATION
+# ==================================================
+
+  - alias: "Emotion Rule 6: Quest Completion Celebration"
+    description: "Trigger LED animation + audio on quest completion"
+    trigger:
+      - platform: state
+        entity_id: sensor.quest_status
+        to: "completed"
+    action:
+      # Rainbow pulse animation
+      - service: script.led_rainbow_pulse
+      
+      # Victory sound
+      - service: media_player.play_media
+        target:
+          entity_id: media_player.bedroom_soundcore
+        data:
+          media_content_id: "/local/sounds/quest_complete.mp3"
+          media_content_type: "music"
+      
+      # Alexa celebration
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "Quest complete! You earned {{ trigger.to_state.attributes.xp }} XP and {{ trigger.to_state.attributes.gold }} gold!"
+
+  - alias: "Emotion Rule 7: High Valence Reward Boost"
+    description: "Valence > 0.7 = Extra rewards"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        above: 0.7
+      - platform: state
+        entity_id: sensor.quest_status
+        to: "completed"
+    action:
+      - service: rest_command.apply_bonus_multiplier
+        data:
+          multiplier: 1.15  # +15% bonus
+
+  - alias: "Emotion Rule 8: Achievement Milestone"
+    description: "Every 10 quests = Special celebration"
+    trigger:
+      - platform: template
+        value_template: "{{ states('sensor.total_quests_completed') | int % 10 == 0 }}"
+    action:
+      - service: script.fireworks_led_show
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "LEGENDARY MILESTONE! You've completed {{ states('sensor.total_quests_completed') }} quests! The dragon grows stronger!"
+
+  - alias: "Emotion Rule 9: Consistency Streak Reward"
+    description: "3+ days in a row = Streak bonus"
+    trigger:
+      - platform: time
+        at: "20:00:00"  # Evening check
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.quest_streak_days') | int >= 3 }}"
+    action:
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "Amazing! {{ states('sensor.quest_streak_days') }} day streak! Keep up the legendary work!"
+
+  - alias: "Emotion Rule 10: Perfect Day Bonus"
+    description: "All 3 daily quests completed = Bonus"
+    trigger:
+      - platform: time
+        at: "18:00:00"
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.daily_quests_completed') | int == 3 }}"
+    action:
+      - service: rest_command.award_bonus_gold
+        data:
+          amount: 50
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "PERFECT DAY! All three Chaos Orb quests completed. Bonus: 50 gold!"
+
+# ==================================================
+# RULE 11-15: ADAPTIVE DIFFICULTY & PACING
+# ==================================================
+
+  - alias: "Emotion Rule 11: Frustration Cooldown"
+    description: "Valence drops during quest = Pause timer"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        below: -0.3
+    condition:
+      - condition: state
+        entity_id: sensor.quest_active
+        state: "true"
+    action:
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.quest_timer_active
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "Let's pause for a moment. Take your time, no rush."
+
+  - alias: "Emotion Rule 12: Energy-Based Quest Suggestion"
+    description: "Low arousal → Physical quests, High arousal → Mental quests"
+    trigger:
+      - platform: state
+        entity_id: sensor.chaos_orb_rolled
+        to: "true"
+    action:
+      - choose:
+          - conditions:
+              - condition: numeric_state
+                entity_id: sensor.ezra_emotion_arousal
+                below: -0.2
+            sequence:
+              - service: rest_command.prioritize_physical_quests
+          - conditions:
+              - condition: numeric_state
+                entity_id: sensor.ezra_emotion_arousal
+                above: 0.5
+            sequence:
+              - service: rest_command.prioritize_mental_quests
+
+  - alias: "Emotion Rule 13: Confidence-Based Difficulty"
+    description: "High confidence → Harder quests available"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_confidence
+        above: 0.6
+    action:
+      - service: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hard_mode_available
+
+  - alias: "Emotion Rule 14: Break Time Reminder"
+    description: "After 45 min active + High arousal = Suggest break"
+    trigger:
+      - platform: state
+        entity_id: sensor.quest_active_time
+        above: 45
+    condition:
+      - condition: numeric_state
+        entity_id: sensor.ezra_emotion_arousal
+        above: 0.4
+    action:
+      - service: notify.alexa_media_echo_ezra_room
+        data:
+          message: "You've been questing for 45 minutes! Great work! Ready for a snack break?"
+
+  - alias: "Emotion Rule 15: Evening Wind-Down"
+    description: "After 6 PM = Calmer quests only"
+    trigger:
+      - platform: time
+        at: "18:00:00"
+    action:
+      - service: light.turn_on
+        target:
+          area_id: bedroom
+        data:
+          rgb_color: [255, 200, 100]  # Warm amber
+          brightness: 120
+      
+      - service: rest_command.filter_calm_quests_only
+
+# ==================================================
+# RULE 16-20: LONG-TERM PATTERNS & INSIGHTS
+# ==================================================
+
+  - alias: "Emotion Rule 16: Weekly Emotion Report"
+    description: "Sunday 8 PM = Generate emotion insights"
+    trigger:
+      - platform: time
+        at: "20:00:00"
+    condition:
+      - condition: template
+        value_template: "{{ now().weekday() == 6 }}"  # Sunday
+    action:
+      - service: rest_command.generate_weekly_emotion_report
+      - service: notify.mobile_app_parent_phone
+        data:
+          title: "Weekly Emotion Report"
+          message: "Ezra's emotional patterns this week: {{ states('sensor.weekly_dominant_emotion') }}"
+
+  - alias: "Emotion Rule 17: Anxiety Pattern Detection"
+    description: "3+ days of low confidence = Flag concern"
+    trigger:
+      - platform: template
+        value_template: "{{ states('sensor.low_confidence_days') | int >= 3 }}"
+    action:
+      - service: notify.mobile_app_parent_phone
+        data:
+          title: "⚠️  Pattern Alert"
+          message: "Ezra has shown low confidence for 3+ days. Consider additional support."
+
+  - alias: "Emotion Rule 18: Optimal Time Detection"
+    description: "Track when Ezra is most engaged"
+    trigger:
+      - platform: state
+        entity_id: sensor.quest_status
+        to: "completed"
+    action:
+      - service: rest_command.log_completion_time_stats
+
+  - alias: "Emotion Rule 19: Monthly Emotion Trends"
+    description: "First of month = Generate long-term insights"
+    trigger:
+      - platform: template
+        value_template: "{{ now().day == 1 and now().hour == 8 }}"
+    action:
+      - service: rest_command.generate_monthly_emotion_dashboard
+
+  - alias: "Emotion Rule 20: AR Dragon Evolution"
+    description: "Every 50 quests = Dragon evolves based on dominant emotion"
+    trigger:
+      - platform: template
+        value_template: "{{ states('sensor.total_quests_completed') | int % 50 == 0 }}"
+    action:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.monthly_avg_valence') | float > 0.5 }}"
+            sequence:
+              - service: rest_command.evolve_dragon_joy_form
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.monthly_avg_arousal') | float > 0.5 }}"
+            sequence:
+              - service: rest_command.evolve_dragon_energy_form
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.monthly_avg_confidence') | float > 0.5 }}"
+            sequence:
+              - service: rest_command.evolve_dragon_wisdom_form
+
+# ==================================================
+# SUPPORTING SCRIPTS
+# ==================================================
+
+script:
+  led_rainbow_pulse:
+    sequence:
+      - repeat:
+          count: 3
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.bedroom_led_strip
+              data:
+                effect: "rainbow"
+                brightness: 255
+            - delay: "00:00:01"
+
+  fireworks_led_show:
+    sequence:
+      - service: light.turn_on
+        target:
+          entity_id: light.all_leds
+        data:
+          effect: "fireworks"
+          brightness: 255
+      - delay: "00:00:05"
+
+# ==================================================
+# REST COMMANDS (Baserow Integration)
+# ==================================================
+
+rest_command:
+  apply_bonus_multiplier:
+    url: "http://YOUR_BASEROW_URL/api/database/rows/table/QUEST_LOG/{{ state_attr('sensor.quest_status', 'log_id') }}/"
+    method: PATCH
+    headers:
+      Authorization: "Token YOUR_BASEROW_TOKEN"
+      Content-Type: "application/json"
+    payload: '{"Bonus_Multiplier": {{ multiplier }}}'
+
+  award_bonus_gold:
+    url: "http://YOUR_PYTHON_API/award_bonus"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+    payload: '{"amount": {{ amount }}}'
+
+  prioritize_physical_quests:
+    url: "http://YOUR_PYTHON_API/prioritize_quests"
+    method: POST
+    payload: '{"type": "physical"}'
+
+  prioritize_mental_quests:
+    url: "http://YOUR_PYTHON_API/prioritize_quests"
+    method: POST
+    payload: '{"type": "mental"}'
+
+  generate_weekly_emotion_report:
+    url: "http://YOUR_PYTHON_API/reports/weekly_emotion"
+    method: POST
+
+  generate_monthly_emotion_dashboard:
+    url: "http://YOUR_PYTHON_API/reports/monthly_emotion"
+    method: POST
+
+  evolve_dragon_joy_form:
+    url: "http://YOUR_PYTHON_API/dragon/evolve"
+    method: POST
+    payload: '{"form": "joy"}'
+
+  evolve_dragon_energy_form:
+    url: "http://YOUR_PYTHON_API/dragon/evolve"
+    method: POST
+    payload: '{"form": "energy"}'
+
+  evolve_dragon_wisdom_form:
+    url: "http://YOUR_PYTHON_API/dragon/evolve"
+    method: POST
+    payload: '{"form": "wisdom"}'

@@ -35,34 +35,50 @@ func _ready() -> void:
 		_discover_devices()
 
 func _initialize_integrations() -> void:
-	# Initialize Home Assistant
+	# Initialize Home Assistant (connects to HA Green)
 	home_assistant = preload("res://scripts/smart_home/home_assistant_bridge.gd").new()
 	add_child(home_assistant)
 	home_assistant.device_state_changed.connect(_on_device_state_changed)
 	
-	# Initialize MQTT client for device communication
-	mqtt_client = preload("res://addons/mqtt/mqtt.gd").new()
+	# Initialize HA Green proxy nodes for service compatibility
+	_initialize_ha_green_proxies()
+	
+	print("[SmartHomeManager] HA Green integrations initialized")
+
+func _initialize_ha_green_proxies() -> void:
+	# Create proxy nodes that route to HA Green services
+	# This maintains API compatibility while using HA Green backend
+	
+	# MQTT proxy - routes through HA Green's MQTT integration
+	var mqtt_script = load("res://scripts/smart_home/ha_green_mqtt_proxy.gd")
+	mqtt_client = mqtt_script.new()
 	add_child(mqtt_client)
-	mqtt_client.received_message.connect(_on_mqtt_message)
 	
-	# Initialize Node-RED bridge
-	node_red_bridge = preload("res://addons/node_red/node_red_bridge.gd").new()
+	# Node-RED proxy - routes through HA Green's Node-RED addon  
+	var node_red_script = load("res://scripts/smart_home/ha_green_node_red_proxy.gd")
+	node_red_bridge = node_red_script.new()
 	add_child(node_red_bridge)
-	node_red_bridge.message_received.connect(_on_node_red_message)
 	
-	# Initialize voice components if enabled
+	# Voice service proxies - route through HA Green integrations
 	if enable_voice_control:
-		piper_tts = preload("res://addons/piper/piper_tts.gd").new()
+		var piper_script = load("res://scripts/smart_home/ha_green_piper_proxy.gd")
+		piper_tts = piper_script.new()
 		add_child(piper_tts)
-		piper_tts.synthesis_completed.connect(_on_tts_completed)
 		
-		faster_whisper = preload("res://addons/faster_whisper/faster_whisper_stt.gd").new()
+		var whisper_script = load("res://scripts/smart_home/ha_green_whisper_proxy.gd")
+		faster_whisper = whisper_script.new()
 		add_child(faster_whisper)
-		faster_whisper.transcription_completed.connect(_on_stt_completed)
 		
-		wyoming_protocol = preload("res://addons/wyoming/wyoming_protocol.gd").new()
+		var wyoming_script = load("res://scripts/smart_home/ha_green_wyoming_proxy.gd")
+		wyoming_protocol = wyoming_script.new()
 		add_child(wyoming_protocol)
-		wyoming_protocol.transcription_received.connect(_on_voice_transcription)
+	
+	# PS5 Bridge - remains local controller interface
+	if FileAccess.file_exists("res://addons/ps5_bridge/ps5_bridge.gd"):
+		ps5_bridge = preload("res://addons/ps5_bridge/ps5_bridge.gd").new()
+		add_child(ps5_bridge)
+	else:
+		print("[SmartHome] PS5 Bridge not found, skipping")
 
 func _load_smart_home_data() -> void:
 	# Load devices configuration
@@ -112,15 +128,10 @@ func _load_smart_home_data() -> void:
 func _discover_devices() -> void:
 	print("[SmartHome] Discovering smart home devices...")
 	
-	# Discover Home Assistant devices
+	# Discover Home Assistant devices (includes MQTT devices through HA Green)
 	if home_assistant:
 		home_assistant.discover_devices()
-	
-	# Discover MQTT devices
-	if mqtt_client:
-		mqtt_client.connect_to_broker("tcp://localhost:1883")
-		mqtt_client.subscribe("homeassistant/+/+/state")
-		mqtt_client.subscribe("homeassistant/+/+/config")
+		print("[SmartHome] Device discovery through HA Green")
 
 func add_device(device_id: String, device_info: Dictionary) -> void:
 	devices[device_id] = device_info
@@ -144,13 +155,10 @@ func set_device_state(device_id: String, state: Dictionary) -> void:
 	var device = devices[device_id]
 	device.state = state
 	
-	# Send state change to Home Assistant
+	# Send state change to Home Assistant (handles MQTT internally)
 	if home_assistant:
 		home_assistant.set_device_state(device_id, state)
-	
-	# Publish state change via MQTT
-	var topic = "questaria/devices/" + device_id + "/state"
-	mqtt_client.publish(topic, JSON.stringify(state))
+		print("[SmartHome] State change sent via HA Green")
 	
 	device_state_changed.emit(device_id, state)
 	
@@ -210,8 +218,9 @@ func _execute_automation_action(action: Dictionary) -> void:
 		"node_red_flow":
 			var flow_id = action.get("flow_id")
 			var flow_data = action.get("data", {})
-			if node_red_bridge:
-				node_red_bridge.trigger_flow(flow_id, flow_data)
+			# Node-RED flows triggered through HA Green integration
+			if home_assistant:
+				home_assistant.call_service("node_red", "trigger_flow", {"flow_id": flow_id, "data": flow_data})
 		
 		_:
 			print("[SmartHome] Unknown automation action: ", action_type)
@@ -339,51 +348,24 @@ func _control_device_by_name(device_name: String, state: Dictionary) -> void:
 			return
 
 func speak_text(text: String) -> void:
-	if piper_tts:
-		piper_tts.synthesize(text)
+	# Use HA Green TTS service (tts.piper)
+	if home_assistant:
+		home_assistant.call_service("tts", "speak", {"entity_id": "tts.piper", "message": text})
+		print("[SmartHome] TTS sent via HA Green")
 
 func send_notification(message: String) -> void:
-	# Send notification through various channels
-	if node_red_bridge:
-		node_red_bridge.send_game_event("notification", {"message": message})
-	
-	if mqtt_client:
-		var topic = "questaria/notifications"
-		mqtt_client.publish(topic, message)
+	# Send notification through HA Green
+	if home_assistant:
+		home_assistant.call_service("notify", "persistent_notification", {"message": message, "title": "Questaria"})
+		print("[SmartHome] Notification sent via HA Green")
 
 func _on_device_state_changed(device_id: String, state: Dictionary) -> void:
 	if devices.has(device_id):
 		devices[device_id].state = state
 		device_state_changed.emit(device_id, state)
 
-func _on_mqtt_message(topic: String, message: String) -> void:
-	print("[SmartHome] MQTT message: ", topic, " - ", message)
-	
-	# Handle device state updates
-	if topic.begins_with("questaria/devices/") and topic.ends_with("/state"):
-		var device_id = topic.split("/")[2]
-		var json = JSON.new()
-		if json.parse(message) == OK:
-			var state = json.data
-			if state is Dictionary:
-				set_device_state(device_id, state)
-
-func _on_node_red_message(topic: String, payload: Dictionary) -> void:
-	print("[SmartHome] Node-RED message: ", topic)
-	
-	# Handle Node-RED automation triggers
-	if topic.begins_with("questaria/automation/"):
-		var automation_id = topic.split("/")[-1]
-		trigger_automation(automation_id, payload)
-
-func _on_tts_completed(audio_data: PackedByteArray) -> void:
-	print("[SmartHome] TTS synthesis completed")
-
-func _on_stt_completed(text: String, confidence: float) -> void:
-	process_voice_command(text, confidence)
-
-func _on_voice_transcription(text: String) -> void:
-	process_voice_command(text, 1.0)
+# Voice and MQTT services now handled through HA Green integrations
+# No direct handlers needed - all go through Home Assistant bridge
 
 func save_smart_home_data() -> void:
 	# Save devices

@@ -1,4 +1,4 @@
-extends Node
+Qextends Node
 ## Home Assistant bridge for Questaria smart home integration
 
 signal device_state_changed(device_id: String, state: Dictionary)
@@ -7,7 +7,7 @@ signal ha_connected()
 signal ha_disconnected()
 signal ha_error(error: String)
 
-@export var ha_url: String = "http://localhost:8123"
+@export var ha_url: String = ""
 @export var access_token: String = ""
 @export var auto_reconnect: bool = true
 @export var reconnect_interval: float = 5.0
@@ -18,6 +18,7 @@ var is_connected: bool = false
 var reconnect_timer: Timer
 var ha_devices: Dictionary = {}
 var ha_automations: Dictionary = {}
+var _service_response: Dictionary = {}
 
 const HA_API_BASE = "/api"
 const WEBSOCKET_PATH = "/api/websocket"
@@ -33,11 +34,45 @@ func _ready() -> void:
 	reconnect_timer.wait_time = reconnect_interval
 	reconnect_timer.timeout.connect(_attempt_reconnect)
 	add_child(reconnect_timer)
+	
+	# Load HA Green credentials from secret-tool
+	_load_ha_credentials()
+
+func _load_ha_credentials() -> void:
+	print("[HomeAssistant] Loading HA Green credentials from secret-tool")
+	
+	# Use OS.execute to call secret-tool for HA Green URL
+	var output = []
+	var exit_code = OS.execute("secret-tool", ["lookup", "Title", "ha_green_tailscale"], output, true, true)
+	if exit_code == 0 and output.size() > 0:
+		ha_url = output[0].strip_edges()
+		print("[HomeAssistant] Loaded HA URL: ", ha_url)
+	else:
+		push_error("[HomeAssistant] Failed to load HA URL from secret-tool")
+		ha_error.emit("Failed to load HA URL from secret-tool")
+		return
+	
+	# Use OS.execute to call secret-tool for HA Green token
+	output.clear()
+	exit_code = OS.execute("secret-tool", ["lookup", "Title", "ha_green_token"], output, true, true)
+	if exit_code == 0 and output.size() > 0:
+		access_token = output[0].strip_edges()
+		print("[HomeAssistant] Loaded HA token successfully")
+	else:
+		push_error("[HomeAssistant] Failed to load HA token from secret-tool")
+		ha_error.emit("Failed to load HA token from secret-tool")
+		return
 
 func connect_to_home_assistant() -> void:
 	print("[HomeAssistant] Connecting to Home Assistant at: ", ha_url)
 	
 	# Test connection with API call
+	if ha_url.is_empty():
+		push_error("[HomeAssistant] HA URL is empty")
+		ha_error.emit("HA URL not loaded")
+		_schedule_reconnect()
+		return
+		
 	var url = ha_url + HA_API_BASE + "/config"
 	var headers = ["Authorization: Bearer " + access_token]
 	var error = http_client.request(url, headers)
@@ -46,6 +81,99 @@ func connect_to_home_assistant() -> void:
 		push_error("[HomeAssistant] Failed to connect to Home Assistant: ", error)
 		ha_error.emit("Connection failed: " + str(error))
 		_schedule_reconnect()
+
+# HA Green Service Methods for Proxies
+func call_service(domain: String, service: String, data: Dictionary) -> Dictionary:
+	if not is_connected:
+		push_error("[HomeAssistant] Not connected to HA Green")
+		return {}
+	
+	var url = ha_url + HA_API_BASE + "/services/" + domain + "/" + service
+	var headers = ["Authorization: Bearer " + access_token, "Content-Type: application/json"]
+	var json_data = JSON.stringify(data)
+	
+	print("[HomeAssistant] Calling HA Green service: ", domain, ".", service)
+	
+	# Clear previous response
+	_service_response.clear()
+	
+	var error = http_client.request(url, headers, HTTPClient.METHOD_POST, json_data)
+	if error != OK:
+		push_error("[HomeAssistant] Failed to call service: ", error)
+		return {}
+	
+	# Wait for response
+	var timeout = 5.0
+	var start_time = Time.get_time_dict_from_system()
+	
+	while _service_response.is_empty() and (Time.get_time_dict_from_system().unix_timestamp - start_time.unix_timestamp) < timeout:
+		await get_tree().process_frame
+	
+	if _service_response.is_empty():
+		push_error("[HomeAssistant] Service call timeout")
+		return {}
+	
+	var response = _service_response.duplicate()
+	_service_response.clear()
+	return response
+
+func subscribe_to_mqtt_topic(topic: String) -> void:
+	if is_connected:
+		call_service("mqtt", "subscribe", {"topic": topic})
+
+func unsubscribe_from_mqtt_topic(topic: String) -> void:
+	if is_connected:
+		call_service("mqtt", "unsubscribe", {"topic": topic})
+
+func publish_mqtt_message(topic: String, message: String) -> void:
+	if is_connected:
+		call_service("mqtt", "publish", {"topic": topic, "message": message})
+
+func subscribe_to_node_red_events() -> void:
+	if is_connected:
+		call_service("node_red", "subscribe_events", {})
+
+func trigger_node_red_flow(flow_id: String, data: Dictionary) -> void:
+	if is_connected:
+		call_service("node_red", "trigger_flow", {"flow_id": flow_id, "data": data})
+
+func send_node_red_game_event(event_type: String, data: Dictionary) -> void:
+	if is_connected:
+		call_service("node_red", "game_event", {"event_type": event_type, "data": data})
+
+func connect_to_wyoming_service() -> void:
+	if is_connected:
+		call_service("wyoming", "connect", {})
+
+func start_wyoming_transcription() -> void:
+	if is_connected:
+		call_service("wyoming", "start_transcription", {})
+
+func wyoming_speak(text: String) -> void:
+	if is_connected:
+		call_service("wyoming", "speak", {"text": text})
+
+func wyoming_voice_command(text: String) -> void:
+	if is_connected:
+		call_service("wyoming", "voice_command", {"text": text})
+
+func get_tts_voices() -> Array[String]:
+	if is_connected:
+		var result = await call_service("tts", "get_voices", {})
+		if result.has("voices"):
+			return result.voices
+	return ["en_US-lessac-medium"]
+
+func get_whisper_models() -> Array[String]:
+	if is_connected:
+		var result = await call_service("whisper", "get_models", {})
+		if result.has("models"):
+			return result.models
+	return ["tiny", "base", "small", "medium"]
+
+func send_whisper_audio_chunk(audio_data: PackedByteArray) -> void:
+	if is_connected:
+		call_service("whisper", "process_audio_chunk", {"audio": audio_data})
 
 func _on_http_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
@@ -58,6 +186,11 @@ func _on_http_request_completed(result: int, response_code: int, headers: Packed
 	var json_string = body.get_string_from_utf8()
 	var json = JSON.new()
 	var parse_result = json.parse(json_string)
+	
+	# Check if this is a service response
+	if not _service_response.is_empty():
+		_service_response = json.data if parse_result == OK else {}
+		return
 	
 	if parse_result != OK:
 		push_error("[HomeAssistant] Failed to parse Home Assistant response")

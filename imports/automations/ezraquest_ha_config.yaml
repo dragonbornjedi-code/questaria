@@ -1,0 +1,311 @@
+# EzraQuest Achievement Station - Home Assistant Configuration
+# Add this to your configuration.yaml or create a package file
+
+# MQTT Sensors
+mqtt:
+  sensor:
+    - name: "EzraQuest Station Status"
+      state_topic: "ezraquest/station/status"
+      value_template: "{{ value_json.status }}"
+      json_attributes_topic: "ezraquest/station/status"
+      json_attributes_template: "{{ value_json | tojson }}"
+      icon: mdi:trophy
+      
+    - name: "EzraQuest Current Quest"
+      state_topic: "ezraquest/station/quest_status"
+      value_template: "{{ value_json.quest_name }}"
+      icon: mdi:sword
+      
+    - name: "EzraQuest Progress"
+      state_topic: "ezraquest/station/quest_status"
+      value_template: "{{ value_json.progress }}"
+      unit_of_measurement: "%"
+      icon: mdi:progress-check
+      
+    - name: "EzraQuest Total Achievements"
+      state_topic: "ezraquest/station/quest_status"
+      value_template: "{{ value_json.total_achievements }}"
+      icon: mdi:medal
+      
+  binary_sensor:
+    - name: "EzraQuest Station Online"
+      state_topic: "ezraquest/station/status"
+      value_template: "{{ 'ON' if value_json.status == 'online' else 'OFF' }}"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: connectivity
+
+# Input helpers for quest management
+input_text:
+  ezraquest_current_quest:
+    name: "Current Quest"
+    initial: "Math Practice"
+    max: 100
+    
+input_number:
+  ezraquest_progress:
+    name: "Quest Progress"
+    initial: 0
+    min: 0
+    max: 100
+    step: 5
+    unit_of_measurement: "%"
+    icon: mdi:progress-check
+    
+  ezraquest_achievements_count:
+    name: "Total Achievements"
+    initial: 0
+    min: 0
+    max: 1000
+    step: 1
+    icon: mdi:medal
+
+# Counter for daily achievements
+counter:
+  ezraquest_daily_achievements:
+    name: "Daily Achievements"
+    initial: 0
+    step: 1
+    icon: mdi:calendar-check
+    restore: false
+
+# Scripts
+script:
+  ezraquest_update_station_display:
+    alias: "Update Achievement Station Display"
+    sequence:
+      - service: mqtt.publish
+        data:
+          topic: "ezraquest/station/quest_status"
+          payload_template: >
+            {
+              "quest_name": "{{ states('input_text.ezraquest_current_quest') }}",
+              "progress": {{ states('input_number.ezraquest_progress') | int }},
+              "total_achievements": {{ states('input_number.ezraquest_achievements_count') | int }}
+            }
+            
+  ezraquest_trigger_celebration:
+    alias: "Trigger Achievement Celebration"
+    sequence:
+      - service: mqtt.publish
+        data:
+          topic: "ezraquest/station/command"
+          payload: '{"command": "celebrate"}'
+      # Trigger Home Assistant celebration too
+      - service: light.turn_on
+        target:
+          entity_id: all
+        data:
+          effect: "colorloop"
+          brightness: 255
+      - delay:
+          seconds: 5
+      - service: light.turn_off
+        target:
+          entity_id: all
+      # Optional: Play audio through media player
+      - service: tts.google_translate_say
+        data:
+          entity_id: media_player.living_room
+          message: "Congratulations Ezra! You earned an achievement!"
+          
+  ezraquest_start_new_quest:
+    alias: "Start New Quest"
+    fields:
+      quest_name:
+        description: "Name of the quest"
+        example: "Reading Challenge"
+    sequence:
+      - service: input_text.set_value
+        target:
+          entity_id: input_text.ezraquest_current_quest
+        data:
+          value: "{{ quest_name }}"
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezraquest_progress
+        data:
+          value: 0
+      - service: script.ezraquest_update_station_display
+      - service: notify.mobile_app
+        data:
+          title: "New Quest Started!"
+          message: "{{ quest_name }} has begun!"
+          
+  ezraquest_update_progress:
+    alias: "Update Quest Progress"
+    fields:
+      progress_increment:
+        description: "Amount to increase progress"
+        example: 10
+    sequence:
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezraquest_progress
+        data:
+          value: >
+            {{ [
+              (states('input_number.ezraquest_progress') | float + progress_increment | float),
+              100
+            ] | min }}
+      - service: script.ezraquest_update_station_display
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('input_number.ezraquest_progress') | float >= 100 }}"
+            sequence:
+              - service: script.ezraquest_quest_completed
+
+  ezraquest_quest_completed:
+    alias: "Quest Completed!"
+    sequence:
+      - service: counter.increment
+        target:
+          entity_id: counter.ezraquest_daily_achievements
+      - service: input_number.increment
+        target:
+          entity_id: input_number.ezraquest_achievements_count
+      - service: script.ezraquest_trigger_celebration
+      - service: notify.mobile_app
+        data:
+          title: "🎉 Quest Complete!"
+          message: "{{ states('input_text.ezraquest_current_quest') }} is finished!"
+          data:
+            ttl: 0
+            priority: high
+
+# Automations
+automation:
+  - id: ezraquest_rfid_checkin
+    alias: "EzraQuest RFID Check-in"
+    trigger:
+      - platform: mqtt
+        topic: "ezraquest/station/checkin"
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "EzraQuest Check-in"
+          message: "Ezra checked in at the Achievement Station!"
+      # Log to history
+      - service: logbook.log
+        data:
+          name: "EzraQuest"
+          message: "RFID check-in detected: {{ trigger.payload_json.uid }}"
+      # Optional: Start daily quest if first check-in
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('input_number.ezraquest_progress') | float == 0 }}"
+            sequence:
+              - service: script.ezraquest_start_new_quest
+                data:
+                  quest_name: "Daily Learning Quest"
+                  
+  - id: ezraquest_achievement_logged
+    alias: "EzraQuest Achievement Logged"
+    trigger:
+      - platform: mqtt
+        topic: "ezraquest/station/achievement"
+    action:
+      - service: script.ezraquest_update_progress
+        data:
+          progress_increment: 20
+      - service: notify.mobile_app
+        data:
+          title: "Achievement Earned!"
+          message: "Ezra logged an achievement manually!"
+          
+  - id: ezraquest_celebration_triggered
+    alias: "EzraQuest Celebration Triggered"
+    trigger:
+      - platform: mqtt
+        topic: "ezraquest/station/command"
+        value_template: "{{ value_json.command }}"
+        payload: "celebration_triggered"
+    action:
+      - service: script.ezraquest_trigger_celebration
+      
+  - id: ezraquest_daily_reset
+    alias: "EzraQuest Daily Reset"
+    trigger:
+      - platform: time
+        at: "00:00:00"
+    action:
+      - service: counter.reset
+        target:
+          entity_id: counter.ezraquest_daily_achievements
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.ezraquest_progress
+        data:
+          value: 0
+      - service: input_text.set_value
+        target:
+          entity_id: input_text.ezraquest_current_quest
+        data:
+          value: "No Active Quest"
+      - service: script.ezraquest_update_station_display
+      
+  - id: ezraquest_station_offline_alert
+    alias: "EzraQuest Station Offline Alert"
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.ezraquest_station_online
+        to: "off"
+        for:
+          minutes: 5
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "Achievement Station Offline"
+          message: "The EzraQuest Achievement Station has been offline for 5 minutes."
+          data:
+            priority: high
+
+# Dashboard Card Configuration (Lovelace UI)
+# Add this to your dashboard YAML or use the UI editor
+
+# type: vertical-stack
+# cards:
+#   - type: entities
+#     title: EzraQuest Achievement Station
+#     entities:
+#       - entity: binary_sensor.ezraquest_station_online
+#         name: Station Status
+#       - entity: input_text.ezraquest_current_quest
+#         name: Current Quest
+#       - entity: input_number.ezraquest_progress
+#         name: Progress
+#       - entity: input_number.ezraquest_achievements_count
+#         name: Total Achievements
+#       - entity: counter.ezraquest_daily_achievements
+#         name: Today's Achievements
+#         
+#   - type: horizontal-stack
+#     cards:
+#       - type: button
+#         name: New Quest
+#         tap_action:
+#           action: call-service
+#           service: script.ezraquest_start_new_quest
+#           service_data:
+#             quest_name: "New Daily Quest"
+#       - type: button
+#         name: +10% Progress
+#         tap_action:
+#           action: call-service
+#           service: script.ezraquest_update_progress
+#           service_data:
+#             progress_increment: 10
+#       - type: button
+#         name: Celebrate!
+#         tap_action:
+#           action: call-service
+#           service: script.ezraquest_trigger_celebration
+#           
+#   - type: history-graph
+#     title: Achievement History
+#     hours_to_show: 168
+#     entities:
+#       - entity: input_number.ezraquest_progress
+#       - entity: counter.ezraquest_daily_achievements

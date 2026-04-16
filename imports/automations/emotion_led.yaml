@@ -1,0 +1,511 @@
+# ============================================================================
+# HOME ASSISTANT EMOTION-BASED LED AUTOMATION
+# Project Phoenix 5.0
+# 
+# Purpose: Automatically adjust LED lighting based on Ezra's emotion state
+# Location: /config/automations/emotion_led.yaml
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 1: DISTRESS STATE - CALMING BLUE
+# ----------------------------------------------------------------------------
+- id: 'emotion_distress_lighting'
+  alias: "Emotion: Distress Detection - Calming Blue"
+  description: "When Ezra is distressed (negative + high arousal), activate calming blue lighting"
+  
+  trigger:
+    - platform: state
+      entity_id: sensor.ezra_emotion_valence
+    - platform: state
+      entity_id: sensor.ezra_emotion_arousal
+  
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_valence
+      below: -0.5
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_arousal
+      above: 0.7
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_led_strip
+      data:
+        rgb_color: [0, 100, 255]  # Calming blue
+        brightness: 80
+        effect: "pulse"
+        transition: 2
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "I can see you're having big feelings right now. Let's take some deep breaths together."
+    
+    - service: notify.parent_phone
+      data:
+        title: "Ezra Needs Support"
+        message: "Distress detected - calming protocol activated"
+        data:
+          priority: high
+          tag: "emotion_alert"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 2: LOW CONFIDENCE WITH PERSISTENCE - ENCOURAGEMENT
+# ----------------------------------------------------------------------------
+- id: 'emotion_struggling_support'
+  alias: "Emotion: Struggling But Trying - Encouragement"
+  description: "Child doubting themselves but persisting - provide encouragement"
+  
+  trigger:
+    - platform: state
+      entity_id: sensor.ezra_emotion_confidence
+    - platform: state
+      entity_id: sensor.ezra_emotion_persistence
+  
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_confidence
+      below: 0.3
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_persistence
+      above: 0.5
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.play_area_led_strip
+      data:
+        rgb_color: [255, 180, 0]  # Warm amber
+        brightness: 90
+        transition: 1
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "You're doing great! I believe in you. You can do this!"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 3: LOW ENERGY - GENTLE ENGAGEMENT
+# ----------------------------------------------------------------------------
+- id: 'emotion_low_energy_alone'
+  alias: "Emotion: Low Energy When Alone"
+  description: "Child has low energy - offer gentle engagement"
+  
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.ezra_emotion_arousal
+      below: 0.2
+      for:
+        minutes: 5
+  
+  condition:
+    - condition: state
+      entity_id: sensor.ezra_emotion_context
+      state: "home_alone"
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_led_strip
+      data:
+        rgb_color: [255, 150, 50]  # Warm amber/orange
+        brightness: 70
+        effect: "fade"
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "You seem a bit low on energy. Would you like to play a game or hear a story?"
+    
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.echo_bedroom
+      data:
+        media_content_id: "spotify:playlist:gentle_energy_music"
+        media_content_type: "playlist"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 4: PEAK PERFORMANCE - CELEBRATION
+# ----------------------------------------------------------------------------
+- id: 'emotion_peak_performance'
+  alias: "Emotion: Peak Performance State"
+  description: "Child happy and energized - celebrate and reinforce"
+  
+  trigger:
+    - platform: state
+      entity_id: sensor.ezra_emotion_valence
+    - platform: state
+      entity_id: sensor.ezra_emotion_arousal
+  
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_valence
+      above: 0.7
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_arousal
+      above: 0.6
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id:
+          - light.bedroom_led_strip
+          - light.play_area_led_strip
+      data:
+        effect: "rainbow"
+        brightness: 100
+        transition: 0.5
+    
+    - delay:
+        seconds: 10
+    
+    - service: light.turn_on
+      target:
+        entity_id:
+          - light.bedroom_led_strip
+          - light.play_area_led_strip
+      data:
+        rgb_color: [200, 255, 200]
+        brightness: 80
+        transition: 2
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "You're on fire today! Let's keep this amazing energy going!"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 5: FRUSTRATION WARNING - EARLY INTERVENTION
+# ----------------------------------------------------------------------------
+- id: 'emotion_frustration_warning'
+  alias: "Emotion: Frustration Building"
+  description: "Early warning system for frustration before meltdown"
+  
+  trigger:
+    - platform: template
+      value_template: >
+        {{ states('sensor.ezra_emotion_valence')|float < -0.3 
+           and states('sensor.ezra_emotion_arousal')|float > 0.5 
+           and states('sensor.ezra_emotion_confidence')|float < 0.4 }}
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_led_strip
+      data:
+        rgb_color: [100, 200, 255]  # Light blue
+        brightness: 75
+        effect: "breathe"
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "I notice this is getting tricky. Let's take a quick break or try a different way."
+    
+    - service: script.offer_break_options
+      data: {}
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 6: BEDTIME WIND-DOWN
+# ----------------------------------------------------------------------------
+- id: 'emotion_bedtime_winddown'
+  alias: "Emotion: Pre-Bedtime High Energy"
+  description: "Child too excited before bed - initiate wind-down"
+  
+  trigger:
+    - platform: time
+      at: "19:00:00"
+    - platform: numeric_state
+      entity_id: sensor.ezra_emotion_arousal
+      above: 0.6
+  
+  condition:
+    - condition: time
+      after: "19:00:00"
+      before: "21:00:00"
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_arousal
+      above: 0.6
+  
+  action:
+    - service: scene.turn_on
+      target:
+        entity_id: scene.bedtime_wind_down
+    
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_led_strip
+      data:
+        rgb_color: [255, 80, 0]  # Deep amber
+        brightness: 30
+        transition: 30  # Gradual 30-second transition
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "It's almost bedtime. Let's start calming down with a story."
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 7: ACHIEVEMENT CELEBRATION
+# ----------------------------------------------------------------------------
+- id: 'emotion_achievement_pride'
+  alias: "Emotion: Achievement Pride Detected"
+  description: "Celebrate when child feels proud after accomplishment"
+  
+  trigger:
+    - platform: state
+      entity_id: sensor.ezra_emotion_confidence
+    - platform: state
+      entity_id: sensor.ezra_quest_completed
+      to: 'on'
+  
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_valence
+      above: 0.6
+    - condition: numeric_state
+      entity_id: sensor.ezra_emotion_confidence
+      above: 0.7
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id:
+          - light.bedroom_led_strip
+          - light.play_area_led_strip
+      data:
+        rgb_color: [255, 215, 0]  # Gold
+        effect: "sparkle"
+        brightness: 100
+    
+    - delay:
+        seconds: 15
+    
+    - service: light.turn_on
+      target:
+        entity_id:
+          - light.bedroom_led_strip
+          - light.play_area_led_strip
+      data:
+        rgb_color: [200, 255, 200]
+        brightness: 80
+        transition: 3
+    
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.echo_playroom
+      data:
+        media_content_id: "media-source://media_source/local/sounds/victory_fanfare.mp3"
+        media_content_type: "music"
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "I'm so proud of you! Look at what you accomplished!"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 8: OVERSTIMULATION EMERGENCY
+# ----------------------------------------------------------------------------
+- id: 'emotion_overstimulation_emergency'
+  alias: "Emotion: Overstimulation Crisis"
+  description: "Child overstimulated - reduce all sensory input immediately"
+  
+  trigger:
+    - platform: template
+      value_template: >
+        {{ states('sensor.ezra_emotion_arousal')|float > 0.8 
+           and states('sensor.ezra_emotion_valence')|float < 0 }}
+  
+  action:
+    - service: light.turn_on
+      target:
+        area_id: all
+      data:
+        rgb_color: [50, 50, 100]  # Very dim blue
+        brightness: 20
+        transition: 0.5
+    
+    - service: media_player.media_stop
+      target:
+        area_id: all
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "Let's find a quiet space and calm down together."
+    
+    - service: notify.parent_phone
+      data:
+        title: "⚠️ URGENT: Overstimulation"
+        message: "Ezra experiencing sensory overload - immediate support needed"
+        data:
+          priority: high
+          ttl: 0
+          tag: "overstimulation_alert"
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 9: CALM EXPLORATION MODE
+# ----------------------------------------------------------------------------
+- id: 'emotion_calm_exploration'
+  alias: "Emotion: Calm Focused Exploration"
+  description: "Child in optimal focused state - maintain without interruption"
+  
+  trigger:
+    - platform: template
+      value_template: >
+        {{ states('sensor.ezra_emotion_valence')|float > -0.2 
+           and states('sensor.ezra_emotion_valence')|float < 0.2 
+           and states('sensor.ezra_emotion_arousal')|float > 0.3 
+           and states('sensor.ezra_emotion_arousal')|float < 0.6 }}
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.play_area_led_strip
+      data:
+        rgb_color: [200, 255, 200]  # Soft green
+        brightness: 80
+        transition: 5  # Very gradual
+    
+    # Log the state but don't interrupt
+    - service: logbook.log
+      data:
+        name: "Emotion Engine"
+        message: "Ezra in optimal focused exploration state"
+        domain: "sensor"
+        entity_id: sensor.ezra_emotion_state
+
+# ----------------------------------------------------------------------------
+# AUTOMATION 10: NIGHTTIME COMFORT
+# ----------------------------------------------------------------------------
+- id: 'emotion_nighttime_comfort'
+  alias: "Emotion: Nighttime Fear/Anxiety"
+  description: "Provide comfort and security during nighttime fear"
+  
+  trigger:
+    - platform: template
+      value_template: >
+        {{ states('sensor.ezra_emotion_valence')|float < -0.3 
+           and states('sensor.ezra_emotion_arousal')|float > 0.5 }}
+  
+  condition:
+    - condition: time
+      after: "20:00:00"
+      before: "06:00:00"
+    - condition: state
+      entity_id: sensor.ezra_emotion_context
+      state: "home_alone"
+  
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_led_strip
+      data:
+        rgb_color: [255, 180, 100]  # Warm golden nightlight
+        brightness: 30
+        transition: 1
+    
+    - service: tts.speak
+      target:
+        entity_id: tts.piper
+      data:
+        message: "You're safe. I'm here with you. Everything is okay. Would you like me to tell you a calming story?"
+    
+    - service: notify.parent_phone
+      data:
+        title: "Nighttime Comfort Needed"
+        message: "Ezra experiencing nighttime anxiety"
+        data:
+          priority: high
+          tag: "nighttime_alert"
+
+# ============================================================================
+# HELPER SCRIPTS
+# ============================================================================
+
+script:
+  # Script: Offer Break Options
+  offer_break_options:
+    sequence:
+      - service: notify.parent_phone
+        data:
+          title: "Break Suggestion"
+          message: "Ezra showing frustration - offering break options"
+          data:
+            actions:
+              - action: "BREATHING_BREAK"
+                title: "Breathing Exercise"
+              - action: "SWITCH_QUEST"
+                title: "Different Quest"
+              - action: "GET_HELP"
+                title: "Parent Help"
+  
+  # Script: Calming Environment
+  calming_environment:
+    sequence:
+      - service: light.turn_on
+        target:
+          area_id: all
+        data:
+          rgb_color: [100, 150, 200]
+          brightness: 50
+          transition: 10
+      
+      - service: media_player.volume_set
+        target:
+          area_id: all
+        data:
+          volume_level: 0.3
+      
+      - service: media_player.play_media
+        target:
+          entity_id: media_player.echo_bedroom
+        data:
+          media_content_id: "spotify:playlist:white_noise_calm"
+          media_content_type: "playlist"
+
+# ============================================================================
+# SENSOR TEMPLATES
+# ============================================================================
+# Add these to your configuration.yaml or sensors.yaml
+
+# template:
+#   - sensor:
+#       - name: "Ezra Emotion State"
+#         unique_id: ezra_emotion_state
+#         state: >
+#           {% set valence = states('sensor.ezra_emotion_valence')|float %}
+#           {% set arousal = states('sensor.ezra_emotion_arousal')|float %}
+#           {% if valence < -0.5 and arousal > 0.7 %}
+#             distressed
+#           {% elif valence > 0.7 and arousal > 0.6 %}
+#             peak_performance
+#           {% elif arousal < 0.2 %}
+#             low_energy
+#           {% elif valence < -0.3 and arousal > 0.5 %}
+#             frustrated
+#           {% else %}
+#             calm
+#           {% endif %}
+#         icon: >
+#           {% set valence = states('sensor.ezra_emotion_valence')|float %}
+#           {% if valence > 0.5 %}
+#             mdi:emoticon-happy
+#           {% elif valence < -0.5 %}
+#             mdi:emoticon-sad
+#           {% else %}
+#             mdi:emoticon-neutral
+#           {% endif %}
+
+# ============================================================================
+# END OF EMOTION LED AUTOMATIONS
+# ============================================================================

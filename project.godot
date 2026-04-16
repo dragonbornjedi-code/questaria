@@ -30,10 +30,6 @@ NpcAiClient="*res://scripts/npcs/npc_ai_client.gd"
 SmartHome="*res://scripts/autoloads/smart_home_autoload.gd"
 SmartHomeManager="*res://scripts/smart_home/smart_home_manager.gd"
 HomeAssistant="*res://scripts/smart_home/home_assistant_bridge.gd"
-NodeRED="*res://addons/node_red/node_red_bridge.gd"
-Piper="*res://addons/piper/piper_tts.gd"
-Whisper="*res://addons/faster_whisper/faster_whisper_stt.gd"
-Wyoming="*res://addons/wyoming/wyoming_protocol.gd"
 PS5Bridge="*res://addons/ps5_bridge/ps5_bridge.gd"
 
 [dialogue_quest]
@@ -43,7 +39,7 @@ say_by_name=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/HTTPManager/plugin.cfg", "res://addons/copilot-advanced/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/dialogue_quest/plugin.cfg", "res://addons/gdscript_formatter/plugin.cfg", "res://addons/gloot/plugin.cfg", "res://addons/godot_llm_framework/plugin.cfg", "res://addons/godot_mcp/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/panku_console/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/piper/plugin.cfg", "res://addons/faster_whisper/plugin.cfg", "res://addons/wyoming/plugin.cfg", "res://addons/ps5_bridge/plugin.cfg", "res://addons/node_red/plugin.cfg")
+enabled=PackedStringArray("res://addons/HTTPManager/plugin.cfg", "res://addons/copilot-advanced/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/dialogue_quest/plugin.cfg", "res://addons/gdscript_formatter/plugin.cfg", "res://addons/gloot/plugin.cfg", "res://addons/godot_llm_framework/plugin.cfg", "res://addons/godot_mcp/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/panku_console/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/ps5_bridge/plugin.cfg")
 
 [input]
 

@@ -1,0 +1,804 @@
+# EMOTION ENGINE BEHAVIORAL RULES
+# Version: 5.0 - Project Phoenix
+# Purpose: 20 rules that map emotion vectors to system responses
+# Last Updated: October 24, 2025
+
+# ============================================================================
+# EMOTION VECTOR SCHEMA
+# ============================================================================
+# Each emotion is represented as a 5-dimensional vector:
+#   valence: Float (-1.0 to +1.0)      # Negative/Positive
+#   arousal: Float (0.0 to 1.0)        # Low energy/High energy  
+#   confidence: Float (0.0 to 1.0)     # Self-doubt/Self-assured
+#   persistence: Float (0.0 to 1.0)    # Giving up/Determined
+#   context: Enum                       # Where/what situation
+#
+# Valid contexts: home_alone, home_with_parent, school, social_event, therapy, transition
+# ============================================================================
+
+# ============================================================================
+# RULE #1: DISTRESS STATE
+# ============================================================================
+Rule_01:
+  name: "Distress Detection"
+  condition: "valence < -0.5 AND arousal > 0.7"
+  description: "Child is upset and agitated (crying, tantrum, high distress)"
+  priority: CRITICAL
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [0, 100, 255]  # Calming blue
+      pattern: "slow_pulse"
+      brightness: 80
+      duration: 300  # 5 minutes
+    
+    voice:
+      tts_engine: "piper"
+      message: "I can see you're having big feelings right now. Let's take some deep breaths together."
+      tone: "calm_reassuring"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "emotional_state"
+      state: "distressed"
+      intervention: "calming_protocol_activated"
+      timestamp: "auto"
+    
+    dashboard:
+      action: "show_calming_tools"
+      tools: ["breathing_exercise", "safe_space_visualization", "parent_alert"]
+      alert_parent: true
+    
+    home_assistant:
+      service: "script.calming_environment"
+      data:
+        dim_lights: true
+        stop_music: true
+        activate_white_noise: false
+  
+  explainability: "Ezra appears distressed with negative emotions and high energy. Initiating calming response with blue lighting and breathing guidance."
+
+# ============================================================================
+# RULE #2: LOW CONFIDENCE WITH PERSISTENCE
+# ============================================================================
+Rule_02:
+  name: "Struggling But Trying"
+  condition: "confidence < 0.3 AND persistence > 0.5"
+  description: "Child doubts themselves but keeps trying (needs encouragement)"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: [255, 180, 0]  # Warm amber
+      pattern: "steady"
+      brightness: 90
+    
+    voice:
+      message: "You're doing great! I believe in you. You can do this!"
+      tone: "encouraging"
+      volume: 0.7
+    
+    quest_log:
+      event_type: "confidence_support"
+      intervention: "encouragement_given"
+      note: "Child showing low confidence but high persistence"
+    
+    dashboard:
+      action: "mentor_mode_activate"
+      show: "encouragement_prompts"
+      highlight: "progress_so_far"
+    
+    oled_display:
+      screen: "main"
+      content: "progress_bar"
+      message: "You're getting better every time!"
+  
+  explainability: "Ezra is struggling with confidence but showing determination. Providing encouragement while acknowledging effort."
+
+# ============================================================================
+# RULE #3: LOW ENERGY AT HOME
+# ============================================================================
+Rule_03:
+  name: "Low Energy Alone"
+  condition: "arousal < 0.2 AND context = home_alone"
+  description: "Child has low energy when alone (might be bored or tired)"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 150, 50]  # Warm amber/orange
+      pattern: "gentle_fade"
+      brightness: 70
+    
+    voice:
+      message: "You seem a bit low on energy. Would you like to play a game or hear a story?"
+      tone: "gentle_upbeat"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "energy_state"
+      state: "low_energy"
+      context: "home_alone"
+    
+    dashboard:
+      action: "suggest_activities"
+      activities: ["story_time", "puzzle_game", "quiet_quest", "rest_time"]
+    
+    home_assistant:
+      service: "media_player.play_media"
+      target: "echo_bedroom"
+      data:
+        media_type: "playlist"
+        media_id: "gentle_energy_music"
+  
+  explainability: "Ezra shows low energy while alone. Offering gentle engagement options and warm ambient lighting."
+
+# ============================================================================
+# RULE #4: PEAK PERFORMANCE
+# ============================================================================
+Rule_04:
+  name: "Peak Performance State"
+  condition: "valence > 0.7 AND arousal > 0.6"
+  description: "Child is happy and energized (optimal learning state)"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: "rainbow"
+      pattern: "celebration"
+      brightness: 100
+      duration: 10
+    
+    voice:
+      message: "You're on fire today! Let's keep this amazing energy going!"
+      tone: "celebratory"
+      volume: 0.8
+    
+    quest_log:
+      event_type: "performance_state"
+      state: "peak_performance"
+      note: "Optimal learning conditions detected"
+    
+    dashboard:
+      action: "highlight_streak"
+      show: "achievement_badges"
+    
+    chaos_orb:
+      action: "boost_modifier"
+      multiplier: 1.15  # Give slight XP boost during peak state
+  
+  explainability: "Ezra is in optimal state - happy and energized. Capitalizing on peak learning conditions with positive reinforcement."
+
+# ============================================================================
+# RULE #5: FRUSTRATION BUILDING
+# ============================================================================
+Rule_05:
+  name: "Frustration Warning"
+  condition: "valence < -0.3 AND arousal > 0.5 AND confidence < 0.4"
+  description: "Child getting frustrated (early warning before meltdown)"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [100, 200, 255]  # Light blue
+      pattern: "slow_breathe"
+      brightness: 75
+    
+    voice:
+      message: "I notice this is getting tricky. Let's take a quick break or try a different way."
+      tone: "understanding"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "frustration_detected"
+      intervention: "break_suggested"
+      escalation_risk: "moderate"
+    
+    dashboard:
+      action: "suggest_break"
+      options: ["breathing_break", "switch_quest", "get_help"]
+      alert_parent: false  # Not critical yet
+    
+    home_assistant:
+      service: "script.frustration_support"
+      data:
+        offer_break: true
+        switch_activity: true
+  
+  explainability: "Frustration building before it becomes distress. Offering break options and difficulty adjustment."
+
+# ============================================================================
+# RULE #6: SOCIAL ANXIETY
+# ============================================================================
+Rule_06:
+  name: "Social Anxiety Detection"
+  condition: "valence < -0.2 AND arousal > 0.4 AND context = social_event"
+  description: "Child uncomfortable in social situation"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "wearable_indicator"  # If available
+      color: [150, 100, 200]  # Purple
+      pattern: "subtle_pulse"
+      brightness: 50
+    
+    voice:
+      message: "It's okay to feel nervous. You're doing great. Remember, you're safe."
+      tone: "reassuring_private"
+      volume: 0.5  # Quieter for discretion
+    
+    quest_log:
+      event_type: "social_anxiety"
+      context: "social_event"
+      intervention: "quiet_reassurance"
+    
+    dashboard:
+      action: "parent_notification"
+      message: "Ezra showing social discomfort"
+      suggestions: ["check_in", "offer_exit", "provide_comfort"]
+    
+    notifications:
+      type: "parent_phone"
+      priority: "medium"
+      message: "Ezra may need social support"
+  
+  explainability: "Social anxiety detected. Providing discreet reassurance and alerting parent for potential intervention."
+
+# ============================================================================
+# RULE #7: TIRED AND CRANKY
+# ============================================================================
+Rule_07:
+  name: "Fatigue State"
+  condition: "valence < 0 AND arousal < 0.3 AND confidence < 0.3"
+  description: "Child is tired and cranky (needs rest)"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 100, 50]  # Warm dim orange
+      pattern: "sunset_fade"
+      brightness: 40
+    
+    voice:
+      message: "You seem tired. Would you like to rest for a bit?"
+      tone: "gentle_calm"
+      volume: 0.5
+    
+    quest_log:
+      event_type: "fatigue_detected"
+      recommendation: "rest_period"
+    
+    dashboard:
+      action: "suggest_rest"
+      options: ["quiet_time", "story_rest", "nap_time"]
+    
+    home_assistant:
+      service: "scene.turn_on"
+      target: "scene.rest_time"
+      data:
+        transition: 30  # Gradual 30-second transition
+  
+  explainability: "Fatigue indicators present. Suggesting rest with calming environment setup."
+
+# ============================================================================
+# RULE #8: EXCITED BEFORE BED
+# ============================================================================
+Rule_08:
+  name: "Pre-Bedtime Excitement"
+  condition: "arousal > 0.6 AND context = transition AND time > 19:00"
+  description: "Child too excited before bedtime (needs wind-down)"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 80, 0]  # Deep amber
+      pattern: "slow_dim"
+      brightness: 30
+    
+    voice:
+      message: "It's almost bedtime. Let's start calming down with a story."
+      tone: "soothing"
+      volume: 0.4
+    
+    quest_log:
+      event_type: "bedtime_transition"
+      state: "high_arousal"
+      intervention: "wind_down_protocol"
+    
+    dashboard:
+      action: "bedtime_routine"
+      steps: ["dim_lights", "calm_activity", "story_time"]
+    
+    home_assistant:
+      service: "script.bedtime_wind_down"
+      data:
+        duration: 30
+        activate_routine: true
+  
+  explainability: "High energy detected near bedtime. Initiating gradual wind-down routine."
+
+# ============================================================================
+# RULE #9: PROUD OF ACHIEVEMENT
+# ============================================================================
+Rule_09:
+  name: "Achievement Pride"
+  condition: "valence > 0.6 AND confidence > 0.7"
+  description: "Child feeling proud after accomplishment"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "all_strips"
+      color: [255, 215, 0]  # Gold
+      pattern: "sparkle"
+      brightness: 100
+      duration: 15
+    
+    voice:
+      message: "I'm so proud of you! Look at what you accomplished!"
+      tone: "celebratory_warm"
+      volume: 0.8
+    
+    quest_log:
+      event_type: "achievement_pride"
+      action: "celebrate_success"
+    
+    dashboard:
+      action: "show_achievement"
+      display: "trophy_animation"
+      save_screenshot: true
+    
+    home_assistant:
+      service: "media_player.play_media"
+      target: "echo_playroom"
+      data:
+        media_type: "sound"
+        media_id: "victory_fanfare"
+  
+  explainability: "Ezra showing pride in accomplishment. Reinforcing positive self-image with celebration."
+
+# ============================================================================
+# RULE #10: NEUTRAL EXPLORATION
+# ============================================================================
+Rule_10:
+  name: "Calm Exploration Mode"
+  condition: "valence > -0.2 AND valence < 0.2 AND arousal > 0.3 AND arousal < 0.6"
+  description: "Child in neutral, focused exploration state (optimal)"
+  priority: LOW
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: [200, 255, 200]  # Soft green
+      pattern: "steady"
+      brightness: 80
+    
+    voice:
+      action: "none"  # Don't interrupt exploration
+    
+    quest_log:
+      event_type: "exploration_state"
+      state: "focused_neutral"
+      note: "Optimal independent learning"
+    
+    dashboard:
+      action: "log_only"
+      status: "green"
+    
+    chaos_orb:
+      action: "maintain_modifier"  # No change needed
+  
+  explainability: "Ezra in ideal focused state. Maintaining supportive environment without interruption."
+
+# ============================================================================
+# RULE #11: MORNING GROGGINESS
+# ============================================================================
+Rule_11:
+  name: "Morning Wake-Up"
+  condition: "arousal < 0.3 AND time >= 06:00 AND time <= 08:00"
+  description: "Child waking up slowly (needs gentle activation)"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 200, 100]  # Sunrise yellow
+      pattern: "sunrise_simulation"
+      brightness: 0_to_100  # Gradual increase
+      duration: 900  # 15 minutes
+    
+    voice:
+      message: "Good morning, Ezra! Time to start our day gently."
+      tone: "cheerful_soft"
+      volume: 0.5
+      delay: 300  # Wait 5 minutes after wake
+    
+    quest_log:
+      event_type: "morning_wake"
+      routine: "gentle_activation"
+    
+    dashboard:
+      action: "morning_routine_start"
+      checklist: "morning_tasks"
+    
+    home_assistant:
+      service: "script.morning_routine"
+      data:
+        gentle_wake: true
+        breakfast_reminder: true
+  
+  explainability: "Morning grogginess detected. Implementing gentle wake-up routine with sunrise simulation."
+
+# ============================================================================
+# RULE #12: OVERSTIMULATED
+# ============================================================================
+Rule_12:
+  name: "Overstimulation Warning"
+  condition: "arousal > 0.8 AND valence < 0"
+  description: "Child overstimulated and dysregulated (needs calm)"
+  priority: CRITICAL
+  
+  outputs:
+    led:
+      location: "all_strips"
+      action: "dim_all"
+      color: [50, 50, 100]  # Very dim blue
+      pattern: "steady"
+      brightness: 20
+    
+    voice:
+      message: "Let's find a quiet space and calm down together."
+      tone: "very_calm"
+      volume: 0.4
+    
+    quest_log:
+      event_type: "overstimulation"
+      severity: "high"
+      intervention: "sensory_reduction"
+    
+    dashboard:
+      action: "emergency_calm"
+      alert_parent: true
+      suggestions: ["quiet_space", "sensory_tools", "deep_pressure"]
+    
+    home_assistant:
+      service: "script.emergency_calm_down"
+      data:
+        lights_off: true
+        sounds_off: true
+        create_quiet_space: true
+  
+  explainability: "Overstimulation crisis detected. Reducing all sensory input immediately and alerting parent."
+
+# ============================================================================
+# RULE #13: BOREDOM STATE
+# ============================================================================
+Rule_13:
+  name: "Boredom Detection"
+  condition: "arousal < 0.3 AND persistence < 0.3 AND valence < 0.2"
+  description: "Child is bored and unmotivated"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: [255, 100, 255]  # Purple
+      pattern: "sparkle_random"
+      brightness: 85
+    
+    voice:
+      message: "Want to try something new and exciting? I have some fun quests for you!"
+      tone: "enthusiastic_inviting"
+      volume: 0.7
+    
+    quest_log:
+      event_type: "boredom_detected"
+      intervention: "novel_activity_offered"
+    
+    dashboard:
+      action: "suggest_novel_quests"
+      filter: "high_engagement"
+      randomize: true
+    
+    chaos_orb:
+      action: "introduce_surprise"
+      message: "Special mystery quest unlocked!"
+  
+  explainability: "Boredom and low motivation detected. Offering novel, high-engagement activities."
+
+# ============================================================================
+# RULE #14: TRANSITION ANXIETY
+# ============================================================================
+Rule_14:
+  name: "Transition Stress"
+  condition: "valence < -0.3 AND context = transition"
+  description: "Child stressed during routine transitions"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [100, 255, 200]  # Turquoise
+      pattern: "slow_wave"
+      brightness: 70
+    
+    voice:
+      message: "Change can be hard. Let's take it one step at a time. You've got this."
+      tone: "steady_reassuring"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "transition_anxiety"
+      intervention: "structured_support"
+    
+    dashboard:
+      action: "show_visual_schedule"
+      highlight: "next_step"
+      countdown: true
+    
+    home_assistant:
+      service: "script.transition_support"
+      data:
+        visual_timer: true
+        countdown: 300  # 5 minute warning
+  
+  explainability: "Transition anxiety present. Providing structure, predictability, and step-by-step guidance."
+
+# ============================================================================
+# RULE #15: THERAPY SESSION PREP
+# ============================================================================
+Rule_15:
+  name: "Therapy Preparation"
+  condition: "context = therapy"
+  description: "Pre-therapy session support and data logging"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [200, 200, 255]  # Light lavender
+      pattern: "gentle_pulse"
+      brightness: 60
+    
+    voice:
+      message: "Time to get ready to see your helper friend."
+      tone: "positive_neutral"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "therapy_session"
+      action: "export_recent_data"
+      days: 7  # Export last week
+      format: "therapist_summary"
+    
+    dashboard:
+      action: "generate_therapy_report"
+      include: ["mood_trends", "trigger_events", "successes", "challenges"]
+    
+    notifications:
+      type: "therapist_portal"
+      data: "weekly_summary"
+  
+  explainability: "Therapy session approaching. Preparing emotional data summary for therapeutic support."
+
+# ============================================================================
+# RULE #16: HYPERFOCUS POSITIVE
+# ============================================================================
+Rule_16:
+  name: "Positive Hyperfocus"
+  condition: "arousal > 0.6 AND valence > 0.3 AND persistence > 0.8"
+  description: "Child deeply engaged in positive activity (flow state)"
+  priority: LOW
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: [100, 255, 100]  # Soft green
+      pattern: "steady"
+      brightness: 75
+    
+    voice:
+      action: "none"  # Don't interrupt flow state!
+    
+    quest_log:
+      event_type: "flow_state"
+      note: "Deep engagement detected - optimal learning"
+    
+    dashboard:
+      action: "silent_log"
+      save_snapshot: true
+    
+    chaos_orb:
+      action: "flow_bonus"
+      multiplier: 1.2  # Reward flow state
+  
+  explainability: "Ezra in flow state - deeply engaged. Maintaining optimal environment without interruption."
+
+# ============================================================================
+# RULE #17: REJECTION SENSITIVE
+# ============================================================================
+Rule_17:
+  name: "Perceived Rejection Response"
+  condition: "valence < -0.5 AND confidence < 0.2 AND context IN [social_event, school]"
+  description: "Child experiencing rejection sensitivity (RSD pattern)"
+  priority: CRITICAL
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 150, 200]  # Soft pink
+      pattern: "heartbeat"
+      brightness: 70
+    
+    voice:
+      message: "I know that felt really hard. You are valued and loved. This feeling will pass."
+      tone: "deeply_compassionate"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "rejection_sensitivity"
+      severity: "high"
+      intervention: "affirmation_protocol"
+      flag_for_review: true
+    
+    dashboard:
+      action: "immediate_parent_alert"
+      message: "Ezra experiencing RSD episode - needs support"
+      priority: "urgent"
+    
+    home_assistant:
+      service: "notify.parent_phone"
+      data:
+        message: "Ezra needs emotional support - possible RSD trigger"
+        priority: "high"
+  
+  explainability: "Rejection sensitivity detected. Providing immediate emotional support and alerting parent urgently."
+
+# ============================================================================
+# RULE #18: POST-MELTDOWN RECOVERY
+# ============================================================================
+Rule_18:
+  name: "Recovery Support"
+  condition: "valence > -0.2 AND arousal < 0.4 AND previous_state = distressed"
+  description: "Child recovering from emotional episode"
+  priority: HIGH
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [200, 255, 150]  # Soft lime
+      pattern: "slow_breathe"
+      brightness: 60
+    
+    voice:
+      message: "You did a great job calming down. I'm proud of you for getting through that."
+      tone: "warm_affirming"
+      volume: 0.6
+    
+    quest_log:
+      event_type: "recovery_phase"
+      previous: "distressed"
+      current: "recovering"
+      duration: "calculate_from_distress"
+    
+    dashboard:
+      action: "show_recovery_support"
+      options: ["quiet_activity", "comfort_quest", "talk_about_it"]
+    
+    home_assistant:
+      service: "script.recovery_support"
+      data:
+        gentle_reengagement: true
+  
+  explainability: "Recovery from distress detected. Providing gentle affirmation and reengagement options."
+
+# ============================================================================
+# RULE #19: CONFIDENCE BUILDING MOMENTUM
+# ============================================================================
+Rule_19:
+  name: "Confidence Growth"
+  condition: "confidence > previous_confidence + 0.2 AND persistence > 0.6"
+  description: "Child showing confidence growth (celebrate progress)"
+  priority: MEDIUM
+  
+  outputs:
+    led:
+      location: "play_area_strip"
+      color: [255, 255, 100]  # Bright yellow
+      pattern: "growing_wave"
+      brightness: 90
+    
+    voice:
+      message: "Wow! I can see you believing in yourself more and more. That's amazing growth!"
+      tone: "proud_excited"
+      volume: 0.8
+    
+    quest_log:
+      event_type: "confidence_milestone"
+      growth: "calculate_delta"
+      celebrate: true
+    
+    dashboard:
+      action: "show_growth_chart"
+      metric: "confidence"
+      timeframe: "week"
+    
+    chaos_orb:
+      action: "confidence_bonus"
+      message: "Your growing confidence has strengthened the Chaos Orb!"
+  
+  explainability: "Significant confidence increase detected. Celebrating psychological growth and momentum."
+
+# ============================================================================
+# RULE #20: NIGHTTIME FEAR
+# ============================================================================
+Rule_20:
+  name: "Nighttime Comfort"
+  condition: "valence < -0.3 AND arousal > 0.5 AND time >= 20:00 AND context = home_alone"
+  description: "Child experiencing nighttime fear or anxiety"
+  priority: CRITICAL
+  
+  outputs:
+    led:
+      location: "bedroom_strip"
+      color: [255, 180, 100]  # Warm golden
+      pattern: "nightlight"
+      brightness: 30
+      stay_on: true  # Don't turn off
+    
+    voice:
+      message: "You're safe. I'm here with you. Everything is okay. Would you like me to tell you a calming story?"
+      tone: "protective_soothing"
+      volume: 0.5
+    
+    quest_log:
+      event_type: "nighttime_fear"
+      intervention: "comfort_protocol"
+      alert_parent: true
+    
+    dashboard:
+      action: "parent_notification"
+      message: "Ezra needs nighttime comfort"
+      priority: "high"
+    
+    home_assistant:
+      service: "script.nighttime_comfort"
+      data:
+        nightlight_on: true
+        play_story: true
+        monitor_until_calm: true
+    
+    notifications:
+      type: "parent_phone"
+      message: "Ezra having nighttime anxiety - comfort protocol activated"
+      priority: "urgent"
+  
+  explainability: "Nighttime fear detected. Providing immediate comfort, security lighting, and alerting parent."
+
+# ============================================================================
+# END OF EMOTION ENGINE RULES
+# ============================================================================
+# 
+# IMPLEMENTATION NOTES:
+# - Rules are checked in priority order (CRITICAL > HIGH > MEDIUM > LOW)
+# - Only first matching rule per evaluation cycle executes
+# - Evaluation cycle runs every 30 seconds
+# - All outputs are logged to Baserow for analysis
+# - Parent alerts use Home Assistant notify service
+# - LED patterns defined in separate led_patterns.yaml
+# - Voice messages use Piper TTS engine with emotional prosody
+#
+# DEBUGGING:
+# - Set debug: true in emotion_engine_config.yaml for verbose logging
+# - Check logs at /var/log/emotion_engine.log
+# - Test individual rules with: python test_emotion_rule.py --rule Rule_01
+#
+# ============================================================================

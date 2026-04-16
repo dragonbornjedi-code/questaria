@@ -1,0 +1,507 @@
+# PHOENIX FORGE 5.0 - EMOTION ENGINE RULES
+# 20 Behavioral Rules for Ezra's Emotion-Responsive Environment
+# Deploy to: Home Assistant > /config/packages/emotion_engine.yaml
+
+# VECTOR SCHEMA (for reference):
+# valence: -1.0 (negative) to +1.0 (positive)
+# arousal: 0.0 (low energy) to 1.0 (high energy)
+# confidence: 0.0 (self-doubt) to 1.0 (self-assured)
+# persistence: 0.0 (giving up) to 1.0 (determined)
+# context: enum (home_alone, home_with_parent, school, social_event, therapy, transition)
+
+automation:
+  # RULE 1: Distressed State (High arousal + negative valence)
+  - id: emotion_rule_01_distressed
+    alias: "Emotion Rule 01: Distressed - Calming Response"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_valence')|float < -0.5 and
+             states('sensor.ezra_emotion_arousal')|float > 0.7 }}
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_strip
+        data:
+          rgb_color: [0, 100, 255]  # Calming blue
+          brightness: 80
+          effect: "pulse"
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "I'm here with you. Let's take some deep breaths together."
+      - service: logbook.log
+        data:
+          name: "Emotion Engine"
+          message: "Rule 01 triggered: Distressed state detected"
+          entity_id: sensor.ezra_emotion_valence
+
+  # RULE 2: Low Confidence + High Persistence (Needs encouragement)
+  - id: emotion_rule_02_encourage
+    alias: "Emotion Rule 02: Low Confidence - Encouragement Mode"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_confidence')|float < 0.3 and
+             states('sensor.ezra_emotion_persistence')|float > 0.5 }}
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "You can do this! I believe in you. You're trying so hard!"
+      - service: notify.mobile_app
+        data:
+          title: "Mentor Mode Activated"
+          message: "Ezra needs encouragement - low confidence but still trying"
+      - service: logbook.log
+        data:
+          name: "Emotion Engine"
+          message: "Rule 02: Encouragement needed"
+
+  # RULE 3: Low Energy at Home Alone
+  - id: emotion_rule_03_low_energy
+    alias: "Emotion Rule 03: Low Arousal - Gentle Engagement"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_arousal')|float < 0.2 and
+             states('sensor.ezra_emotion_context') == 'home_alone' }}
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.play_area_strip
+        data:
+          rgb_color: [255, 180, 0]  # Warm amber
+          brightness: 60
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "Would you like to play a game or do a fun activity?"
+      - service: logbook.log
+        data:
+          name: "Emotion Engine"
+          message: "Rule 03: Low energy engagement attempt"
+
+  # RULE 4: Peak Performance (High positive + high energy)
+  - id: emotion_rule_04_peak
+    alias: "Emotion Rule 04: Peak State - Celebration"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_valence')|float > 0.7 and
+             states('sensor.ezra_emotion_arousal')|float > 0.6 }}
+    action:
+      - service: light.turn_on
+        target:
+          entity_id:
+            - light.bedroom_strip
+            - light.play_area_strip
+        data:
+          effect: "rainbow"
+          brightness: 100
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "You're on fire today! Amazing energy!"
+      - service: logbook.log
+        data:
+          name: "Emotion Engine"
+          message: "Rule 04: Peak performance state"
+
+  # RULE 5: Negative but Low Arousal (Sad/Withdrawn)
+  - id: emotion_rule_05_withdrawn
+    alias: "Emotion Rule 05: Withdrawn - Gentle Comfort"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_valence')|float < -0.3 and
+             states('sensor.ezra_emotion_arousal')|float < 0.3 }}
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_strip
+        data:
+          rgb_color: [150, 100, 200]  # Soft purple
+          brightness: 50
+      - service: media_player.play_media
+        target:
+          entity_id: media_player.spotify
+        data:
+          media_content_type: playlist
+          media_content_id: "calm_comfort_playlist"  # Create this playlist
+      - service: notify.mobile_app
+        data:
+          title: "Gentle Check-In Needed"
+          message: "Ezra seems withdrawn - might need quiet comfort"
+
+  # RULE 6: Transition Context (Any emotion during transitions)
+  - id: emotion_rule_06_transition
+    alias: "Emotion Rule 06: Transition Support"
+    trigger:
+      - platform: state
+        entity_id: sensor.ezra_emotion_context
+        to: "transition"
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_strip
+        data:
+          rgb_color: [0, 255, 200]  # Calming teal
+          brightness: 70
+          transition: 5
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "I know changes can be hard. I'm here with you."
+      - service: timer.start
+        target:
+          entity_id: timer.transition_support
+        data:
+          duration: "00:15:00"
+
+  # RULE 7: High Confidence + Low Persistence (Complacent)
+  - id: emotion_rule_07_complacent
+    alias: "Emotion Rule 07: Complacency - Gentle Challenge"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_confidence')|float > 0.8 and
+             states('sensor.ezra_emotion_persistence')|float < 0.3 }}
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "You're doing great! Want to try something a bit harder?"
+      - service: input_number.set_value
+        target:
+          entity_id: input_number.suggested_quest_difficulty
+        data:
+          value: 7
+
+  # RULE 8: School Context + Negative Valence
+  - id: emotion_rule_08_school_stress
+    alias: "Emotion Rule 08: School Stress Response"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_context') == 'school' and
+             states('sensor.ezra_emotion_valence')|float < -0.4 }}
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "School Stress Alert"
+          message: "Ezra showing stress at school - {{ states('sensor.ezra_emotion_valence') }} valence"
+          data:
+            actions:
+              - action: "CALL_SCHOOL"
+                title: "Call Teacher"
+              - action: "LOG_INCIDENT"
+                title: "Log This"
+
+  # RULE 9: Social Event + Low Confidence
+  - id: emotion_rule_09_social_anxiety
+    alias: "Emotion Rule 09: Social Anxiety Support"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_context') == 'social_event' and
+             states('sensor.ezra_emotion_confidence')|float < 0.4 }}
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "You're safe. You're loved. You can do this."
+      - service: script.turn_on
+        target:
+          entity_id: script.breathing_exercise_reminder
+
+  # RULE 10: Therapy Context (Special handling)
+  - id: emotion_rule_10_therapy
+    alias: "Emotion Rule 10: Therapy Session Logging"
+    trigger:
+      - platform: state
+        entity_id: sensor.ezra_emotion_context
+        to: "therapy"
+    action:
+      - service: logbook.log
+        data:
+          name: "Therapy Session"
+          message: "Session started - baseline emotion: V{{ states('sensor.ezra_emotion_valence') }} A{{ states('sensor.ezra_emotion_arousal') }}"
+      - service: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.therapy_session_active
+
+  # RULE 11: Moderate Everything (Balanced state)
+  - id: emotion_rule_11_balanced
+    alias: "Emotion Rule 11: Balanced State - Maintain"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ states('sensor.ezra_emotion_valence')|float|abs < 0.3 and
+             states('sensor.ezra_emotion_arousal')|float > 0.3 and
+             states('sensor.ezra_emotion_arousal')|float < 0.7 }}
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.play_area_strip
+        data:
+          rgb_color: [255, 255, 200]  # Neutral warm white
+          brightness: 80
+
+  # RULE 12: Persistence Dropping During Task
+  - id: emotion_rule_12_giving_up
+    alias: "Emotion Rule 12: Persistence Drop - Intervention"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_persistence
+        below: 0.3
+        for:
+          minutes: 3
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "Taking a break is okay. We can try again in a few minutes."
+      - service: script.turn_on
+        target:
+          entity_id: script.offer_easier_quest_alternative
+
+  # RULE 13: Rapid Arousal Spike
+  - id: emotion_rule_13_arousal_spike
+    alias: "Emotion Rule 13: Sudden Excitement/Agitation"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ (states('sensor.ezra_emotion_arousal')|float -
+              states('sensor.ezra_emotion_arousal_previous')|float) > 0.4 }}
+    action:
+      - service: logbook.log
+        data:
+          name: "Emotion Spike"
+          message: "Rapid arousal increase detected - from {{ states('sensor.ezra_emotion_arousal_previous') }} to {{ states('sensor.ezra_emotion_arousal') }}"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.ezra_emotion_valence')|float > 0 }}"
+            sequence:
+              - service: tts.speak
+                data:
+                  entity_id: media_player.rhasspy_speaker
+                  message: "Wow! You're really excited! Let's channel that energy!"
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.ezra_emotion_valence')|float < 0 }}"
+            sequence:
+              - service: tts.speak
+                data:
+                  entity_id: media_player.rhasspy_speaker
+                  message: "I notice you're feeling really big feelings. Let's work through this together."
+
+  # RULE 14: Bedtime Routine + Any Negative Emotion
+  - id: emotion_rule_14_bedtime_calm
+    alias: "Emotion Rule 14: Bedtime Calming Protocol"
+    trigger:
+      - platform: time
+        at: "19:30:00"
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.ezra_emotion_valence')|float < 0 }}"
+    action:
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_strip
+        data:
+          rgb_color: [255, 100, 50]  # Warm sunset
+          brightness: 30
+          transition: 60
+      - service: media_player.play_media
+        target:
+          entity_id: media_player.bedroom_speaker
+        data:
+          media_content_type: playlist
+          media_content_id: "bedtime_stories_calm"
+
+  # RULE 15: Morning Wake + Low Confidence
+  - id: emotion_rule_15_morning_boost
+    alias: "Emotion Rule 15: Morning Confidence Boost"
+    trigger:
+      - platform: time
+        at: "07:00:00"
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.ezra_emotion_confidence')|float < 0.5 }}"
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "Good morning champion! Today is going to be amazing!"
+      - service: light.turn_on
+        target:
+          entity_id: light.bedroom_strip
+        data:
+          rgb_color: [255, 200, 0]  # Morning yellow
+          brightness: 100
+          effect: "sunrise"
+
+  # RULE 16: Quest Completion Celebration
+  - id: emotion_rule_16_quest_complete
+    alias: "Emotion Rule 16: Quest Completion Response"
+    trigger:
+      - platform: event
+        event_type: quest_completed
+    action:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ trigger.event.data.xp >= 30 }}"
+            sequence:
+              - service: light.turn_on
+                target:
+                  entity_id:
+                    - light.bedroom_strip
+                    - light.play_area_strip
+                data:
+                  effect: "rainbow"
+                  brightness: 100
+              - service: tts.speak
+                data:
+                  entity_id: media_player.rhasspy_speaker
+                  message: "EPIC QUEST COMPLETE! {{ trigger.event.data.xp }} XP and {{ trigger.event.data.gold }} gold earned!"
+          - conditions:
+              - condition: template
+                value_template: "{{ trigger.event.data.xp >= 15 }}"
+            sequence:
+              - service: light.turn_on
+                target:
+                  entity_id: light.play_area_strip
+                data:
+                  rgb_color: [0, 255, 0]
+                  brightness: 100
+                  effect: "flash"
+              - service: tts.speak
+                data:
+                  entity_id: media_player.rhasspy_speaker
+                  message: "Quest complete! Great job!"
+
+  # RULE 17: Parent Arrival (Context change detection)
+  - id: emotion_rule_17_parent_arrival
+    alias: "Emotion Rule 17: Parent Arrival Adjustment"
+    trigger:
+      - platform: state
+        entity_id: sensor.ezra_emotion_context
+        from: "home_alone"
+        to: "home_with_parent"
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "Emotion Summary"
+          message: "Ezra's emotion during solo time: Avg Valence {{ states('sensor.ezra_avg_valence_last_hour') }}"
+
+  # RULE 18: Prolonged Negative State (30+ min)
+  - id: emotion_rule_18_prolonged_negative
+    alias: "Emotion Rule 18: Extended Negative State Alert"
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.ezra_emotion_valence
+        below: -0.4
+        for:
+          minutes: 30
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "ATTENTION NEEDED"
+          message: "Ezra has been in negative emotional state for 30+ minutes"
+          data:
+            priority: high
+            actions:
+              - action: "INTERVENTION_NEEDED"
+                title: "Start Intervention"
+
+  # RULE 19: Confidence Building Moment
+  - id: emotion_rule_19_confidence_build
+    alias: "Emotion Rule 19: Confidence Building"
+    trigger:
+      - platform: template
+        value_template: >
+          {{ (states('sensor.ezra_emotion_confidence')|float -
+              states('sensor.ezra_emotion_confidence_previous')|float) > 0.2 }}
+    action:
+      - service: tts.speak
+        data:
+          entity_id: media_player.rhasspy_speaker
+          message: "I can feel your confidence growing! You're believing in yourself more!"
+      - service: logbook.log
+        data:
+          name: "Confidence Win"
+          message: "Confidence increased from {{ states('sensor.ezra_emotion_confidence_previous') }} to {{ states('sensor.ezra_emotion_confidence') }}"
+
+  # RULE 20: Weekly Emotion Report
+  - id: emotion_rule_20_weekly_report
+    alias: "Emotion Rule 20: Weekly Emotion Summary"
+    trigger:
+      - platform: time
+        at: "20:00:00"
+      - platform: template
+        value_template: "{{ now().weekday() == 6 }}"  # Sunday
+    action:
+      - service: notify.mobile_app
+        data:
+          title: "Weekly Emotion Report"
+          message: >
+            This week's averages:
+            Valence: {{ states('sensor.ezra_weekly_avg_valence') }}
+            Arousal: {{ states('sensor.ezra_weekly_avg_arousal') }}
+            Confidence: {{ states('sensor.ezra_weekly_avg_confidence') }}
+            Total logged states: {{ states('sensor.ezra_emotion_count_week') }}
+      - service: script.turn_on
+        target:
+          entity_id: script.generate_weekly_emotion_chart
+
+# SENSOR DEFINITIONS (required for rules above)
+sensor:
+  - platform: template
+    sensors:
+      ezra_emotion_valence:
+        friendly_name: "Ezra Valence"
+        value_template: "{{ state_attr('sensor.emotion_vector', 'valence') }}"
+        unit_of_measurement: ""
+
+      ezra_emotion_arousal:
+        friendly_name: "Ezra Arousal"
+        value_template: "{{ state_attr('sensor.emotion_vector', 'arousal') }}"
+        unit_of_measurement: ""
+
+      ezra_emotion_confidence:
+        friendly_name: "Ezra Confidence"
+        value_template: "{{ state_attr('sensor.emotion_vector', 'confidence') }}"
+        unit_of_measurement: ""
+
+      ezra_emotion_persistence:
+        friendly_name: "Ezra Persistence"
+        value_template: "{{ state_attr('sensor.emotion_vector', 'persistence') }}"
+        unit_of_measurement: ""
+
+      ezra_emotion_context:
+        friendly_name: "Ezra Context"
+        value_template: "{{ state_attr('sensor.emotion_vector', 'context') }}"
+
+# INPUT HELPERS (create these in Home Assistant UI or via configuration.yaml)
+input_number:
+  suggested_quest_difficulty:
+    name: Suggested Quest Difficulty
+    min: 1
+    max: 10
+    step: 1
+    initial: 5
+
+input_boolean:
+  therapy_session_active:
+    name: Therapy Session Active
+    initial: false
+
+# TIMER (for transition support)
+timer:
+  transition_support:
+    name: Transition Support Timer
+    duration: "00:15:00"
+
