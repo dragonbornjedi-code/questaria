@@ -45,6 +45,10 @@ func publish_movement_break(suggestion: String) -> void:
 	var payload = JSON.stringify({'suggestion': suggestion, 'timestamp': Time.get_unix_time_from_system()})
 	_publish('questaria/events/movement_break_needed', payload)
 
+func publish_tier_up(tier_name: String) -> void:
+	var payload = JSON.stringify({'tier_name': tier_name, 'timestamp': Time.get_unix_time_from_system()})
+	_publish('questaria/events/tier_up', payload)
+
 func _publish(topic: String, payload: String) -> void:
 	var http := HTTPRequest.new()
 	if get_tree() and get_tree().root:
