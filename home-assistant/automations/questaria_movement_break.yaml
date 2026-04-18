@@ -13,10 +13,8 @@ action:
           target:
             entity_id: light.questaria_all_lights
         - delay: "00:00:00.4"
-  - service: tts.speak
-    target:
-      entity_id: tts.piper
+  - service: notify.alexa_media_echo
     data:
-      
-      media_player_entity_id: media_player.echo
       message: "{{ trigger.payload_json.suggestion | default(trigger.payload_json.activity | default('Time for a quick movement break!')) }}"
+      data:
+        type: tts

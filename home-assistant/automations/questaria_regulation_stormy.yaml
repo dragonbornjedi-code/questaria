@@ -12,10 +12,8 @@ action:
     data:
       rgb_color: [64, 128, 255]
       brightness_pct: 30
-  - service: tts.speak
-    target:
-      entity_id: tts.piper
+  - service: notify.alexa_media_echo
     data:
-      
-      media_player_entity_id: media_player.echo
       message: "Let's take a moment to breathe together"
+      data:
+        type: tts
